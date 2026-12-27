@@ -3,6 +3,7 @@
 Runs inside the private network (see run.sh). Usage: check.py <check name>
 Exits non-zero when an observation differs from what is expected.
 """
+
 import io
 import json
 import socket
@@ -24,11 +25,15 @@ failed = False
 
 
 def client(service, creds=None):
-    keys = {} if creds is None else {
-        "aws_access_key_id": creds["AccessKeyId"],
-        "aws_secret_access_key": creds["SecretAccessKey"],
-        "aws_session_token": creds["SessionToken"],
-    }
+    keys = (
+        {}
+        if creds is None
+        else {
+            "aws_access_key_id": creds["AccessKeyId"],
+            "aws_secret_access_key": creds["SecretAccessKey"],
+            "aws_session_token": creds["SessionToken"],
+        }
+    )
     return boto3.client(service, region_name=REGION, config=Config(retries={"total_max_attempts": 1}), **keys)
 
 
@@ -54,14 +59,27 @@ def denied(result):
 
 def role(name, statements, service="lambda.amazonaws.com"):
     iam = client("iam")
-    arn = iam.create_role(RoleName=f"{name}-{RUN}", AssumeRolePolicyDocument=json.dumps({
-        "Version": "2012-10-17",
-        "Statement": [{"Effect": "Allow", "Action": "sts:AssumeRole",
-                       "Principal": {"Service": service, "AWS": "arn:aws:iam::000000000000:root"}}],
-    }))["Role"]["Arn"]
+    arn = iam.create_role(
+        RoleName=f"{name}-{RUN}",
+        AssumeRolePolicyDocument=json.dumps(
+            {
+                "Version": "2012-10-17",
+                "Statement": [
+                    {
+                        "Effect": "Allow",
+                        "Action": "sts:AssumeRole",
+                        "Principal": {"Service": service, "AWS": "arn:aws:iam::000000000000:root"},
+                    }
+                ],
+            }
+        ),
+    )["Role"]["Arn"]
     if statements:
-        iam.put_role_policy(RoleName=f"{name}-{RUN}", PolicyName="p", PolicyDocument=json.dumps(
-            {"Version": "2012-10-17", "Statement": statements}))
+        iam.put_role_policy(
+            RoleName=f"{name}-{RUN}",
+            PolicyName="p",
+            PolicyDocument=json.dumps({"Version": "2012-10-17", "Statement": statements}),
+        )
     return arn
 
 
@@ -80,14 +98,20 @@ def sqs_direct():
     sender = client("sqs", assume(role("sender", [{"Effect": "Allow", "Action": "sqs:SendMessage", "Resource": arn}])))
     nobody = client("sqs", assume(role("nobody", [])))
     root = client("sqs")
-    expect("role may send to the exact queue ARN", denied(outcome(sender.send_message, QueueUrl=url, MessageBody="x")), "allowed")
+    expect(
+        "role may send to the exact queue ARN",
+        denied(outcome(sender.send_message, QueueUrl=url, MessageBody="x")),
+        "allowed",
+    )
     expect("same role, another queue", denied(outcome(sender.send_message, QueueUrl=other, MessageBody="x")), "denied")
     expect("same role, another action", denied(outcome(sender.receive_message, QueueUrl=url)), "denied")
     expect("role without a policy", denied(outcome(nobody.send_message, QueueUrl=url, MessageBody="x")), "denied")
-    expect("the test key skips the checks", denied(outcome(root.send_message, QueueUrl=other, MessageBody="x")), "allowed")
+    expect(
+        "the test key skips the checks", denied(outcome(root.send_message, QueueUrl=other, MessageBody="x")), "allowed"
+    )
 
 
-HANDLER = '''
+HANDLER = """
 import os, boto3
 from botocore.exceptions import ClientError
 def handler(event, context):
@@ -99,7 +123,7 @@ def handler(event, context):
     return {"exact": send(event["exact"]), "other": send(event["other"]),
             "who": boto3.client("sts").get_caller_identity()["Arn"].split("/")[1],
             "endpoint": os.environ.get("AWS_ENDPOINT_URL", "not set")}
-'''
+"""
 
 
 def make_function(name, role_arn, code=HANDLER):
@@ -107,8 +131,15 @@ def make_function(name, role_arn, code=HANDLER):
     with zipfile.ZipFile(data, "w") as archive:
         archive.writestr("h.py", code)
     lam = client("lambda")
-    lam.create_function(FunctionName=f"{name}-{RUN}", Runtime="python3.14", Role=role_arn, Handler="h.handler",
-                        Code={"ZipFile": data.getvalue()}, Timeout=20, MemorySize=256)
+    lam.create_function(
+        FunctionName=f"{name}-{RUN}",
+        Runtime="python3.14",
+        Role=role_arn,
+        Handler="h.handler",
+        Code={"ZipFile": data.getvalue()},
+        Timeout=20,
+        MemorySize=256,
+    )
     lam.get_waiter("function_active_v2").wait(FunctionName=f"{name}-{RUN}")
     return f"{name}-{RUN}"
 
@@ -138,10 +169,22 @@ def queue_policy():
     url, arn = queue("policy")
     allowed = client("sqs", assume(role("qp", [{"Effect": "Allow", "Action": "sqs:SendMessage", "Resource": arn}])))
     expect("before the queue policy", denied(outcome(allowed.send_message, QueueUrl=url, MessageBody="x")), "allowed")
-    client("sqs").set_queue_attributes(QueueUrl=url, Attributes={"Policy": json.dumps({
-        "Version": "2012-10-17",
-        "Statement": [{"Effect": "Deny", "Principal": "*", "Action": "sqs:SendMessage", "Resource": arn}]})})
-    expect("a Deny in the queue policy is enforced", denied(outcome(allowed.send_message, QueueUrl=url, MessageBody="x")), "denied")
+    client("sqs").set_queue_attributes(
+        QueueUrl=url,
+        Attributes={
+            "Policy": json.dumps(
+                {
+                    "Version": "2012-10-17",
+                    "Statement": [{"Effect": "Deny", "Principal": "*", "Action": "sqs:SendMessage", "Resource": arn}],
+                }
+            )
+        },
+    )
+    expect(
+        "a Deny in the queue policy is enforced",
+        denied(outcome(allowed.send_message, QueueUrl=url, MessageBody="x")),
+        "denied",
+    )
 
 
 def api_policy():
@@ -151,18 +194,31 @@ def api_policy():
     root = api.get_resources(restApiId=api_id)["items"][0]["id"]
     api.put_method(restApiId=api_id, resourceId=root, httpMethod="GET", authorizationType="NONE")
     api.put_method_response(restApiId=api_id, resourceId=root, httpMethod="GET", statusCode="200")
-    api.put_integration(restApiId=api_id, resourceId=root, httpMethod="GET", type="MOCK",
-                        requestTemplates={"application/json": '{"statusCode": 200}'})
-    api.put_integration_response(restApiId=api_id, resourceId=root, httpMethod="GET", statusCode="200",
-                                 responseTemplates={"application/json": "{}"})
+    api.put_integration(
+        restApiId=api_id,
+        resourceId=root,
+        httpMethod="GET",
+        type="MOCK",
+        requestTemplates={"application/json": '{"statusCode": 200}'},
+    )
+    api.put_integration_response(
+        restApiId=api_id,
+        resourceId=root,
+        httpMethod="GET",
+        statusCode="200",
+        responseTemplates={"application/json": "{}"},
+    )
     api.create_deployment(restApiId=api_id, stageName="s")
     url = f"http://floci:4566/restapis/{api_id}/s/_user_request_/"
     expect("API without a policy answers", http_status(url), 200)
     for effect, status in (("Allow", 200), ("Deny", 403)):
-        policy = {"Version": "2012-10-17", "Statement": [
-            {"Effect": effect, "Principal": "*", "Action": "execute-api:Invoke", "Resource": "*"}]}
-        api.update_rest_api(restApiId=api_id, patchOperations=[
-            {"op": "replace", "path": "/policy", "value": json.dumps(policy)}])
+        policy = {
+            "Version": "2012-10-17",
+            "Statement": [{"Effect": effect, "Principal": "*", "Action": "execute-api:Invoke", "Resource": "*"}],
+        }
+        api.update_rest_api(
+            restApiId=api_id, patchOperations=[{"op": "replace", "path": "/policy", "value": json.dumps(policy)}]
+        )
         api.create_deployment(restApiId=api_id, stageName="s")
         expect(f"API with a policy that says {effect}", http_status(url), status)
 
@@ -196,18 +252,29 @@ def s3_names():
     s3 = client("s3")
     place = {"CreateBucketConfiguration": {"LocationConstraint": REGION}}
     expect("first bucket", outcome(s3.create_bucket, Bucket=f"stuntman-{RUN}", **place), "allowed")
-    expect("same name, same account", outcome(s3.create_bucket, Bucket=f"stuntman-{RUN}", **place), "BucketAlreadyOwnedByYou")
+    expect(
+        "same name, same account",
+        outcome(s3.create_bucket, Bucket=f"stuntman-{RUN}", **place),
+        "BucketAlreadyOwnedByYou",
+    )
     # On AWS this public dataset bucket belongs to somebody else: BucketAlreadyExists.
-    expect("KNOWN GAP: a name that is taken on real AWS", outcome(s3.create_bucket, Bucket="noaa-ghcn-pds", **place), "allowed")
+    expect(
+        "KNOWN GAP: a name that is taken on real AWS",
+        outcome(s3.create_bucket, Bucket="noaa-ghcn-pds", **place),
+        "allowed",
+    )
     s3.delete_bucket(Bucket="noaa-ghcn-pds")
 
 
 def timing():
     ddb = client("dynamodb")
     started = time.monotonic()
-    ddb.create_table(TableName=f"t-{RUN}", BillingMode="PAY_PER_REQUEST",
-                     KeySchema=[{"AttributeName": "id", "KeyType": "HASH"}],
-                     AttributeDefinitions=[{"AttributeName": "id", "AttributeType": "S"}])
+    ddb.create_table(
+        TableName=f"t-{RUN}",
+        BillingMode="PAY_PER_REQUEST",
+        KeySchema=[{"AttributeName": "id", "KeyType": "HASH"}],
+        AttributeDefinitions=[{"AttributeName": "id", "AttributeType": "S"}],
+    )
     status = ddb.describe_table(TableName=f"t-{RUN}")["Table"]["TableStatus"]
     print(f"      status {time.monotonic() - started:.2f}s after create: {status}")
     expect("KNOWN GAP: a table is ready at once (AWS takes seconds)", status, "ACTIVE")
@@ -215,8 +282,14 @@ def timing():
 
 def rds():
     db = client("rds")
-    db.create_db_instance(DBInstanceIdentifier=f"db-{RUN}", Engine="postgres", DBInstanceClass="db.t4g.micro",
-                          AllocatedStorage=20, MasterUsername="stunt", MasterUserPassword=uuid.uuid4().hex)
+    db.create_db_instance(
+        DBInstanceIdentifier=f"db-{RUN}",
+        Engine="postgres",
+        DBInstanceClass="db.t4g.micro",
+        AllocatedStorage=20,
+        MasterUsername="stunt",
+        MasterUserPassword=uuid.uuid4().hex,
+    )
     status, endpoint = "", {}
     while status != "available" and time.monotonic() < DEADLINE:
         found = db.describe_db_instances(DBInstanceIdentifier=f"db-{RUN}")["DBInstances"][0]
@@ -231,8 +304,9 @@ def rds():
 
 def ec2_instance():
     ec2, _, subnet = network()
-    instance = ec2.run_instances(ImageId="ami-alpine", InstanceType="t3.micro", SubnetId=subnet,
-                                 MinCount=1, MaxCount=1)["Instances"][0]["InstanceId"]
+    instance = ec2.run_instances(
+        ImageId="ami-alpine", InstanceType="t3.micro", SubnetId=subnet, MinCount=1, MaxCount=1
+    )["Instances"][0]["InstanceId"]
     state = ""
     while state != "running" and time.monotonic() < DEADLINE:
         state = ec2.describe_instances(InstanceIds=[instance])["Reservations"][0]["Instances"][0]["State"]["Name"]
@@ -247,24 +321,55 @@ def ecs_task():
     ecs = client("ecs")
     ecs.create_cluster(clusterName=f"c-{RUN}")
     ecs.register_task_definition(
-        family=f"web-{RUN}", networkMode="awsvpc", requiresCompatibilities=["FARGATE"], cpu="256", memory="512",
-        containerDefinitions=[{"name": "web", "image": sys.argv[2], "essential": True, "entryPoint": ["python"],
-                               "command": ["-m", "http.server", "8080", "--directory", "/opt"],
-                               "portMappings": [{"containerPort": 8080}]}])
-    task = ecs.run_task(cluster=f"c-{RUN}", taskDefinition=f"web-{RUN}", launchType="FARGATE", networkConfiguration={
-        "awsvpcConfiguration": {"subnets": [subnet], "securityGroups": [group]}})["tasks"][0]["taskArn"]
+        family=f"web-{RUN}",
+        networkMode="awsvpc",
+        requiresCompatibilities=["FARGATE"],
+        cpu="256",
+        memory="512",
+        containerDefinitions=[
+            {
+                "name": "web",
+                "image": sys.argv[2],
+                "essential": True,
+                "entryPoint": ["python"],
+                "command": ["-m", "http.server", "8080", "--directory", "/opt"],
+                "portMappings": [{"containerPort": 8080}],
+            }
+        ],
+    )
+    task = ecs.run_task(
+        cluster=f"c-{RUN}",
+        taskDefinition=f"web-{RUN}",
+        launchType="FARGATE",
+        networkConfiguration={"awsvpcConfiguration": {"subnets": [subnet], "securityGroups": [group]}},
+    )["tasks"][0]["taskArn"]
     status, found = "", {}
     while status not in ("RUNNING", "STOPPED") and time.monotonic() < DEADLINE:
         found = ecs.describe_tasks(cluster=f"c-{RUN}", tasks=[task])["tasks"][0]
         status = found["lastStatus"]
         time.sleep(1)
     expect("ECS task", status, "RUNNING")
-    print("      raw:", json.dumps({k: found.get(k) for k in ("containers", "attachments", "stoppedReason")}, default=str))
+    print(
+        "      raw:", json.dumps({k: found.get(k) for k in ("containers", "attachments", "stoppedReason")}, default=str)
+    )
 
 
 DEADLINE = time.monotonic() + 60
-CHECKS = {f.__name__: f for f in (sqs_direct, lambda_role, queue_policy, api_policy, security_groups,
-                                  s3_names, timing, rds, ec2_instance, ecs_task)}
+CHECKS = {
+    f.__name__: f
+    for f in (
+        sqs_direct,
+        lambda_role,
+        queue_policy,
+        api_policy,
+        security_groups,
+        s3_names,
+        timing,
+        rds,
+        ec2_instance,
+        ecs_task,
+    )
+}
 
 if __name__ == "__main__":
     CHECKS[sys.argv[1]]()

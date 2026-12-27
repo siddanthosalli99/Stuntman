@@ -43,6 +43,7 @@ class Rehearsal:
         self.readable: list[str] = []  # The stores whose content we can compare.
         self.url = ""
         self.before: dict[str, dict[str, str]] = {}
+        self.current: tuple[str, float] | None = None
         self.cleaning = False
         self.interrupted = False
 
@@ -68,6 +69,7 @@ class Rehearsal:
         finally:
             self.cleaning = True
             left = self.clean_up()
+            self.stop_clock()
         if self.interrupted:
             verdict = self.give_up("interrupted")
         if left:
@@ -116,7 +118,14 @@ class Rehearsal:
     def step(self, name: str) -> None:
         if self.emulator and self.emulator.started:
             self.emulator.check_alive()
+        self.stop_clock()
+        self.current = (name, time.monotonic())
         self.say(name)
+
+    def stop_clock(self) -> None:
+        if self.current:
+            name, begun = self.current
+            self.report.seconds_in_the_emulator[name] = round(time.monotonic() - begun, 1)
 
     # --- the steps ---
 
