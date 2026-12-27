@@ -19,7 +19,7 @@ Terraform will perform the following actions:
       + deletion_protection_enabled = (known after apply)
       + id                          = (known after apply)
       + log_group_class             = (known after apply)
-      + name                        = "/aws/lambda/stuntman-orders-948f1b-api"
+      + name                        = "/aws/lambda/stuntman-orders-d60280-api"
       + name_prefix                 = (known after apply)
       + region                      = "ap-south-1"
       + retention_in_days           = 1
@@ -33,7 +33,7 @@ Terraform will perform the following actions:
       + deletion_protection_enabled = (known after apply)
       + id                          = (known after apply)
       + log_group_class             = (known after apply)
-      + name                        = "/aws/lambda/stuntman-orders-948f1b-worker"
+      + name                        = "/aws/lambda/stuntman-orders-d60280-worker"
       + name_prefix                 = (known after apply)
       + region                      = "ap-south-1"
       + retention_in_days           = 1
@@ -47,7 +47,7 @@ Terraform will perform the following actions:
       + billing_mode     = "PAY_PER_REQUEST"
       + hash_key         = "id"
       + id               = (known after apply)
-      + name             = "stuntman-orders-948f1b"
+      + name             = "stuntman-orders-d60280"
       + read_capacity    = (known after apply)
       + region           = "ap-south-1"
       + stream_arn       = (known after apply)
@@ -96,7 +96,7 @@ Terraform will perform the following actions:
       + id                    = (known after apply)
       + managed_policy_arns   = (known after apply)
       + max_session_duration  = 3600
-      + name                  = "stuntman-orders-948f1b-api"
+      + name                  = "stuntman-orders-d60280-api"
       + name_prefix           = (known after apply)
       + path                  = "/"
       + tags_all              = (known after apply)
@@ -127,7 +127,7 @@ Terraform will perform the following actions:
       + id                    = (known after apply)
       + managed_policy_arns   = (known after apply)
       + max_session_duration  = 3600
-      + name                  = "stuntman-orders-948f1b-worker"
+      + name                  = "stuntman-orders-d60280-worker"
       + name_prefix           = (known after apply)
       + path                  = "/"
       + tags_all              = (known after apply)
@@ -184,7 +184,7 @@ Terraform will perform the following actions:
       + arn                            = (known after apply)
       + code_sha256                    = (known after apply)
       + filename                       = "app.zip"
-      + function_name                  = "stuntman-orders-948f1b-api"
+      + function_name                  = "stuntman-orders-d60280-api"
       + handler                        = "app.api"
       + id                             = (known after apply)
       + invoke_arn                     = (known after apply)
@@ -225,7 +225,7 @@ Terraform will perform the following actions:
       + arn                            = (known after apply)
       + code_sha256                    = (known after apply)
       + filename                       = "app.zip"
-      + function_name                  = "stuntman-orders-948f1b-worker"
+      + function_name                  = "stuntman-orders-d60280-worker"
       + handler                        = "app.worker"
       + id                             = (known after apply)
       + invoke_arn                     = (known after apply)
@@ -251,7 +251,7 @@ Terraform will perform the following actions:
 
       + environment {
           + variables = {
-              + "TABLE" = "stuntman-orders-948f1b"
+              + "TABLE" = "stuntman-orders-d60280"
             }
         }
 
@@ -266,7 +266,7 @@ Terraform will perform the following actions:
   + resource "aws_lambda_function_url" "api" {
       + authorization_type = "NONE"
       + function_arn       = (known after apply)
-      + function_name      = "stuntman-orders-948f1b-api"
+      + function_name      = "stuntman-orders-d60280-api"
       + function_url       = (known after apply)
       + id                 = (known after apply)
       + invoke_mode        = "BUFFERED"
@@ -279,7 +279,7 @@ Terraform will perform the following actions:
       + acceleration_status         = (known after apply)
       + acl                         = (known after apply)
       + arn                         = (known after apply)
-      + bucket                      = "stuntman-orders-948f1b-receipts"
+      + bucket                      = "stuntman-orders-d60280-receipts"
       + bucket_domain_name          = (known after apply)
       + bucket_namespace            = (known after apply)
       + bucket_prefix               = (known after apply)
@@ -327,7 +327,7 @@ Terraform will perform the following actions:
       + kms_data_key_reuse_period_seconds = (known after apply)
       + max_message_size                  = 262144
       + message_retention_seconds         = 345600
-      + name                              = "stuntman-orders-948f1b"
+      + name                              = "stuntman-orders-d60280"
       + name_prefix                       = (known after apply)
       + policy                            = (known after apply)
       + receive_wait_time_seconds         = 0
@@ -343,32 +343,32 @@ Terraform will perform the following actions:
 Plan: 13 to add, 0 to change, 0 to destroy.
 aws_cloudwatch_log_group.api: Creating...
 aws_cloudwatch_log_group.worker: Creating...
-aws_iam_role.api: Creating...
 aws_iam_role.worker: Creating...
+aws_iam_role.api: Creating...
 aws_sqs_queue.orders: Creating...
-aws_s3_bucket.receipts: Creating...
 aws_dynamodb_table.orders: Creating...
-aws_cloudwatch_log_group.api: Creation complete after 0s [id=/aws/lambda/stuntman-orders-948f1b-api]
-aws_cloudwatch_log_group.worker: Creation complete after 0s [id=/aws/lambda/stuntman-orders-948f1b-worker]
-aws_iam_role.worker: Creation complete after 0s [id=stuntman-orders-948f1b-worker]
-aws_iam_role.api: Creation complete after 0s [id=stuntman-orders-948f1b-api]
-aws_s3_bucket.receipts: Creation complete after 0s [id=stuntman-orders-948f1b-receipts]
-aws_dynamodb_table.orders: Creation complete after 6s [id=stuntman-orders-948f1b]
+aws_s3_bucket.receipts: Creating...
+aws_cloudwatch_log_group.worker: Creation complete after 0s [id=/aws/lambda/stuntman-orders-d60280-worker]
+aws_cloudwatch_log_group.api: Creation complete after 0s [id=/aws/lambda/stuntman-orders-d60280-api]
+aws_iam_role.worker: Creation complete after 0s [id=stuntman-orders-d60280-worker]
+aws_iam_role.api: Creation complete after 0s [id=stuntman-orders-d60280-api]
+aws_s3_bucket.receipts: Creation complete after 0s [id=stuntman-orders-d60280-receipts]
+aws_dynamodb_table.orders: Creation complete after 6s [id=stuntman-orders-d60280]
 aws_sqs_queue.orders: Still creating... [00m10s elapsed]
 aws_sqs_queue.orders: Still creating... [00m20s elapsed]
-aws_sqs_queue.orders: Creation complete after 25s [id=http://floci:4566/000000000000/stuntman-orders-948f1b]
-aws_iam_role_policy.worker: Creating...
+aws_sqs_queue.orders: Creation complete after 25s [id=http://floci:4566/000000000000/stuntman-orders-d60280]
 aws_iam_role_policy.api: Creating...
-aws_iam_role_policy.worker: Creation complete after 0s [id=stuntman-orders-948f1b-worker:app]
-aws_iam_role_policy.api: Creation complete after 0s [id=stuntman-orders-948f1b-api:app]
+aws_iam_role_policy.worker: Creating...
+aws_iam_role_policy.api: Creation complete after 0s [id=stuntman-orders-d60280-api:app]
+aws_iam_role_policy.worker: Creation complete after 0s [id=stuntman-orders-d60280-worker:app]
 aws_lambda_function.worker: Creating...
 aws_lambda_function.api: Creating...
-aws_lambda_function.worker: Creation complete after 6s [id=stuntman-orders-948f1b-worker]
+aws_lambda_function.worker: Creation complete after 5s [id=stuntman-orders-d60280-worker]
 aws_lambda_event_source_mapping.worker: Creating...
-aws_lambda_event_source_mapping.worker: Creation complete after 0s [id=4441f83d-87fd-410a-9a33-bcea16e75dd1]
+aws_lambda_event_source_mapping.worker: Creation complete after 0s [id=9cd707dc-1974-4041-a2c5-52bceb0378b5]
 aws_lambda_function.api: Still creating... [00m10s elapsed]
-aws_lambda_function.api: Creation complete after 11s [id=stuntman-orders-948f1b-api]
+aws_lambda_function.api: Creation complete after 10s [id=stuntman-orders-d60280-api]
 aws_lambda_function_url.api: Creating...
-aws_lambda_function_url.api: Creation complete after 0s [id=stuntman-orders-948f1b-api]
+aws_lambda_function_url.api: Creation complete after 0s [id=stuntman-orders-d60280-api]
 
 Apply complete! Resources: 13 added, 0 changed, 0 destroyed.

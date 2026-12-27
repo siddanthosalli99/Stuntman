@@ -1,4 +1,4 @@
-aws_lambda_function.api: Modifying... [id=stuntman-orders-aff232-api]
-aws_lambda_function.api: Modifications complete after 7s [id=stuntman-orders-aff232-api]
+aws_lambda_function.api: Modifying... [id=stuntman-orders-c80fa9-api]
+aws_lambda_function.api: Modifications complete after 6s [id=stuntman-orders-c80fa9-api]
 
 Apply complete! Resources: 0 added, 1 changed, 0 destroyed.

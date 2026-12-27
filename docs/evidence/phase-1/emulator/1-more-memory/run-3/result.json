@@ -2,10 +2,10 @@
   "scenario": "1-more-memory",
   "target": "emulator",
   "seconds": {
-    "1-base": 38.2,
-    "2-noise": 2.0,
-    "3-plan": 2.0,
-    "4-change": 7.9,
+    "1-base": 38.3,
+    "2-noise": 2.2,
+    "3-plan": 2.1,
+    "4-change": 8.1,
     "5-go-back": 8.4,
     "total": 130.0
   },
@@ -26,7 +26,7 @@
   ],
   "after_change": {
     "requests_during": {
-      "sent": 40,
+      "sent": 41,
       "failed": 0
     },
     "requests_at_the_end": {

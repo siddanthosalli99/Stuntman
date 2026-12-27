@@ -1,16 +1,16 @@
-aws_cloudwatch_log_group.api: Refreshing state... [id=/aws/lambda/stuntman-orders-ac0786-api]
-aws_iam_role.worker: Refreshing state... [id=stuntman-orders-ac0786-worker]
-aws_iam_role.api: Refreshing state... [id=stuntman-orders-ac0786-api]
-aws_cloudwatch_log_group.worker: Refreshing state... [id=/aws/lambda/stuntman-orders-ac0786-worker]
-aws_sqs_queue.orders: Refreshing state... [id=http://floci:4566/000000000000/stuntman-orders-ac0786]
-aws_dynamodb_table.orders: Refreshing state... [id=stuntman-orders-ac0786]
-aws_s3_bucket.receipts: Refreshing state... [id=stuntman-orders-ac0786-receipts]
-aws_iam_role_policy.worker: Refreshing state... [id=stuntman-orders-ac0786-worker:app]
-aws_lambda_function.worker: Refreshing state... [id=stuntman-orders-ac0786-worker]
-aws_iam_role_policy.api: Refreshing state... [id=stuntman-orders-ac0786-api:app]
-aws_lambda_function.api: Refreshing state... [id=stuntman-orders-ac0786-api]
-aws_lambda_event_source_mapping.worker: Refreshing state... [id=0d40be8b-e6d3-4359-a05e-84a1fa98e7f8]
-aws_lambda_function_url.api: Refreshing state... [id=stuntman-orders-ac0786-api]
+aws_cloudwatch_log_group.api: Refreshing state... [id=/aws/lambda/stuntman-orders-1ee251-api]
+aws_cloudwatch_log_group.worker: Refreshing state... [id=/aws/lambda/stuntman-orders-1ee251-worker]
+aws_iam_role.api: Refreshing state... [id=stuntman-orders-1ee251-api]
+aws_iam_role.worker: Refreshing state... [id=stuntman-orders-1ee251-worker]
+aws_sqs_queue.orders: Refreshing state... [id=http://floci:4566/000000000000/stuntman-orders-1ee251]
+aws_dynamodb_table.orders: Refreshing state... [id=stuntman-orders-1ee251]
+aws_s3_bucket.receipts: Refreshing state... [id=stuntman-orders-1ee251-receipts]
+aws_iam_role_policy.worker: Refreshing state... [id=stuntman-orders-1ee251-worker:app]
+aws_iam_role_policy.api: Refreshing state... [id=stuntman-orders-1ee251-api:app]
+aws_lambda_function.worker: Refreshing state... [id=stuntman-orders-1ee251-worker]
+aws_lambda_function.api: Refreshing state... [id=stuntman-orders-1ee251-api]
+aws_lambda_event_source_mapping.worker: Refreshing state... [id=ab234a44-b131-4324-888f-7dace2ce160b]
+aws_lambda_function_url.api: Refreshing state... [id=stuntman-orders-1ee251-api]
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -21,10 +21,10 @@ Terraform will perform the following actions:
 
   # aws_dynamodb_table.orders must be replaced
 -/+ resource "aws_dynamodb_table" "orders" {
-      ~ arn                         = "arn:aws:dynamodb:ap-south-1:000000000000:table/stuntman-orders-ac0786" -> (known after apply)
+      ~ arn                         = "arn:aws:dynamodb:ap-south-1:000000000000:table/stuntman-orders-1ee251" -> (known after apply)
       - deletion_protection_enabled = false -> null
-      ~ id                          = "stuntman-orders-ac0786" -> (known after apply)
-        name                        = "stuntman-orders-ac0786"
+      ~ id                          = "stuntman-orders-1ee251" -> (known after apply)
+        name                        = "stuntman-orders-1ee251"
       + range_key                   = "created" # forces replacement
       ~ read_capacity               = 0 -> (known after apply)
       + stream_arn                  = (known after apply)
@@ -67,7 +67,7 @@ Terraform will perform the following actions:
 
   # aws_iam_role_policy.worker will be updated in-place
   ~ resource "aws_iam_role_policy" "worker" {
-        id          = "stuntman-orders-ac0786-worker:app"
+        id          = "stuntman-orders-1ee251-worker:app"
         name        = "app"
       ~ policy      = jsonencode(
             {
@@ -79,12 +79,12 @@ Terraform will perform the following actions:
                           - "sqs:GetQueueAttributes",
                         ]
                       - Effect   = "Allow"
-                      - Resource = "arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-ac0786"
+                      - Resource = "arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-1ee251"
                     },
                   - {
                       - Action   = "dynamodb:PutItem"
                       - Effect   = "Allow"
-                      - Resource = "arn:aws:dynamodb:ap-south-1:000000000000:table/stuntman-orders-ac0786"
+                      - Resource = "arn:aws:dynamodb:ap-south-1:000000000000:table/stuntman-orders-1ee251"
                     },
                   - {
                       - Action   = [
@@ -92,7 +92,7 @@ Terraform will perform the following actions:
                           - "logs:PutLogEvents",
                         ]
                       - Effect   = "Allow"
-                      - Resource = "arn:aws:logs:ap-south-1:000000000000:log-group:/aws/lambda/stuntman-orders-ac0786-worker:*"
+                      - Resource = "arn:aws:logs:ap-south-1:000000000000:log-group:/aws/lambda/stuntman-orders-1ee251-worker:*"
                     },
                 ]
               - Version   = "2012-10-17"
