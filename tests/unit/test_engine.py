@@ -1,0 +1,175 @@
+"""The rules and the parts that change user code. Real rehearsals are in tests/engine."""
+
+import io
+import json
+import re
+import subprocess
+import tarfile
+
+import pytest
+
+from stuntman import config
+from stuntman.emulator import ROOT, image
+from stuntman.errors import CouldNotRehearse
+from stuntman.report import Change, Check, NewRequest, Report, Requests
+from stuntman.terraform import Version, changes, safety_files
+from stuntman.verdict import cover, decide, load_coverage
+
+COVERAGE = load_coverage()
+
+
+def check(**changed):
+    good = {
+        "apply_errors": [],
+        "requests_during": Requests(sent=9, failed=0),
+        "requests_at_the_end": Requests(sent=9, failed=0),
+        "new_request": NewRequest(status=200, ok=True),
+    }
+    return Check(**good | changed)
+
+
+def verdict(change=(), back=(), **report):
+    made = Report(
+        **{"seeded": {"t": 20}, "after_change": check(**dict(change)), "after_going_back": check(**dict(back))} | report
+    )
+    decide(made)
+    return made.verdict
+
+
+def changed(serious, noise=False):
+    return Change(address="a", type="t", action="update", coverage="Not covered", why="x", serious=serious, noise=noise)
+
+
+def test_a_report_starts_as_could_not_rehearse():
+    assert Report().verdict == "Could not rehearse"
+    assert verdict(after_change=None) == "Could not rehearse"
+    assert verdict(after_going_back=None) == "Could not rehearse"
+
+
+def test_passed_needs_everything_to_be_fine():
+    assert verdict() == "Passed"
+    assert verdict(changes=[changed(serious=False)]) == "Passed"
+    assert verdict(after_going_back=None, first_deploy=True) == "Passed"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"apply_errors": ["Error: x"]},
+        {"lost": {"t": 1}},
+        {"requests_at_the_end": Requests(sent=9, failed=1)},
+        {"new_request": NewRequest(status=200, ok=False)},
+    ],
+)
+def test_failed(bad):
+    assert verdict(change=bad) == "Failed"
+    assert verdict(change=bad, changes=[changed(serious=True)]) == "Failed"  # The worst one wins.
+    assert verdict(back=bad) == "Needs attention"
+
+
+def test_needs_attention():
+    assert verdict(change={"requests_during": Requests(sent=9, failed=1)}) == "Needs attention"
+    assert verdict(change={"new_request": None}) == "Needs attention"  # Nobody looked at the app.
+    assert verdict(changes=[changed(serious=True)]) == "Needs attention"
+    assert verdict(changes=[changed(serious=True, noise=True)]) == "Passed"
+
+
+def found(kind, actions, *attributes):
+    return {"address": "a", "type": kind, "actions": actions, "attributes": list(attributes), "fingerprint": "f"}
+
+
+def test_coverage_never_claims_more_than_was_tested():
+    memory = cover(found("aws_lambda_function", ["update"], "memory_size"), COVERAGE, set())
+    assert (memory.coverage, memory.serious) == ("Tested", False)
+    other = cover(found("aws_lambda_function", ["update"], "memory_size", "runtime"), COVERAGE, set())
+    assert other.coverage == "Partly tested" and "runtime" in other.why
+    bucket = cover(found("aws_s3_bucket", ["delete", "create"]), COVERAGE, set())
+    assert (bucket.action, bucket.coverage, bucket.serious) == ("replace", "Not covered", True)
+    for unknown in (found("aws_db_instance", ["create"]), found("aws_lambda_function", ["delete"])):
+        result = cover(unknown, COVERAGE, set())
+        assert (result.coverage, result.serious) == ("Not covered", True)
+
+
+def test_coverage_list_is_backed_by_evidence():
+    assert "floci/floci:2.7.0@" in image()  # A new version needs its own list.
+    for kind, actions in COVERAGE.items():
+        for action, entry in actions.items():
+            folder = ROOT / "docs/evidence" / entry["evidence"]
+            assert folder.is_dir(), f"{kind} {action}"
+            if action != "update" or "result.json" not in {f.name for f in folder.iterdir()}:
+                continue
+            planned = json.loads((folder / "result.json").read_text())["plan"]
+            assert {"type": kind, "actions": ["update"]} in [{k: p[k] for k in ("type", "actions")} for p in planned]
+
+
+def test_plan_reading():
+    def change(before, after, unknown=None, actions=("update",), mode="managed"):
+        content = {"actions": list(actions), "before": before, "after": after, "after_unknown": unknown or {}}
+        return {"address": "a", "type": "t", "mode": mode, "change": content}
+
+    first, second, third = changes({
+        "resource_changes": [
+            change({"x": "secret", "y": 1}, {"x": "other", "y": 1}, {"seen_at": True}),
+            change({"x": "secret", "y": 1}, {"x": "third", "y": 1}, {"seen_at": True}),
+            change({"arn": "old"}, {}, {"arn": True}),
+            change({}, {}, actions=["no-op"]),
+            change({}, {}, actions=["read"], mode="data"),
+        ]
+    })  # fmt: skip
+    assert first["attributes"] == ["x"] and third["attributes"] == ["arn"]
+    assert first["fingerprint"] != second["fingerprint"]  # So a real change can't hide as noise.
+    assert "secret" not in json.dumps(first)
+
+
+def test_every_provider_block_gets_our_settings():
+    code = {
+        "main.tf": b'provider "aws" {\n  region = "x"\n}\nprovider "aws" {\n  alias = "us"\n}\nprovider "random" {}\n',
+        "more.tf.json": b'{"provider": {"aws": {"alias": "eu"}}}',
+    }
+    files = safety_files(code)
+    override = files.pop("zzzz_stuntman_override.tf.json")
+    assert [p.get("alias") for p in override["provider"]["aws"]] == [None, "us", "eu"]
+    assert all(p["allowed_account_ids"] == ["000000000000"] for p in override["provider"]["aws"])
+    assert list(override["terraform"]["backend"]) == ["local"]
+    assert not files
+    assert "stuntman_provider.tf.json" in safety_files({"main.tf": b""})
+    with pytest.raises(CouldNotRehearse):
+        safety_files({"main.tf": b'provider "aws" {'})
+
+
+def test_config_mistakes_are_explained():
+    assert config.parse("").seed.requests == 20
+    with pytest.raises(CouldNotRehearse, match="trafic"):
+        config.parse("trafic: {}")
+    with pytest.raises(CouldNotRehearse, match="traffic.url"):
+        config.parse("traffic: {url: api}")
+    with pytest.raises(CouldNotRehearse, match="YAML"):
+        config.parse("a: [")
+
+
+def test_version_comes_from_git_and_packages_are_stable(tmp_path):
+    def git(*args):
+        subprocess.run(["git", "-C", tmp_path, "-c", "user.name=t", "-c", "user.email=t@t", *args], check=True)
+
+    git("init", "-q")
+    (tmp_path / "infra").mkdir()
+    (tmp_path / "infra/main.tf").write_text("")
+    (tmp_path / "infra/app.py").write_text("x = 1")
+    git("add", "-A")
+    git("commit", "-qm", "one")
+    (tmp_path / "infra/main.tf").write_text("uncommitted")
+    settings = config.parse("{terraform: infra, packages: {app.zip: app.py}}")
+    version = Version(tmp_path, "HEAD", settings)
+    assert version.code == {"main.tf": b""}
+    assert version.package("app.py") == Version(tmp_path, "HEAD", settings).package("app.py")
+    with tarfile.open(fileobj=io.BytesIO(version.tar())) as archive:
+        names = archive.getnames()
+    assert {"infra/main.tf", "infra/app.zip", "infra/stuntman.tfvars.json"} <= set(names)
+    with pytest.raises(CouldNotRehearse):
+        version.package("missing.py")
+    with pytest.raises(CouldNotRehearse):
+        Version(tmp_path, "HEAD", config.parse("terraform: ../other"))
+
+
+def test_image_is_pinned():
+    assert re.fullmatch(r"floci/floci:[\d.]+@sha256:[0-9a-f]{64}", image())

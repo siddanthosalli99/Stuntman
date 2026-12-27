@@ -1,0 +1,66 @@
+# What a rehearsal on Floci 2.7.0 can and can't say, by resource type and action.
+#
+# - Only what we ran on the emulator AND on real AWS is listed. Everything else is "Not covered".
+# - compared: attributes whose update we compared with real AWS.
+# - gap: what the emulator can't show.
+# - serious: the gap could stop the apply, break the app or lose data, so the verdict can't be "Passed".
+# - evidence: raw output in docs/evidence/. A unit test checks that it exists.
+
+aws_s3_bucket:
+  create:
+    gap: S3 names are unique across all of AWS. The emulator can't know if another account owns this name
+    serious: true
+    evidence: phase-1/aws/5-taken-bucket-name
+  replace:
+    gap: S3 names are unique across all of AWS. The emulator can't know if another account owns the new name
+    serious: true
+    evidence: phase-1/aws/4-rename-bucket
+
+aws_dynamodb_table:
+  create:
+    gap: the emulator's table is ready at once, a real one takes longer
+    evidence: phase-1/aws/2-table-key
+  replace:
+    gap: the emulator's table is ready at once, so an interruption can be hidden
+    evidence: phase-1/aws/2-table-key
+
+aws_sqs_queue:
+  create:
+    gap: only a standard queue with default settings was compared with real AWS
+    evidence: phase-1/aws/1-more-memory
+
+aws_lambda_function:
+  create:
+    gap: account limits, for example on concurrent executions, are not checked
+    evidence: phase-1/aws/1-more-memory
+  update:
+    compared: [memory_size]
+    evidence: phase-1/aws/1-more-memory
+
+aws_lambda_function_url:
+  create:
+    gap: AWS base64-encodes some request bodies, the emulator doesn't
+    evidence: phase-1/aws-first-attempt
+
+aws_lambda_event_source_mapping:
+  create:
+    gap: only an SQS queue with default settings was compared with real AWS
+    evidence: phase-1/aws/1-more-memory
+
+aws_iam_role:
+  create:
+    gap: new roles work at once in the emulator, on real AWS that can take a while
+    evidence: phase-1/aws/1-more-memory
+
+aws_iam_role_policy:
+  create:
+    gap: permissions work at once in the emulator, on real AWS that can take minutes
+    evidence: phase-1/aws/3-remove-permission
+  update:
+    compared: [policy]
+    gap: permission changes work at once in the emulator, on real AWS they took minutes
+    evidence: phase-1/aws/3-remove-permission
+
+aws_cloudwatch_log_group:
+  create:
+    evidence: phase-1/aws/1-more-memory
