@@ -1,0 +1,8 @@
+aws_s3_bucket.taken: Creating...
+
+Error: creating S3 Bucket (noaa-ghcn-pds): operation error S3: CreateBucket, https response error StatusCode: 409, RequestID: K5FQ9TEXA17Z1NB1, HostID: y2ZiPuGtvKaj6h7COr+BMkkIdnQpcqdp/dYmLNmfT66HtTO/Vtpy/qA8poqkylqmP5GzOZ+QmCmrFBKrHKfT4JwPrZZcV6Xv, BucketAlreadyExists: The requested bucket name is not available. The bucket namespace is shared by all users of the system. Please select a different name and try again.
+
+  with aws_s3_bucket.taken,
+  on change.tf line 2, in resource "aws_s3_bucket" "taken":
+   2: resource "aws_s3_bucket" "taken" {
+

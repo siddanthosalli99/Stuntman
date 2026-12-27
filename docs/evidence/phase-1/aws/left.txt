@@ -1,0 +1,6 @@
+# 2026-12-27T21:01:58Z bash scenarios/aws/left.sh
+nothing left
+# resources tagged project=stuntman in ap-south-1:
+0
+# resources tagged project=stuntman in us-east-1:
+0

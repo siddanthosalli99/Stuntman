@@ -1,0 +1,67 @@
+{
+  "scenario": "5-taken-bucket-name",
+  "target": "aws",
+  "seconds": {
+    "1-base": 62.6,
+    "2-noise": 5.6,
+    "3-plan": 5.3,
+    "4-change": 2.7,
+    "5-go-back": 5.7,
+    "6-destroy": 56.6,
+    "total": 313.2
+  },
+  "noise": false,
+  "seeded": 40,
+  "requests_before": {
+    "sent": 14,
+    "failed": 0
+  },
+  "plan": [
+    {
+      "address": "aws_s3_bucket.taken",
+      "type": "aws_s3_bucket",
+      "actions": [
+        "create"
+      ]
+    }
+  ],
+  "after_change": {
+    "requests_during": {
+      "sent": 66,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 60,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": false
+  },
+  "apply_error": "Error: creating S3 Bucket (noaa-ghcn-pds): operation error S3: CreateBucket, https response error StatusCode: 409, RequestID: K5FQ9TEXA17Z1NB1, HostID: y2ZiPuGtvKaj6h7COr+BMkkIdnQpcqdp/dYmLNmfT66HtTO/Vtpy/qA8poqkylqmP5GzOZ+QmCmrFBKrHKfT4JwPrZZcV6Xv, BucketAlreadyExists: The requested bucket name is not available. The bucket namespace is shared by all users of the system. Please select a different name and try again.",
+  "after_going_back": {
+    "requests_during": {
+      "sent": 72,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 60,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": true
+  },
+  "verdict": "Failed",
+  "reasons": [
+    "the apply stopped",
+    "not covered: aws_s3_bucket.taken: S3 names are unique across all of AWS. The emulator can't know if another account owns this name"
+  ],
+  "destroyed": true
+}
