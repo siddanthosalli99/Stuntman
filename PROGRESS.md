@@ -1,7 +1,7 @@
 # Progress
 
 ## Now
-Phase 1 has run completely (28 December 2026). The result meets the "Go" rules. **Next: my decision, go, narrow or stop.** Phase 2 does not start before that.
+**Decision: Go** (28 December 2026). Phase 2, the rehearsal engine, is in progress.
 
 ## Phase 1: The five-change test
 | Step | Result | Evidence |
