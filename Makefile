@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help prepare up down smoke isolation test
+.PHONY: help prepare up down smoke isolation emulator test
 
 PROVIDER := registry.terraform.io/hashicorp/aws/6.75.0/linux_amd64
 IMAGES := $(shell grep -oE '[a-z./]+/[a-z]+:[0-9.]+@sha256:[0-9a-f]{64}' compose.yaml)
@@ -24,6 +24,7 @@ down: ## Stop the emulator and remove everything it created
 	docker compose --profile tools down --volumes --timeout 20
 	@docker ps -aq --filter label=floci_namespace=stuntman | xargs -r docker rm -f
 	@docker volume ls -q --filter label=floci_namespace=stuntman | xargs -r docker volume rm
+	@docker network ls -q --filter label=floci_namespace=stuntman | xargs -r docker network rm
 
 smoke: ## Create one S3 bucket on the emulator, then remove it
 	docker compose run --rm -T -v ./tests/smoke:/src:ro terraform 'cp -r /src/. . && terraform init -input=false -lockfile=readonly && terraform apply -no-color -input=false -auto-approve && terraform state show -no-color aws_s3_bucket.smoke && terraform destroy -no-color -input=false -auto-approve'
@@ -31,4 +32,7 @@ smoke: ## Create one S3 bucket on the emulator, then remove it
 isolation: ## Prove that no container can reach AWS, the internet or this laptop
 	bash tests/isolation/run.sh
 
-test: smoke isolation ## Run both
+emulator: ## Check that the emulator behaves as we expect
+	bash tests/emulator/run.sh
+
+test: smoke isolation emulator ## Run all three

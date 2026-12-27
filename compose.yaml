@@ -9,6 +9,9 @@ services:
       FLOCI_SERVICES_DOCKER_NETWORK: stuntman
       FLOCI_DOCKER_RESOURCE_NAMESPACE: stuntman
       FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "true"
+      # Real EC2 and ECS containers join a second network that reaches the internet.
+      FLOCI_SERVICES_EC2_MOCK: "true"
+      FLOCI_SERVICES_ECS_MOCK: "true"
       FLOCI_SERVICES_LAMBDA_RUNTIME_IMAGES__PYTHON3_14__: public.ecr.aws/lambda/python:3.14@sha256:ac9733382b5be786342d4b61733b9ffac44c1d8868158137052ac542b20437f7
     volumes:
       # Gives the emulator control of the Docker host. Only rehearse code you trust.

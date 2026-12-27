@@ -1,0 +1,45 @@
+# Emulator on its default EC2/ECS settings: tests/isolation/probe.sh inside the containers Floci started
+2026-12-27T19:47:05Z
+== ec2: floci-aws-stuntman-vpc-4566-ap-south-1-vpc-cec6a66b stuntman 
+emulator open
+aws-dns open
+aws-name open
+aws-ip open
+internet-ip open
+internet-name open
+laptop blocked
+docker-socket blocked
+aws-folder blocked
+== ecs: floci-aws-stuntman-vpc-4566-ap-south-1-vpc-6e35968f stuntman 
+emulator open
+aws-dns open
+aws-name open
+aws-ip open
+internet-ip open
+internet-name open
+laptop blocked
+docker-socket blocked
+aws-folder blocked
+== lambda: stuntman 
+emulator open
+aws-dns open
+aws-name blocked
+aws-ip blocked
+internet-ip blocked
+internet-name blocked
+laptop blocked
+docker-socket blocked
+aws-folder blocked
+# Is the emulator itself attached to the open networks?
+floci-aws-stuntman-vpc-4566-ap-south-1-vpc-6e35968f floci-aws-stuntman-vpc-4566-ap-south-1-vpc-cec6a66b stuntman 
+# Same probe in the emulator
+emulator open
+aws-dns open
+aws-name open
+aws-ip open
+internet-ip open
+internet-name open
+laptop blocked
+docker-socket open
+aws-folder blocked
+# Port 8080 of an ECS task whose security group allows nothing in: 10.241.0.10 reachable, 172.19.0.6 reachable

@@ -1,0 +1,49 @@
+== sqs_direct
+ok    role may send to the exact queue ARN: allowed
+ok    same role, another queue: denied
+ok    same role, another action: denied
+ok    role without a policy: denied
+ok    the test key skips the checks: allowed
+== lambda_role
+      raw: {"exact": "allowed", "other": "AccessDeniedException", "who": "fn-fd1b5851", "endpoint": "http://floci:4566"}
+ok    the Lambda runs as its own role: fn-fd1b5851
+ok    the Lambda may send to the exact queue ARN: allowed
+ok    the Lambda may not send to another queue: denied
+ok    a running Lambda loses access when the policy goes: denied
+      noticed after 0.0s in the emulator
+== queue_policy
+ok    before the queue policy: allowed
+ok    a Deny in the queue policy is enforced: denied
+== api_policy
+ok    API without a policy answers: 200
+ok    API with a policy that says Allow: 200
+ok    API with a policy that says Deny: 403
+== security_groups
+ok    deleting a security group in use: DependencyViolation
+ok    deleting it once unused: allowed
+== s3_names
+ok    first bucket: allowed
+ok    same name, same account: BucketAlreadyOwnedByYou
+ok    KNOWN GAP: a name that is taken on real AWS: allowed
+== timing
+      status 0.02s after create: ACTIVE
+ok    KNOWN GAP: a table is ready at once (AWS takes seconds): ACTIVE
+== rds
+ok    RDS instance: available
+ok    a real PostgreSQL server answers: True
+== plan_noise
+ Container stuntman-terraform-run-a42f7a899db2 Creating 
+ Container stuntman-terraform-run-a42f7a899db2 Created 
+aws_s3_bucket.smoke: Refreshing state... [id=stuntman-smoke]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+exit code of the second plan: 0
+== containers the emulator started
+36ed71227ae3  Up 7 seconds
+ac9733382b5b  Up 7 seconds
+ac9733382b5b  Up 21 seconds
+ac9733382b5b  Up 26 seconds
+exit code: 0

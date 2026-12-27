@@ -1,0 +1,6 @@
+# Only for step A: real EC2 and ECS containers, which CAN reach the internet.
+services:
+  floci:
+    environment:
+      FLOCI_SERVICES_EC2_MOCK: "false"
+      FLOCI_SERVICES_ECS_MOCK: "false"
