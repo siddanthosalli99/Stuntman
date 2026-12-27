@@ -14,6 +14,8 @@ Floci 2.7.0, pinned by digest, checked on 28 December 2026 with `make emulator`.
 | S3 name owned by another AWS account | **Accepted** | Never covered. This is change 5 |
 | Time until a DynamoDB table is ready | At once | Emulator seconds are not AWS seconds |
 | Second plan after an apply | No false changes, for one S3 bucket only | Still needs a noise baseline for each stack |
+| Function URL body sent as form data | Passed on as plain text. **AWS base64-encodes it** ([found on AWS](evidence/phase-1/aws-first-attempt/README.md)) | An app can work here and fail on AWS |
+| Permission changes | Work at once. **On AWS they took minutes** ([test](five-change-test.md)) | The length of an interruption is not covered |
 | Lambda and RDS | Real containers. PostgreSQL answers on its port | Good for real traffic |
 | EC2 and ECS | Real containers, but **they can reach the internet and AWS** | Switched to mock mode, so not covered |
 

@@ -58,6 +58,12 @@
 5. *Why not run the five changes on AWS at the same time?*
    A new account allows only 10 Lambda executions at once. Throttled requests would look like broken changes.
 
+6. *How close was the emulator to real AWS?*
+   Four of five changes ended the same way on the three points we had fixed before. The fifth, a bucket name owned by someone else, failed only on AWS. The rehearsal had marked it as not covered. That is one small stack and one AWS run per change, so it is a good sign and not proof.
+
+7. *What did real AWS show that the emulator didn't?*
+   Two things. AWS base64-encodes a request body labelled as form data, so our first attempt failed. And permission changes took minutes to spread: after we restored one, 1 of 60 requests still failed about 4 minutes later.
+
 **Trade-offs**
 - Mock mode for EC2 and ECS keeps the rehearsal closed, but code on those services can't be rehearsed.
 - Each rehearsal gets a new emulator. That costs time, but nothing leaks from one run into the next.

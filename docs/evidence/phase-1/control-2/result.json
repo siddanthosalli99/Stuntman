@@ -1,0 +1,55 @@
+{
+  "scenario": "0-no-change",
+  "target": "emulator",
+  "seconds": {
+    "1-base": 38.2,
+    "2-noise": 2.0,
+    "3-plan": 2.0,
+    "4-change": 1.6,
+    "5-go-back": 2.2,
+    "total": 115.9
+  },
+  "noise": false,
+  "seeded": 40,
+  "requests_before": {
+    "sent": 14,
+    "failed": 0
+  },
+  "plan": [],
+  "after_change": {
+    "requests_during": {
+      "sent": 27,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": true
+  },
+  "apply_error": null,
+  "after_going_back": {
+    "requests_during": {
+      "sent": 28,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": true
+  },
+  "verdict": "Passed",
+  "reasons": [],
+  "containers_left": 0
+}

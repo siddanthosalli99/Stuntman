@@ -2,7 +2,7 @@
 
 A rehearsal for Terraform changes: perform the change on a stand-in for AWS, show what happened, and say what could not be checked.
 
-**Status: early and unproven.** The rehearsal works on the emulator for five test changes. The comparison with real AWS, which decides whether the idea is worth building, has not run yet. See [the test](docs/five-change-test.md). See [PROGRESS.md](PROGRESS.md).
+**Status: early and unproven.** In a first test, the rehearsal matched real AWS for four of five Terraform changes. For the fifth it said that it could not know, which was right. That is one small stack and one AWS run per change. See [the test](docs/five-change-test.md). See [PROGRESS.md](PROGRESS.md).
 
 ## Try the setup
 
