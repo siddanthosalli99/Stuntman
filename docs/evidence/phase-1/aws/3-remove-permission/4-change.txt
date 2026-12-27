@@ -1,0 +1,4 @@
+aws_iam_role_policy.api: Modifying... [id=stuntman-orders-a5c80c-api:app]
+aws_iam_role_policy.api: Modifications complete after 2s [id=stuntman-orders-a5c80c-api:app]
+
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
