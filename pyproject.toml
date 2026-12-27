@@ -1,0 +1,39 @@
+[project]
+name = "stuntman"
+version = "0.1.0"
+description = "A rehearsal for Terraform changes on a stand-in for AWS"
+license = "MIT"
+requires-python = ">=3.14"
+dependencies = ["pydantic==2.14.4", "python-hcl2==8.3.0", "pyyaml==6.0.5", "typer==0.30.1"]
+
+[project.scripts]
+stuntman = "stuntman.cli:app"
+
+[dependency-groups]
+dev = ["mypy==2.5.0", "pytest==9.2.0", "ruff==0.17.8", "types-pyyaml==6.0.12.20261226"]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = [
+  "S101", # asserts are for tests
+  "S404", "S603", "S607", # running docker and git is what this tool does; never through a shell
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/probe.py" = ["S310"] # the address is always the emulator's
+
+[tool.mypy]
+strict = true
+files = ["src/stuntman"]
+exclude = ["probes/"] # runs in the Lambda image, next to boto3
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]

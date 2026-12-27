@@ -33,6 +33,7 @@ services:
       AWS_ENDPOINT_URL: http://floci:4566
     volumes:
       - ./scenarios/probe.py:/probe.py:ro
+      - ./src/stuntman/probes:/probes:ro
     networks: [stuntman]
 
   terraform:

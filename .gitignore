@@ -6,3 +6,6 @@
 # Downloaded providers and staged test files
 .cache/
 __pycache__/
+# Python environment and rehearsal reports
+.venv/
+stuntman-report/

@@ -1,0 +1,14 @@
+# How Stuntman rehearses this stack. In a real repo this file is in the top folder.
+terraform: infra
+variables:
+  suffix: rehearsal
+  token: rehearsal-token # Only the emulator sees it, so it isn't a secret.
+packages:
+  app.zip: app.py
+traffic:
+  url: aws_lambda_function_url.api.function_url
+  method: POST
+  headers: {x-token: rehearsal-token, Content-Type: application/json}
+  body: '{"id": "{id}", "created": "2026-12-28", "item": "item for {id}"}'
+  expect: 202
+  saved_in: [aws_dynamodb_table.orders, aws_s3_bucket.receipts]
