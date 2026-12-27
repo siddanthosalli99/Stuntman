@@ -1,0 +1,19 @@
+# REAL AWS. Used only by scenarios/aws/run.py: same images, open network, real credentials.
+services:
+  terraform:
+    user: "${HOST_USER}"
+    # On disk, so a crash can't lose track of real resources. The folder is git-ignored.
+    tmpfs: !override [/tmp]
+    environment: &real
+      AWS_ACCESS_KEY_ID: !reset null
+      AWS_SECRET_ACCESS_KEY: !reset null
+      AWS_ENDPOINT_URL: !reset null
+    volumes:
+      - ${WORK_DIR}:/work
+    networks: !override [aws]
+  probe:
+    environment: *real
+    networks: !override [aws]
+
+networks:
+  aws: {}

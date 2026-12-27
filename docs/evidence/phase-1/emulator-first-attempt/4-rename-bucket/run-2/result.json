@@ -1,0 +1,103 @@
+{
+  "scenario": "4-rename-bucket",
+  "target": "emulator",
+  "seconds": {
+    "1-base": 38.2,
+    "2-noise": 2.0,
+    "3-plan": 2.1,
+    "4-change": 1.6,
+    "5-go-back": 2.2,
+    "total": 110.5
+  },
+  "noise": false,
+  "seeded": 40,
+  "requests_before": {
+    "sent": 14,
+    "failed": 0
+  },
+  "plan": [
+    {
+      "address": "aws_iam_role_policy.api",
+      "type": "aws_iam_role_policy",
+      "actions": [
+        "update"
+      ]
+    },
+    {
+      "address": "aws_lambda_function.api",
+      "type": "aws_lambda_function",
+      "actions": [
+        "update"
+      ]
+    },
+    {
+      "address": "aws_s3_bucket.receipts",
+      "type": "aws_s3_bucket",
+      "actions": [
+        "delete",
+        "create"
+      ]
+    }
+  ],
+  "after_change": {
+    "requests_during": {
+      "sent": 27,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [
+      "receipt seed-00.json",
+      "receipt seed-01.json",
+      "receipt seed-02.json",
+      "receipt seed-03.json",
+      "receipt seed-04.json",
+      "receipt seed-05.json",
+      "receipt seed-06.json",
+      "receipt seed-07.json",
+      "receipt seed-08.json",
+      "receipt seed-09.json",
+      "receipt seed-10.json",
+      "receipt seed-11.json",
+      "receipt seed-12.json",
+      "receipt seed-13.json",
+      "receipt seed-14.json",
+      "receipt seed-15.json",
+      "receipt seed-16.json",
+      "receipt seed-17.json",
+      "receipt seed-18.json",
+      "receipt seed-19.json"
+    ],
+    "apply_ok": false
+  },
+  "apply_error": "Error: deleting S3 Bucket (stuntman-orders-254759-receipts): operation error S3: DeleteBucket, https response error StatusCode: 409, RequestID: 7573ff26-537b-4857-b655-2a9f99deee82, HostID: 7573ff26-537b-4857-b655-2a9f99deee82, api error BucketNotEmpty: The bucket you tried to delete is not empty",
+  "after_going_back": {
+    "requests_during": {
+      "sent": 28,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": true
+  },
+  "verdict": "Failed",
+  "reasons": [
+    "the apply stopped",
+    "data was lost: 20 of 40 records",
+    "not covered: aws_s3_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns this name"
+  ],
+  "containers_left": 0
+}

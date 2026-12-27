@@ -1,0 +1,63 @@
+{
+  "scenario": "1-more-memory",
+  "target": "emulator",
+  "seconds": {
+    "1-base": 38.2,
+    "2-noise": 2.0,
+    "3-plan": 2.0,
+    "4-change": 7.8,
+    "5-go-back": 8.4,
+    "total": 122.4
+  },
+  "noise": false,
+  "seeded": 40,
+  "requests_before": {
+    "sent": 14,
+    "failed": 0
+  },
+  "plan": [
+    {
+      "address": "aws_lambda_function.api",
+      "type": "aws_lambda_function",
+      "actions": [
+        "update"
+      ]
+    }
+  ],
+  "after_change": {
+    "requests_during": {
+      "sent": 40,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": true
+  },
+  "apply_error": null,
+  "after_going_back": {
+    "requests_during": {
+      "sent": 41,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": true
+  },
+  "verdict": "Passed",
+  "reasons": [],
+  "containers_left": 0
+}
