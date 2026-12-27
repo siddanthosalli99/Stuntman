@@ -67,3 +67,37 @@
 **Trade-offs**
 - Mock mode for EC2 and ECS keeps the rehearsal closed, but code on those services can't be rehearsed.
 - Each rehearsal gets a new emulator. That costs time, but nothing leaks from one run into the next.
+
+## Phase 2: the rehearsal engine
+
+**What we built.** A command that takes any two Git versions of a Terraform folder, performs the change on the emulator under traffic, goes back, and gives one of four verdicts. The Phase 1 script knew one stack. The engine reads what to do from `stuntman.yaml` and finds the data stores by itself.
+
+**Main ideas**
+- **Fail closed.** The report file says `Could not rehearse` before anything runs. Only a finished rehearsal replaces that. A crash can't look like a success.
+- **You can't catch `SIGKILL`.** The kernel ends the process at once. So a second small process, the guard, waits on a pipe. When the main process dies, the pipe closes, and the guard removes the containers.
+- **A failed tool is not a failed change.** If the emulator dies, every apply fails. The engine checks that the same emulator container is still running after each command, so this gives `Could not rehearse` and not `Failed`.
+- **Override files.** Terraform merges `*_override.tf` files into the code. That is how we replace the S3 backend with a local one and add `allowed_account_ids`, without touching the user's files.
+- **State, addresses and `moved`.** Terraform links code to real things by address. If you rename a resource in the code, Terraform wants to destroy and create it. A `moved` block says "same thing, new address", and the data stays.
+- **Noise.** A second plan without any change can still show differences. We record those first, and ignore a later difference only if it is exactly the same.
+
+**Likely questions**
+
+1. *How do you stop your tool from saying "Passed" when it crashed?*
+   "Passed" is written last, after all checks and the clean-up. Until then the report on disk says `Could not rehearse`. A test kills it at every step, in different ways, and checks this.
+
+2. *How do you check that data survived?*
+   We put known records in each store, save a hash of each one, and compare after the change and after going back. Counts alone would miss a record with changed content.
+
+3. *What happens with a resource type you never tested?*
+   The report says `Not covered`, and the verdict is at best `Needs attention`. That is annoying for users at first, but a wrong "Passed" is worse.
+
+4. *Which bug did the first real run find?*
+   The data check also read the app's own queue. Live traffic kept filling it, so the check never ended, and it took messages away from the app. Now it skips queues that a Lambda function reads, says so in the report, and has a time limit.
+
+5. *Why do you go back to the old version, if the change worked?*
+   Because a rollback is not always the reverse. If a change uses `moved`, the old code has no such block, so going back destroys the table and creates an empty one.
+
+**Trade-offs**
+- Always waiting 20 seconds after each apply makes a rehearsal slower, but short waits would miss late failures.
+- Messages in a queue that the app reads can't be checked, because reading them changes what the app gets.
+- The traffic uses the address from before the change, like real customers. If a change replaces the URL, the verdict is `Failed`, even if the new URL works.

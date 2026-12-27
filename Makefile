@@ -1,12 +1,23 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help prepare up down smoke isolation emulator test
+.PHONY: help install prepare up down smoke isolation emulator test unit
 
 PROVIDER := registry.terraform.io/hashicorp/aws/6.75.0/linux_amd64
 IMAGES := $(shell grep -oE '[a-z./]+/[a-z]+:[0-9.]+@sha256:[0-9a-f]{64}' compose.yaml)
 
 help: ## Show the commands
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 12
+
+install: ## Install Stuntman and its pinned packages in .venv
+	python3 -m venv .venv
+	.venv/bin/pip install -q uv==0.14.0
+	.venv/bin/uv sync -q --locked --inexact
+
+unit: ## Check the Python code: style, types and rules (seconds, no Docker)
+	.venv/bin/ruff check src tests/unit tests/engine
+	.venv/bin/ruff format --check src tests/unit tests/engine
+	.venv/bin/mypy
+	.venv/bin/pytest -q
 
 prepare: ## Download the pinned images and the AWS provider (needs internet)
 	@printf '%s\n' $(IMAGES) | xargs -P 3 -I{} sh -c 'docker image inspect {} >/dev/null 2>&1 || docker pull -q {}'
