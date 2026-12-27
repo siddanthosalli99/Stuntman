@@ -18,7 +18,7 @@ STUNTMAN = Path(sys.executable).parent / "stuntman"
 STEPS = range(9)
 # Ctrl+C and SIGTERM share one handler, so Ctrl+C gets three steps and the other two get all.
 CASES = [("SIGKILL", s) for s in STEPS] + [("SIGTERM", s) for s in STEPS] + [("SIGINT", s) for s in (1, 4, 8)]
-CASES += [("emulator dies", s) for s in range(1, 8)]
+CASES += [("floci dies", s) for s in range(1, 8)] + [("terraform dies", 4), ("probe dies", 5)]
 
 
 def owned(run_id):
@@ -55,8 +55,8 @@ def one(case):
     run_id = guard_of(run.pid)
     if step < 8:
         time.sleep(1)  # Into the step, not only at its first line.
-    if how == "emulator dies":
-        subprocess.run(["docker", "kill", f"{run_id}-floci-1"], capture_output=True)
+    if how.endswith(" dies"):
+        subprocess.run(["docker", "kill", f"{run_id}-{how.split()[0]}-1"], capture_output=True)
     else:
         run.send_signal(getattr(signal, how))
     run.communicate()
@@ -68,7 +68,7 @@ def one(case):
     left = owned(run_id)
     report = json.loads((out / "report.json").read_text())
     ok = report["verdict"] == "Could not rehearse" and not left and run.returncode != 0
-    print(f"{'ok  ' if ok else 'FAIL'}  {how:13} at step {step}: {report['verdict']} ({report['reasons'][0][:60]}), "
+    print(f"{'ok  ' if ok else 'FAIL'}  {how:14} at step {step}: {report['verdict']} ({report['reasons'][0][:60]}), "
           f"exit {run.returncode}, clean after {seconds} s, {len(left)} left", flush=True)  # fmt: skip
     return ok
 
