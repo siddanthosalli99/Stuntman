@@ -1,0 +1,8 @@
+# Terraform plans and state can contain secrets.
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform/
+# Downloaded providers and staged test files
+.cache/
+__pycache__/
