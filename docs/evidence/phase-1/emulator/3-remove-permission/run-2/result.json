@@ -4,10 +4,10 @@
   "seconds": {
     "1-base": 38.2,
     "2-noise": 2.0,
-    "3-plan": 2.0,
+    "3-plan": 1.9,
     "4-change": 1.6,
-    "5-go-back": 2.2,
-    "total": 116.6
+    "5-go-back": 2.3,
+    "total": 116.8
   },
   "noise": false,
   "seeded": 40,

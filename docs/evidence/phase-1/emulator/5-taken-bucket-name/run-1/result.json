@@ -5,9 +5,9 @@
     "1-base": 38.2,
     "2-noise": 2.0,
     "3-plan": 2.0,
-    "4-change": 1.6,
+    "4-change": 1.7,
     "5-go-back": 2.2,
-    "total": 117.9
+    "total": 118.0
   },
   "noise": false,
   "seeded": 40,

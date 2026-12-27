@@ -1,0 +1,545 @@
+aws_cloudwatch_log_group.worker: Refreshing state... [id=/aws/lambda/stuntman-orders-b49e31-worker]
+aws_cloudwatch_log_group.api: Refreshing state... [id=/aws/lambda/stuntman-orders-b49e31-api]
+aws_iam_role.worker: Refreshing state... [id=stuntman-orders-b49e31-worker]
+aws_iam_role.api: Refreshing state... [id=stuntman-orders-b49e31-api]
+aws_sqs_queue.orders: Refreshing state... [id=https://sqs.ap-south-1.amazonaws.com/<hidden>/stuntman-orders-b49e31]
+aws_dynamodb_table.orders: Refreshing state... [id=stuntman-orders-b49e31]
+aws_s3_bucket.receipts: Refreshing state... [id=stuntman-orders-b49e31-receipts]
+aws_iam_role_policy.api: Refreshing state... [id=stuntman-orders-b49e31-api:app]
+aws_iam_role_policy.worker: Refreshing state... [id=stuntman-orders-b49e31-worker:app]
+aws_lambda_function.api: Refreshing state... [id=stuntman-orders-b49e31-api]
+aws_lambda_function.worker: Refreshing state... [id=stuntman-orders-b49e31-worker]
+aws_lambda_function_url.api: Refreshing state... [id=stuntman-orders-b49e31-api]
+aws_lambda_event_source_mapping.worker: Refreshing state... [id=0d315802-5f7b-4644-a7d4-13a65dcf415a]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_cloudwatch_log_group.api will be destroyed
+  - resource "aws_cloudwatch_log_group" "api" {
+      - arn                         = "arn:aws:logs:ap-south-1:<hidden>:log-group:/aws/lambda/stuntman-orders-b49e31-api" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/aws/lambda/stuntman-orders-b49e31-api" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/aws/lambda/stuntman-orders-b49e31-api" -> null
+      - region                      = "ap-south-1" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "project" = "stuntman"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_group.worker will be destroyed
+  - resource "aws_cloudwatch_log_group" "worker" {
+      - arn                         = "arn:aws:logs:ap-south-1:<hidden>:log-group:/aws/lambda/stuntman-orders-b49e31-worker" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/aws/lambda/stuntman-orders-b49e31-worker" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/aws/lambda/stuntman-orders-b49e31-worker" -> null
+      - region                      = "ap-south-1" -> null
+      - retention_in_days           = 1 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "project" = "stuntman"
+        } -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_dynamodb_table.orders will be destroyed
+  - resource "aws_dynamodb_table" "orders" {
+      - arn                         = "arn:aws:dynamodb:ap-south-1:<hidden>:table/stuntman-orders-b49e31" -> null
+      - billing_mode                = "PAY_PER_REQUEST" -> null
+      - deletion_protection_enabled = false -> null
+      - hash_key                    = "id" -> null
+      - id                          = "stuntman-orders-b49e31" -> null
+      - name                        = "stuntman-orders-b49e31" -> null
+      - read_capacity               = 0 -> null
+      - region                      = "ap-south-1" -> null
+      - stream_enabled              = false -> null
+      - table_class                 = "STANDARD" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "project" = "stuntman"
+        } -> null
+      - write_capacity              = 0 -> null
+        # (3 unchanged attributes hidden)
+
+      - attribute {
+          - name = "id" -> null
+          - type = "S" -> null
+        }
+
+      - point_in_time_recovery {
+          - enabled                 = false -> null
+          - recovery_period_in_days = 0 -> null
+        }
+
+      - ttl {
+          - enabled        = false -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_iam_role.api will be destroyed
+  - resource "aws_iam_role" "api" {
+      - arn                   = "arn:aws:iam::<hidden>:role/stuntman-orders-b49e31-api" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-27T20:33:25Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "stuntman-orders-b49e31-api" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "stuntman-orders-b49e31-api" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "project" = "stuntman"
+        } -> null
+      - unique_id             = "AROAUFFJJXHVCYZXAJPXV" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "app" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = "s3:PutObject"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::stuntman-orders-b49e31-receipts/*"
+                        },
+                      - {
+                          - Action   = "sqs:SendMessage"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:sqs:ap-south-1:<hidden>:stuntman-orders-b49e31"
+                        },
+                      - {
+                          - Action   = [
+                              - "logs:CreateLogStream",
+                              - "logs:PutLogEvents",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:logs:ap-south-1:<hidden>:log-group:/aws/lambda/stuntman-orders-b49e31-api:*"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.worker will be destroyed
+  - resource "aws_iam_role" "worker" {
+      - arn                   = "arn:aws:iam::<hidden>:role/stuntman-orders-b49e31-worker" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-27T20:33:25Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "stuntman-orders-b49e31-worker" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "stuntman-orders-b49e31-worker" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "project" = "stuntman"
+        } -> null
+      - unique_id             = "AROAUFFJJXHVFY3LXJRUW" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "app" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "sqs:ReceiveMessage",
+                              - "sqs:DeleteMessage",
+                              - "sqs:GetQueueAttributes",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:sqs:ap-south-1:<hidden>:stuntman-orders-b49e31"
+                        },
+                      - {
+                          - Action   = "dynamodb:PutItem"
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:dynamodb:ap-south-1:<hidden>:table/stuntman-orders-b49e31"
+                        },
+                      - {
+                          - Action   = [
+                              - "logs:CreateLogStream",
+                              - "logs:PutLogEvents",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:logs:ap-south-1:<hidden>:log-group:/aws/lambda/stuntman-orders-b49e31-worker:*"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.api will be destroyed
+  - resource "aws_iam_role_policy" "api" {
+      - id          = "stuntman-orders-b49e31-api:app" -> null
+      - name        = "app" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "s3:PutObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::stuntman-orders-b49e31-receipts/*"
+                    },
+                  - {
+                      - Action   = "sqs:SendMessage"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sqs:ap-south-1:<hidden>:stuntman-orders-b49e31"
+                    },
+                  - {
+                      - Action   = [
+                          - "logs:CreateLogStream",
+                          - "logs:PutLogEvents",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:logs:ap-south-1:<hidden>:log-group:/aws/lambda/stuntman-orders-b49e31-api:*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "stuntman-orders-b49e31-api" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.worker will be destroyed
+  - resource "aws_iam_role_policy" "worker" {
+      - id          = "stuntman-orders-b49e31-worker:app" -> null
+      - name        = "app" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "sqs:ReceiveMessage",
+                          - "sqs:DeleteMessage",
+                          - "sqs:GetQueueAttributes",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sqs:ap-south-1:<hidden>:stuntman-orders-b49e31"
+                    },
+                  - {
+                      - Action   = "dynamodb:PutItem"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:dynamodb:ap-south-1:<hidden>:table/stuntman-orders-b49e31"
+                    },
+                  - {
+                      - Action   = [
+                          - "logs:CreateLogStream",
+                          - "logs:PutLogEvents",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:logs:ap-south-1:<hidden>:log-group:/aws/lambda/stuntman-orders-b49e31-worker:*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "stuntman-orders-b49e31-worker" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_lambda_event_source_mapping.worker will be destroyed
+  - resource "aws_lambda_event_source_mapping" "worker" {
+      - arn                                = "arn:aws:lambda:ap-south-1:<hidden>:event-source-mapping:0d315802-5f7b-4644-a7d4-13a65dcf415a" -> null
+      - batch_size                         = 10 -> null
+      - bisect_batch_on_function_error     = false -> null
+      - enabled                            = true -> null
+      - event_source_arn                   = "arn:aws:sqs:ap-south-1:<hidden>:stuntman-orders-b49e31" -> null
+      - function_arn                       = "arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-worker" -> null
+      - function_name                      = "arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-worker" -> null
+      - function_response_types            = [] -> null
+      - id                                 = "0d315802-5f7b-4644-a7d4-13a65dcf415a" -> null
+      - last_modified                      = "2026-12-27T20:33:58Z" -> null
+      - maximum_batching_window_in_seconds = 0 -> null
+      - maximum_record_age_in_seconds      = 0 -> null
+      - maximum_retry_attempts             = 0 -> null
+      - parallelization_factor             = 0 -> null
+      - queues                             = [] -> null
+      - region                             = "ap-south-1" -> null
+      - state                              = "Enabled" -> null
+      - state_transition_reason            = "USER_INITIATED" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {
+          - "project" = "stuntman"
+        } -> null
+      - topics                             = [] -> null
+      - tumbling_window_in_seconds         = 0 -> null
+      - uuid                               = "0d315802-5f7b-4644-a7d4-13a65dcf415a" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_lambda_function.api will be destroyed
+  - resource "aws_lambda_function" "api" {
+      - architectures                  = [
+          - "x86_64",
+        ] -> null
+      - arn                            = "arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-api" -> null
+      - code_sha256                    = "p8S/Rss93ab+fZXYwU++1l6oImU2ooJSJm6Q703COyY=" -> null
+      - filename                       = "app.zip" -> null
+      - function_name                  = "stuntman-orders-b49e31-api" -> null
+      - handler                        = "app.api" -> null
+      - id                             = "stuntman-orders-b49e31-api" -> null
+      - invoke_arn                     = "arn:aws:apigateway:ap-south-1:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-api/invocations" -> null
+      - last_modified                  = "2026-12-27T20:33:57.006+0000" -> null
+      - layers                         = [] -> null
+      - memory_size                    = 256 -> null
+      - package_type                   = "Zip" -> null
+      - publish                        = false -> null
+      - qualified_arn                  = "arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-api:$LATEST" -> null
+      - qualified_invoke_arn           = "arn:aws:apigateway:ap-south-1:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-api:$LATEST/invocations" -> null
+      - region                         = "ap-south-1" -> null
+      - reserved_concurrent_executions = -1 -> null
+      - response_streaming_invoke_arn  = "arn:aws:apigateway:ap-south-1:lambda:path/2021-11-15/functions/arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-api/response-streaming-invocations" -> null
+      - role                           = "arn:aws:iam::<hidden>:role/stuntman-orders-b49e31-api" -> null
+      - runtime                        = "python3.14" -> null
+      - skip_destroy                   = false -> null
+      - source_code_hash               = "p8S/Rss93ab+fZXYwU++1l6oImU2ooJSJm6Q703COyY=" -> null
+      - source_code_size               = 1025 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "project" = "stuntman"
+        } -> null
+      - timeout                        = 10 -> null
+      - version                        = "$LATEST" -> null
+        # (7 unchanged attributes hidden)
+
+      - environment {
+          - variables = {
+              - "BUCKET"    = "stuntman-orders-b49e31-receipts"
+              - "QUEUE_URL" = "https://sqs.ap-south-1.amazonaws.com/<hidden>/stuntman-orders-b49e31"
+              - "TOKEN"     = (sensitive value)
+            } -> null
+        }
+
+      - ephemeral_storage {
+          - size = 512 -> null
+        }
+
+      - logging_config {
+          - log_format            = "Text" -> null
+          - log_group             = "/aws/lambda/stuntman-orders-b49e31-api" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - tracing_config {
+          - mode = "PassThrough" -> null
+        }
+    }
+
+  # aws_lambda_function.worker will be destroyed
+  - resource "aws_lambda_function" "worker" {
+      - architectures                  = [
+          - "x86_64",
+        ] -> null
+      - arn                            = "arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-worker" -> null
+      - code_sha256                    = "p8S/Rss93ab+fZXYwU++1l6oImU2ooJSJm6Q703COyY=" -> null
+      - filename                       = "app.zip" -> null
+      - function_name                  = "stuntman-orders-b49e31-worker" -> null
+      - handler                        = "app.worker" -> null
+      - id                             = "stuntman-orders-b49e31-worker" -> null
+      - invoke_arn                     = "arn:aws:apigateway:ap-south-1:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-worker/invocations" -> null
+      - last_modified                  = "2026-12-27T20:33:50.976+0000" -> null
+      - layers                         = [] -> null
+      - memory_size                    = 256 -> null
+      - package_type                   = "Zip" -> null
+      - publish                        = false -> null
+      - qualified_arn                  = "arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-worker:$LATEST" -> null
+      - qualified_invoke_arn           = "arn:aws:apigateway:ap-south-1:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-worker:$LATEST/invocations" -> null
+      - region                         = "ap-south-1" -> null
+      - reserved_concurrent_executions = -1 -> null
+      - response_streaming_invoke_arn  = "arn:aws:apigateway:ap-south-1:lambda:path/2021-11-15/functions/arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-worker/response-streaming-invocations" -> null
+      - role                           = "arn:aws:iam::<hidden>:role/stuntman-orders-b49e31-worker" -> null
+      - runtime                        = "python3.14" -> null
+      - skip_destroy                   = false -> null
+      - source_code_hash               = "p8S/Rss93ab+fZXYwU++1l6oImU2ooJSJm6Q703COyY=" -> null
+      - source_code_size               = 1025 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {
+          - "project" = "stuntman"
+        } -> null
+      - timeout                        = 10 -> null
+      - version                        = "$LATEST" -> null
+        # (7 unchanged attributes hidden)
+
+      - environment {
+          - variables = {
+              - "TABLE" = "stuntman-orders-b49e31"
+            } -> null
+        }
+
+      - ephemeral_storage {
+          - size = 512 -> null
+        }
+
+      - logging_config {
+          - log_format            = "Text" -> null
+          - log_group             = "/aws/lambda/stuntman-orders-b49e31-worker" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - tracing_config {
+          - mode = "PassThrough" -> null
+        }
+    }
+
+  # aws_lambda_function_url.api will be destroyed
+  - resource "aws_lambda_function_url" "api" {
+      - authorization_type = "NONE" -> null
+      - function_arn       = "arn:aws:lambda:ap-south-1:<hidden>:function:stuntman-orders-b49e31-api" -> null
+      - function_name      = "stuntman-orders-b49e31-api" -> null
+      - function_url       = "https://2sv7ybb2foxp25etnaa5g2sbg40miine.lambda-url.ap-south-1.on.aws/" -> null
+      - id                 = "stuntman-orders-b49e31-api" -> null
+      - invoke_mode        = "BUFFERED" -> null
+      - region             = "ap-south-1" -> null
+      - url_id             = "2sv7ybb2foxp25etnaa5g2sbg40miine" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_s3_bucket.receipts will be destroyed
+  - resource "aws_s3_bucket" "receipts" {
+      - arn                         = "arn:aws:s3:::stuntman-orders-b49e31-receipts" -> null
+      - bucket                      = "stuntman-orders-b49e31-receipts" -> null
+      - bucket_domain_name          = "stuntman-orders-b49e31-receipts.s3.amazonaws.com" -> null
+      - bucket_namespace            = "global" -> null
+      - bucket_region               = "ap-south-1" -> null
+      - bucket_regional_domain_name = "stuntman-orders-b49e31-receipts.s3.ap-south-1.amazonaws.com" -> null
+      - force_destroy               = false -> null
+      - hosted_zone_id              = "Z11RGJOFQNVJUP" -> null
+      - id                          = "stuntman-orders-b49e31-receipts" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "ap-south-1" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {
+          - "project" = "stuntman"
+        } -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "8a8b31cd6338bb6d2656c6f0ef40b81dd320f9a49f9d1efefc0678ba816ca358" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_sqs_queue.orders will be destroyed
+  - resource "aws_sqs_queue" "orders" {
+      - arn                               = "arn:aws:sqs:ap-south-1:<hidden>:stuntman-orders-b49e31" -> null
+      - content_based_deduplication       = false -> null
+      - delay_seconds                     = 0 -> null
+      - fifo_queue                        = false -> null
+      - id                                = "https://sqs.ap-south-1.amazonaws.com/<hidden>/stuntman-orders-b49e31" -> null
+      - kms_data_key_reuse_period_seconds = 300 -> null
+      - max_message_size                  = 262144 -> null
+      - message_retention_seconds         = 345600 -> null
+      - name                              = "stuntman-orders-b49e31" -> null
+      - receive_wait_time_seconds         = 0 -> null
+      - region                            = "ap-south-1" -> null
+      - sqs_managed_sse_enabled           = true -> null
+      - tags                              = {} -> null
+      - tags_all                          = {
+          - "project" = "stuntman"
+        } -> null
+      - url                               = "https://sqs.ap-south-1.amazonaws.com/<hidden>/stuntman-orders-b49e31" -> null
+      - visibility_timeout_seconds        = 30 -> null
+        # (7 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 13 to destroy.
+aws_lambda_function_url.api: Destroying... [id=stuntman-orders-b49e31-api]
+aws_lambda_event_source_mapping.worker: Destroying... [id=0d315802-5f7b-4644-a7d4-13a65dcf415a]
+aws_lambda_function_url.api: Destruction complete after 1s
+aws_lambda_function.api: Destroying... [id=stuntman-orders-b49e31-api]
+aws_lambda_function.api: Destruction complete after 5s
+aws_iam_role_policy.api: Destroying... [id=stuntman-orders-b49e31-api:app]
+aws_iam_role_policy.api: Destruction complete after 1s
+aws_cloudwatch_log_group.api: Destroying... [id=/aws/lambda/stuntman-orders-b49e31-api]
+aws_iam_role.api: Destroying... [id=stuntman-orders-b49e31-api]
+aws_s3_bucket.receipts: Destroying... [id=stuntman-orders-b49e31-receipts]
+aws_cloudwatch_log_group.api: Destruction complete after 0s
+aws_s3_bucket.receipts: Destruction complete after 1s
+aws_iam_role.api: Destruction complete after 1s
+aws_lambda_event_source_mapping.worker: Still destroying... [id=0d315802-5f7b-4644-a7d4-13a65dcf415a, 00m10s elapsed]
+aws_lambda_event_source_mapping.worker: Destruction complete after 14s
+aws_lambda_function.worker: Destroying... [id=stuntman-orders-b49e31-worker]
+aws_lambda_function.worker: Destruction complete after 6s
+aws_iam_role_policy.worker: Destroying... [id=stuntman-orders-b49e31-worker:app]
+aws_iam_role_policy.worker: Destruction complete after 0s
+aws_cloudwatch_log_group.worker: Destroying... [id=/aws/lambda/stuntman-orders-b49e31-worker]
+aws_sqs_queue.orders: Destroying... [id=https://sqs.ap-south-1.amazonaws.com/<hidden>/stuntman-orders-b49e31]
+aws_iam_role.worker: Destroying... [id=stuntman-orders-b49e31-worker]
+aws_dynamodb_table.orders: Destroying... [id=stuntman-orders-b49e31]
+aws_cloudwatch_log_group.worker: Destruction complete after 0s
+aws_iam_role.worker: Destruction complete after 1s
+aws_dynamodb_table.orders: Destruction complete after 7s
+aws_sqs_queue.orders: Still destroying... [id=https://sqs.ap-south-1.amazonaws.com/<hidden>/stuntman-orders-b49e31, 00m10s elapsed]
+aws_sqs_queue.orders: Still destroying... [id=https://sqs.ap-south-1.amazonaws.com/<hidden>/stuntman-orders-b49e31, 00m20s elapsed]
+aws_sqs_queue.orders: Still destroying... [id=https://sqs.ap-south-1.amazonaws.com/<hidden>/stuntman-orders-b49e31, 00m30s elapsed]
+aws_sqs_queue.orders: Still destroying... [id=https://sqs.ap-south-1.amazonaws.com/<hidden>/stuntman-orders-b49e31, 00m40s elapsed]
+aws_sqs_queue.orders: Destruction complete after 43s
+
+Destroy complete! Resources: 13 destroyed.

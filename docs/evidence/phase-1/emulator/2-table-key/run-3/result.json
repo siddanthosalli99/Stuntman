@@ -4,10 +4,10 @@
   "seconds": {
     "1-base": 38.1,
     "2-noise": 2.0,
-    "3-plan": 2.0,
+    "3-plan": 2.2,
     "4-change": 7.7,
     "5-go-back": 8.2,
-    "total": 129.9
+    "total": 130.5
   },
   "noise": false,
   "seeded": 40,
@@ -34,7 +34,7 @@
   ],
   "after_change": {
     "requests_during": {
-      "sent": 39,
+      "sent": 40,
       "failed": 0
     },
     "requests_at_the_end": {
@@ -72,7 +72,7 @@
   "apply_error": null,
   "after_going_back": {
     "requests_during": {
-      "sent": 40,
+      "sent": 41,
       "failed": 0
     },
     "requests_at_the_end": {
