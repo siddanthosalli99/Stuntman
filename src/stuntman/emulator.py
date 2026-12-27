@@ -54,7 +54,7 @@ class Emulator:
         # Real AWS settings never reach Docker, and nobody's Compose settings change ours.
         kept = {k: v for k, v in os.environ.items() if not k.startswith(("AWS_", "TF_", "COMPOSE_"))}
         self.env = kept | {"STUNTMAN_ID": self.id}
-        self.started = ""
+        self.started: list[str] = []
         # Cleans up if this process is killed: its input ends when we are gone.
         self.guard = subprocess.Popen(
             [sys.executable, "-m", "stuntman.emulator", self.id],
@@ -86,16 +86,15 @@ class Emulator:
         self.started = self.state()
         self.check_isolation()
 
-    def state(self) -> str:
-        return " ".join(
-            docker("ps", "-q", "--no-trunc", "--filter", f"label=com.docker.compose.project={self.id}",
-                   "--filter", "label=com.docker.compose.service=floci", "--filter", "status=running")
-        )  # fmt: skip
+    def state(self) -> list[str]:
+        """Our three running containers: the emulator, Terraform and the probe."""
+        label = f"label=com.docker.compose.project={self.id}"
+        return sorted(docker("ps", "-q", "--no-trunc", "--filter", label, "--filter", "status=running"))
 
     def check_alive(self) -> None:
         """A dead emulator makes every apply fail. That says nothing about the change."""
-        if not self.started or self.state() != self.started:
-            raise CouldNotRehearse("the emulator crashed")
+        if len(self.started) != 3 or self.state() != self.started:
+            raise CouldNotRehearse("the emulator or one of our own containers crashed")
 
     def check_isolation(self) -> None:
         """Fail closed: every container is on our one network, and that network has no way out."""
