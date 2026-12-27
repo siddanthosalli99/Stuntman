@@ -1,0 +1,50 @@
+name: stuntman
+
+services:
+  floci:
+    image: floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687
+    environment:
+      FLOCI_HOSTNAME: floci
+      FLOCI_BASE_URL: http://floci:4566
+      FLOCI_SERVICES_DOCKER_NETWORK: stuntman
+      FLOCI_DOCKER_RESOURCE_NAMESPACE: stuntman
+      FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "true"
+      FLOCI_SERVICES_LAMBDA_RUNTIME_IMAGES__PYTHON3_14__: public.ecr.aws/lambda/python:3.14@sha256:ac9733382b5be786342d4b61733b9ffac44c1d8868158137052ac542b20437f7
+    volumes:
+      # Gives the emulator control of the Docker host. Only rehearse code you trust.
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      stuntman:
+        # The provider calls S3 Control at <account>.<endpoint host>.
+        aliases: ["000000000000.floci"]
+
+  terraform:
+    image: hashicorp/terraform:1.16.1@sha256:f4d9594d2c8010c03f0149352682166410c58c21d46344cf256fd5a4b721a011
+    profiles: [tools]
+    entrypoint: [sh, -c]
+    working_dir: /work
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/work, /tmp]
+    environment:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      # One setting for every AWS service, so none can be forgotten.
+      AWS_ENDPOINT_URL: http://floci:4566
+      AWS_EC2_METADATA_DISABLED: "true"
+      TF_CLI_CONFIG_FILE: /terraform.rc
+      TF_IN_AUTOMATION: "1"
+      CHECKPOINT_DISABLE: "1"
+    volumes:
+      - ./.cache/providers:/providers:ro
+      - ./terraform.rc:/terraform.rc:ro
+    networks: [stuntman]
+
+networks:
+  stuntman:
+    name: stuntman
+    internal: true
+    driver_opts:
+      # No gateway address on the host, so containers can't reach the laptop either.
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
