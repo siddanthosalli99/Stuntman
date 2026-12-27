@@ -1,0 +1,45 @@
+bash tests/isolation/run.sh
+Control: the same probe on a normal Docker network
+ok    control aws-dns: open
+ok    control aws-name: open
+ok    control aws-ip: open
+ok    control internet-ip: open
+ok    control internet-name: open
+ok    control laptop: open
+Container: terraform
+ok    terraform emulator: open
+ok    terraform aws-dns: blocked
+ok    terraform aws-name: blocked
+ok    terraform aws-ip: blocked
+ok    terraform internet-ip: blocked
+ok    terraform internet-name: blocked
+ok    terraform laptop: blocked
+ok    terraform aws-folder: blocked
+Container: emulator
+ok    emulator emulator: open
+ok    emulator aws-dns: blocked
+ok    emulator aws-name: blocked
+ok    emulator aws-ip: blocked
+ok    emulator internet-ip: blocked
+ok    emulator internet-name: blocked
+ok    emulator laptop: blocked
+ok    emulator aws-folder: blocked
+Container: lambda
+ok    lambda emulator: open
+ok    lambda aws-dns: blocked
+ok    lambda aws-name: blocked
+ok    lambda aws-ip: blocked
+ok    lambda internet-ip: blocked
+ok    lambda internet-name: blocked
+ok    lambda laptop: blocked
+ok    lambda aws-folder: blocked
+ok    terraform docker-socket: blocked
+ok    lambda docker-socket: blocked
+Setup
+ok    terraform AWS settings: AWS_ACCESS_KEY_ID=test AWS_EC2_METADATA_DISABLED=true AWS_ENDPOINT_URL=http://floci:4566 AWS_SECRET_ACCESS_KEY=test
+ok    terraform without the emulator address: refused
+ok      because AWS was unreachable: yes
+ok    networks used by containers the emulator started: stuntman
+
+Isolation test passed
+exit 0

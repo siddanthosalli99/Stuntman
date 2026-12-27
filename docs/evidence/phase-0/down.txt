@@ -1,0 +1,9 @@
+$ make down
+docker compose --profile tools down --volumes --timeout 20
+ Container stuntman-floci-1 Stopping 
+ Container stuntman-floci-1 Stopped 
+ Container stuntman-floci-1 Removing 
+ Container stuntman-floci-1 Removed 
+ Network stuntman Removing 
+ Network stuntman Removed 
+left over: 0 containers, 0 volumes, 0 networks
