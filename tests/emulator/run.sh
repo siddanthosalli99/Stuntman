@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Step A: check the emulator's behaviour. Needs `make up` first.
 # Usage: run.sh [check ...]   Runs the checks side by side; exits non-zero on any difference.
+# ec2_instance and ecs_task only mean something with unsafe-vpc.yaml, so they are not in the default list.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-[ $# -gt 0 ] || set -- sqs_direct lambda_role queue_policy api_policy security_groups s3_names timing rds ec2_instance ecs_task plan_noise
-image=$(grep -o 'public.ecr.aws/lambda/python:3.14@sha256:[0-9a-f]*' compose.yaml)
+[ $# -gt 0 ] || set -- sqs_direct lambda_role queue_policy api_policy security_groups s3_names timing rds plan_noise
+image=$(grep -om1 'public.ecr.aws/lambda/python:3.14@sha256:[0-9a-f]*' compose.yaml)
 out=$(mktemp -d); trap 'rm -rf "$out"' EXIT
 
 one() {

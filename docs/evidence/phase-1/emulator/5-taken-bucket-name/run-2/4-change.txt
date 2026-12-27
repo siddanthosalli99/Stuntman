@@ -1,0 +1,4 @@
+aws_s3_bucket.taken: Creating...
+aws_s3_bucket.taken: Creation complete after 0s [id=noaa-ghcn-pds]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.

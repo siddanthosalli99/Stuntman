@@ -30,3 +30,34 @@
 **Trade-offs**
 - The provider is downloaded beforehand (`make prepare`), so a rehearsal needs no internet but every provider must be known in advance.
 - State lives in memory and disappears with the container. That suits a rehearsal and keeps secrets off the disk.
+
+## Phase 1: the five-change test
+
+**What we built.** A small orders service, five Terraform changes, and a script that builds the old version on the emulator, sends traffic, applies the change, checks requests and data, goes back and checks again. The expected results were committed before any change ran.
+
+**Main ideas**
+- **Expected results first.** If you write them afterwards, you explain what you saw. Git history proves the order.
+- **A plan shows intent, not outcome.** Change 3 is one harmless-looking update in the plan. The apply succeeds, and then every request fails.
+- **Replacement destroys first by default.** A new DynamoDB key means a new table, so the rows are gone. Going back restores the table, not the rows.
+- **"I don't know" is a result.** The emulator accepts a bucket name that another account owns. The verdict is `Needs attention`, because we know that it can't know.
+
+**Likely questions**
+
+1. *How do you know that change 3 fails for the right reason?*
+   The emulator's log shows that the function's own role was denied `sqs:SendMessage`. Step A also proved that a role limited to one exact queue is allowed there and refused elsewhere.
+
+2. *Did your tool ever get something wrong?*
+   Yes. In the first 15 runs, change 4 also reported lost data. After a failed apply, Terraform's outputs already show the new bucket name, although that bucket was never created, so our check looked in the wrong place. It now reads names from the resources in the state. The wrong results are still published.
+
+3. *What was the most dangerous thing you found?*
+   Floci puts EC2 and ECS containers on a second Docker network that reaches the internet, and joins it itself. Our first isolation test missed it. Now those services run in mock mode, and the test creates VPC resources and fails if an extra network appears.
+
+4. *Why is the real state kept on disk when you run on AWS, but in memory on the emulator?*
+   If the emulator's state is lost, we throw the emulator away. If the real state is lost, real resources keep running and Terraform no longer knows them.
+
+5. *Why not run the five changes on AWS at the same time?*
+   A new account allows only 10 Lambda executions at once. Throttled requests would look like broken changes.
+
+**Trade-offs**
+- Mock mode for EC2 and ECS keeps the rehearsal closed, but code on those services can't be rehearsed.
+- Each rehearsal gets a new emulator. That costs time, but nothing leaks from one run into the next.

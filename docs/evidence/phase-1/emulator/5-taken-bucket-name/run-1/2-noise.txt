@@ -1,0 +1,18 @@
+aws_iam_role.api: Refreshing state... [id=stuntman-orders-84b7a5-api]
+aws_iam_role.worker: Refreshing state... [id=stuntman-orders-84b7a5-worker]
+aws_cloudwatch_log_group.worker: Refreshing state... [id=/aws/lambda/stuntman-orders-84b7a5-worker]
+aws_sqs_queue.orders: Refreshing state... [id=http://floci:4566/000000000000/stuntman-orders-84b7a5]
+aws_cloudwatch_log_group.api: Refreshing state... [id=/aws/lambda/stuntman-orders-84b7a5-api]
+aws_s3_bucket.receipts: Refreshing state... [id=stuntman-orders-84b7a5-receipts]
+aws_dynamodb_table.orders: Refreshing state... [id=stuntman-orders-84b7a5]
+aws_iam_role_policy.worker: Refreshing state... [id=stuntman-orders-84b7a5-worker:app]
+aws_lambda_function.worker: Refreshing state... [id=stuntman-orders-84b7a5-worker]
+aws_iam_role_policy.api: Refreshing state... [id=stuntman-orders-84b7a5-api:app]
+aws_lambda_function.api: Refreshing state... [id=stuntman-orders-84b7a5-api]
+aws_lambda_event_source_mapping.worker: Refreshing state... [id=b5be872a-529b-4cf3-9269-65433895efc1]
+aws_lambda_function_url.api: Refreshing state... [id=stuntman-orders-84b7a5-api]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """The same rehearsal steps, but on REAL AWS, to compare with the emulator.
 
+Run one at a time: a new AWS account allows only 10 Lambda executions at once.
+
 Usage: run.py                                  plan the base version only (reads, changes nothing)
        run.py --approved <scenario> <folder>   build, change, go back and destroy, on real AWS
 """
@@ -17,7 +19,6 @@ import rehearse
 
 ROOT = rehearse.ROOT
 CREDENTIALS = ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN")
-rehearse.SETTLE = 240  # New IAM rules take time to spread on AWS.
 rehearse.FINAL = 30
 
 
@@ -92,6 +93,8 @@ if __name__ == "__main__":
     if scenario.name.startswith("5-"):
         # Change 5 only makes sense while somebody else owns the name.
         urllib.request.urlopen("https://noaa-ghcn-pds.s3.amazonaws.com/?max-keys=1", timeout=10)
+    # Permission changes take time to spread on AWS.
+    rehearse.SETTLE = 240 if scenario.name.startswith("3-") else 60
     folder.mkdir(parents=True, exist_ok=True)
     answer = OnAws(scenario, folder).run()
     print(f"{answer['scenario']}: {answer['verdict']} in {answer['seconds']['total']}s {answer['reasons']} destroyed: {answer['destroyed']}")
