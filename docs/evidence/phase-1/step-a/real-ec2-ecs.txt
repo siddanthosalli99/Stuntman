@@ -1,0 +1,11 @@
+== ec2_instance
+ok    EC2 instance: running
+== ecs_task
+ok    ECS task: RUNNING
+      raw: {"containers": [{"containerArn": "arn:aws:ecs:ap-south-1:000000000000:container/ad72f6f48909483ba68daae418ce10a0/web", "taskArn": "arn:aws:ecs:ap-south-1:000000000000:task/c-3613159e/ad72f6f48909483ba68daae418ce10a0", "name": "web", "image": "public.ecr.aws/lambda/python:3.14@sha256:ac9733382b5be786342d4b61733b9ffac44c1d8868158137052ac542b20437f7", "imageDigest": "sha256:ac9733382b5be786342d4b61733b9ffac44c1d8868158137052ac542b20437f7", "runtimeId": "c6d02c652ebfb2f4f3911b4854c992834aa8176055fad0137ffa88b3d1805196", "lastStatus": "RUNNING", "networkBindings": [{"bindIP": "0.0.0.0", "containerPort": 8080, "hostPort": 8080, "protocol": "tcp"}], "networkInterfaces": [{"attachmentId": "eni-attach-eni-f6c9a6eb6e1f5430a", "privateIpv4Address": "10.241.0.10"}], "cpu": "0"}], "attachments": [{"id": "eni-attach-eni-f6c9a6eb6e1f5430a", "type": "ElasticNetworkInterface", "status": "ATTACHED", "details": [{"name": "subnetId", "value": "subnet-d2243bff"}, {"name": "networkInterfaceId", "value": "eni-f6c9a6eb6e1f5430a"}, {"name": "macAddress", "value": "02:fd:44:1f:46:2c"}, {"name": "privateDnsName", "value": "ip-10-241-0-10.ap-south-1.compute.internal"}, {"name": "privateIPv4Address", "value": "10.241.0.10"}]}], "stoppedReason": null}
+== containers the emulator started
+ac9733382b5b  Up 1 second
+deacde40308b  Up 3 seconds
+ac9733382b5b  Up 5 seconds
+ac9733382b5b  Up 10 seconds
+deacde40308b  Up 15 seconds
