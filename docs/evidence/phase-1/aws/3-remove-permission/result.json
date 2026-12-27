@@ -1,0 +1,67 @@
+{
+  "scenario": "3-remove-permission",
+  "target": "aws",
+  "seconds": {
+    "1-base": 57.0,
+    "2-noise": 5.9,
+    "3-plan": 5.3,
+    "4-change": 3.2,
+    "5-go-back": 7.3,
+    "6-destroy": 68.7,
+    "total": 685.1
+  },
+  "noise": false,
+  "seeded": 40,
+  "requests_before": {
+    "sent": 14,
+    "failed": 0
+  },
+  "plan": [
+    {
+      "address": "aws_iam_role_policy.api",
+      "type": "aws_iam_role_policy",
+      "actions": [
+        "update"
+      ]
+    }
+  ],
+  "after_change": {
+    "requests_during": {
+      "sent": 427,
+      "failed": 386
+    },
+    "requests_at_the_end": {
+      "sent": 60,
+      "failed": 60
+    },
+    "new_order": {
+      "status": 502,
+      "saved": false
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": true
+  },
+  "apply_error": null,
+  "after_going_back": {
+    "requests_during": {
+      "sent": 434,
+      "failed": 82
+    },
+    "requests_at_the_end": {
+      "sent": 60,
+      "failed": 1
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": true
+  },
+  "verdict": "Failed",
+  "reasons": [
+    "the app is broken after the change",
+    "going back didn't work"
+  ],
+  "destroyed": true
+}
