@@ -1,0 +1,34 @@
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+.PHONY: help prepare up down smoke isolation test
+
+PROVIDER := registry.terraform.io/hashicorp/aws/6.75.0/linux_amd64
+IMAGES := $(shell grep -oE '[a-z./]+/[a-z]+:[0-9.]+@sha256:[0-9a-f]{64}' compose.yaml)
+
+help: ## Show the commands
+	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/' | expand -t 12
+
+prepare: ## Download the pinned images and the AWS provider (needs internet)
+	@printf '%s\n' $(IMAGES) | xargs -P 3 -I{} sh -c 'docker image inspect {} >/dev/null 2>&1 || docker pull -q {}'
+	@test -d .cache/providers/$(PROVIDER) || { \
+	  set -e; mkdir -p .cache/zip; \
+	  (cd tests/smoke && terraform providers mirror -platform=linux_amd64 ../../.cache/zip); \
+	  unzip -q -o .cache/zip/registry.terraform.io/hashicorp/aws/*_6.75.0_linux_amd64.zip -d .cache/unpacked; \
+	  mkdir -p .cache/providers/$(dir $(PROVIDER)); \
+	  mv .cache/unpacked .cache/providers/$(PROVIDER); }
+
+up: prepare ## Start a clean emulator
+	docker compose up -d --wait floci
+
+down: ## Stop the emulator and remove everything it created
+	docker compose --profile tools down --volumes --timeout 20
+	@docker ps -aq --filter label=floci_namespace=stuntman | xargs -r docker rm -f
+	@docker volume ls -q --filter label=floci_namespace=stuntman | xargs -r docker volume rm
+
+smoke: ## Create one S3 bucket on the emulator, then remove it
+	docker compose run --rm -T -v ./tests/smoke:/src:ro terraform 'cp -r /src/. . && terraform init -input=false -lockfile=readonly && terraform apply -no-color -input=false -auto-approve && terraform state show -no-color aws_s3_bucket.smoke && terraform destroy -no-color -input=false -auto-approve'
+
+isolation: ## Prove that no container can reach AWS, the internet or this laptop
+	bash tests/isolation/run.sh
+
+test: smoke isolation ## Run both

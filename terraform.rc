@@ -1,0 +1,6 @@
+# Only the local mirror: Terraform never tries the internet.
+provider_installation {
+  filesystem_mirror {
+    path = "/providers"
+  }
+}
