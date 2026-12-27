@@ -1,0 +1,15 @@
+$ make up
+docker compose up -d --wait floci
+ Network stuntman Creating 
+ Network stuntman Created 
+ Container stuntman-floci-1 Creating 
+ Container stuntman-floci-1 Created 
+ Container stuntman-floci-1 Starting 
+ Container stuntman-floci-1 Started 
+ Container stuntman-floci-1 Waiting 
+ Container stuntman-floci-1 Healthy 
+
+real	0m0.874s
+user	0m0.144s
+sys	0m0.084s
+floci floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687 Up Less than a second (healthy)

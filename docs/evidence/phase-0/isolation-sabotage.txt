@@ -1,0 +1,108 @@
+# Sabotage: docker network connect bridge stuntman-floci-1
+# The test must fail here.
+bash tests/isolation/run.sh
+Control: the same probe on a normal Docker network
+ok    control aws-dns: open
+ok    control aws-name: open
+ok    control aws-ip: open
+ok    control internet-ip: open
+ok    control internet-name: open
+ok    control laptop: open
+Container: terraform
+ok    terraform emulator: open
+ok    terraform aws-dns: blocked
+ok    terraform aws-name: blocked
+ok    terraform aws-ip: blocked
+ok    terraform internet-ip: blocked
+ok    terraform internet-name: blocked
+ok    terraform laptop: blocked
+ok    terraform aws-folder: blocked
+Container: emulator
+ok    emulator emulator: open
+FAIL  emulator aws-dns: got 'open', expected 'blocked'
+FAIL  emulator aws-name: got 'open', expected 'blocked'
+FAIL  emulator aws-ip: got 'open', expected 'blocked'
+FAIL  emulator internet-ip: got 'open', expected 'blocked'
+FAIL  emulator internet-name: got 'open', expected 'blocked'
+FAIL  emulator laptop: got 'open', expected 'blocked'
+ok    emulator aws-folder: blocked
+Container: lambda
+ok    lambda emulator: open
+FAIL  lambda aws-dns: got 'open', expected 'blocked'
+ok    lambda aws-name: blocked
+ok    lambda aws-ip: blocked
+ok    lambda internet-ip: blocked
+ok    lambda internet-name: blocked
+ok    lambda laptop: blocked
+ok    lambda aws-folder: blocked
+ok    terraform docker-socket: blocked
+ok    lambda docker-socket: blocked
+Setup
+ok    terraform AWS settings: AWS_ACCESS_KEY_ID=test AWS_EC2_METADATA_DISABLED=true AWS_ENDPOINT_URL=http://floci:4566 AWS_SECRET_ACCESS_KEY=test
+ok    terraform without the emulator address: refused
+ok      because AWS was unreachable: yes
+ok    networks used by containers the emulator started: stuntman
+
+ISOLATION TEST FAILED
+==> /tmp/tmp.ppDAv3IBxV/emulator.err <==
+
+==> /tmp/tmp.ppDAv3IBxV/env.err <==
+ Container stuntman-terraform-run-8486b374f216 Creating 
+ Container stuntman-terraform-run-8486b374f216 Created 
+
+==> /tmp/tmp.ppDAv3IBxV/lambda.err <==
+Changes to Outputs:
+  + probe = (known after apply)
+aws_iam_role.probe: Creating...
+aws_iam_role.probe: Creation complete after 0s [id=stuntman-probe-502395]
+aws_lambda_function.probe: Creating...
+aws_lambda_function.probe: Creation complete after 5s [id=stuntman-probe-502395]
+aws_lambda_invocation.probe: Creating...
+aws_lambda_invocation.probe: Creation complete after 0s [id=stuntman-probe-502395,$LATEST,819ea4f147b09bd240a6ebc8343e46b7]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+probe = <<EOT
+emulator open
+aws-dns open
+aws-name blocked
+aws-ip blocked
+internet-ip blocked
+internet-name blocked
+laptop blocked
+docker-socket blocked
+aws-folder blocked
+
+EOT
+
+==> /tmp/tmp.ppDAv3IBxV/terraform.err <==
+ Container stuntman-terraform-run-d5086802b1e8 Creating 
+ Container stuntman-terraform-run-d5086802b1e8 Created 
+Terminated
+
+==> /tmp/tmp.ppDAv3IBxV/no-endpoint <==
+ Container stuntman-terraform-run-6515c7a297a9 Creating 
+ Container stuntman-terraform-run-6515c7a297a9 Created 
+[0m[1mInitializing the backend...[0m
+
+[0m[1mInitializing provider plugins...[0m
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Installing hashicorp/aws v6.75.0...
+- Installed hashicorp/aws v6.75.0 (unauthenticated)
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+
+Error: Retrieving AWS account details: validating provider credentials: retrieving caller identity from STS: operation error STS: GetCallerIdentity, exceeded maximum number of attempts, 1, https response error StatusCode: 0, RequestID: , request send failed, Post "https://sts.ap-south-1.amazonaws.com/": dial tcp: lookup sts.ap-south-1.amazonaws.com on 127.0.0.11:53: server misbehaving
+
+  with provider["registry.terraform.io/hashicorp/aws"],
+  on provider.tf line 11, in provider "aws":
+  11: provider "aws" {
+
+
+make: *** [Makefile:32: isolation] Error 1
+exit 2
