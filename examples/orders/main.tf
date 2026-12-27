@@ -135,11 +135,3 @@ resource "aws_lambda_event_source_mapping" "worker" {
   event_source_arn = aws_sqs_queue.orders.arn
   function_name    = aws_lambda_function.worker.arn
 }
-
-output "app" {
-  value = {
-    url    = aws_lambda_function_url.api.function_url
-    bucket = aws_s3_bucket.receipts.bucket
-    table  = aws_dynamodb_table.orders.name
-  }
-}

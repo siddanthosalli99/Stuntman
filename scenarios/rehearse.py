@@ -26,14 +26,30 @@ class CouldNotRehearse(Exception):
 
 
 class Rehearsal:
+    services = ("floci", "probe", "terraform")
+    provider = ROOT / "tests/smoke/provider.tf"
+    pass_env = ()  # Extra environment variables for the containers. Used on real AWS only.
+
     def __init__(self, scenario, out):
         self.scenario, self.out = scenario, out
         self.id = f"stuntman-{secrets.token_hex(3)}"
         self.token = secrets.token_hex(16)
+        self.secrets = [self.token]
         self.env = os.environ | {"STUNTMAN_ID": self.id, "TF_VAR_token": self.token, "TOKEN": self.token}
         self.result = {"scenario": scenario.name, "target": "emulator", "seconds": {}}
 
     # --- plumbing ---
+
+    def refresh(self):
+        """Real AWS needs fresh keys before every step. The emulator doesn't."""
+
+    def clean(self, text):
+        for secret in self.secrets:
+            text = text.replace(secret, "<hidden>")
+        return text
+
+    def exec_flags(self, *names):
+        return [flag for name in (*names, *self.pass_env) for flag in ("-e", name)]
 
     def compose(self, *args, **kwargs):
         return subprocess.run(["docker", "compose", "-p", self.id, "--profile", "tools", *args],
@@ -41,19 +57,27 @@ class Rehearsal:
 
     def terraform(self, name, script, timeout=300):
         """Run a script in the Terraform container and keep its output."""
+        self.refresh()
         started = time.time()
-        done = self.compose("exec", "-T", "-e", "TF_VAR_token", "-e", "TF_VAR_suffix=" + self.id[-6:],
+        done = self.compose("exec", "-T", *self.exec_flags("TF_VAR_token"), "-e", "TF_VAR_suffix=" + self.id[-6:],
                             "terraform", "sh", "-c", script, timeout=timeout)
         self.result["seconds"][name] = round(time.time() - started, 1)
-        (self.out / f"{name}.txt").write_text((done.stdout + done.stderr).replace(self.token, "<token>"))
+        (self.out / f"{name}.txt").write_text(self.clean(done.stdout + done.stderr))
         return done
 
     def probe_command(self, command):
-        return ["docker", "compose", "-p", self.id, "exec", "-T", "-e", "APP", "-e", "TOKEN", "probe", "python", "/probe.py", command]
+        return ["docker", "compose", "-p", self.id, "exec", "-T", *self.exec_flags("APP", "TOKEN"), "probe", "python", "/probe.py", command]
 
     def probe(self, command):
-        # Always ask Terraform for the current names: a change can replace them.
-        self.env["APP"] = self.compose("exec", "-T", "terraform", "terraform", "output", "-json", "app").stdout
+        # Names come from the resources in the state. After a failed apply, outputs already
+        # show the new names, even for resources that were never created.
+        state = json.loads(self.compose("exec", "-T", "terraform", "terraform", "show", "-json").stdout)
+        found = {r["address"]: r["values"] for r in state["values"]["root_module"]["resources"]}
+        name = lambda address, key: found.get(address, {}).get(key, "")
+        self.env["APP"] = json.dumps({"url": name("aws_lambda_function_url.api", "function_url"),
+                                      "bucket": name("aws_s3_bucket.receipts", "bucket"),
+                                      "table": name("aws_dynamodb_table.orders", "name")})
+        self.refresh()
         done = subprocess.run(self.probe_command(command), cwd=ROOT, env=self.env, text=True, capture_output=True, timeout=300)
         if done.returncode:
             raise CouldNotRehearse(f"probe {command} crashed: {done.stderr[-500:]}")
@@ -62,14 +86,14 @@ class Rehearsal:
     # --- the steps ---
 
     def start(self):
-        done = self.compose("up", "-d", "--wait", "floci", "probe", "terraform")
+        done = self.compose("up", "-d", "--wait", *self.services)
         if done.returncode:
             raise CouldNotRehearse(f"emulator did not start: {done.stderr[-500:]}")
         # One zip for both versions, so the code never looks changed.
         package = self.out / "app.zip"
         with zipfile.ZipFile(package, "w") as archive:
             archive.write(ROOT / "examples/orders/app.py", "app.py")
-        self.copy(package, *sorted((ROOT / "examples/orders").glob("*.tf")), ROOT / "tests/smoke/provider.tf",
+        self.copy(package, *sorted((ROOT / "examples/orders").glob("*.tf")), self.provider,
                   ROOT / "tests/smoke/.terraform.lock.hcl")
         package.unlink()
 
@@ -128,7 +152,7 @@ class Rehearsal:
         started = time.time()
         applied = self.terraform("4-change", "terraform apply -no-color -input=false change.tfplan")
         self.result["after_change"] = self.check(started, applied)
-        self.result["apply_error"] = next((line.strip(" │") for line in applied.stderr.splitlines() if "Error:" in line), None)
+        self.result["apply_error"] = next((line.strip(" │") for line in self.clean(applied.stderr).splitlines() if "Error:" in line), None)
 
     def go_back(self):
         names = " ".join(f.name for f in self.scenario.glob("*.tf"))
@@ -155,12 +179,12 @@ class Rehearsal:
                 raise CouldNotRehearse("the traffic stopped by itself")
             self.result |= verdict(self.result)
         except (CouldNotRehearse, subprocess.TimeoutExpired, ValueError, KeyError) as error:
-            self.result |= {"verdict": "Could not rehearse", "reasons": [f"{type(error).__name__}: {error}".replace(self.token, "<token>")]}
+            self.result |= {"verdict": "Could not rehearse", "reasons": [self.clean(f"{type(error).__name__}: {error}")]}
         finally:
             if live:
                 live.terminate()
             logs = self.compose("logs", "--no-color", "floci").stdout
-            (self.out / "emulator.log").write_text("\n".join(logs.replace(self.token, "<token>").splitlines()[-400:]) + "\n")
+            (self.out / "emulator.log").write_text("\n".join(self.clean(logs).splitlines()[-400:]) + "\n")
             self.clean_up()
         self.result["seconds"]["total"] = round(time.time() - begun, 1)
         (self.out / "result.json").write_text(json.dumps(self.result, indent=2) + "\n")

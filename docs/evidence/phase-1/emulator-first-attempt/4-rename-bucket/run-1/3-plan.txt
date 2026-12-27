@@ -1,0 +1,139 @@
+aws_cloudwatch_log_group.api: Refreshing state... [id=/aws/lambda/stuntman-orders-0f5cc8-api]
+aws_cloudwatch_log_group.worker: Refreshing state... [id=/aws/lambda/stuntman-orders-0f5cc8-worker]
+aws_iam_role.api: Refreshing state... [id=stuntman-orders-0f5cc8-api]
+aws_sqs_queue.orders: Refreshing state... [id=http://floci:4566/000000000000/stuntman-orders-0f5cc8]
+aws_iam_role.worker: Refreshing state... [id=stuntman-orders-0f5cc8-worker]
+aws_dynamodb_table.orders: Refreshing state... [id=stuntman-orders-0f5cc8]
+aws_s3_bucket.receipts: Refreshing state... [id=stuntman-orders-0f5cc8-receipts]
+aws_iam_role_policy.worker: Refreshing state... [id=stuntman-orders-0f5cc8-worker:app]
+aws_lambda_function.worker: Refreshing state... [id=stuntman-orders-0f5cc8-worker]
+aws_iam_role_policy.api: Refreshing state... [id=stuntman-orders-0f5cc8-api:app]
+aws_lambda_event_source_mapping.worker: Refreshing state... [id=05bd57f3-ccac-41fc-aef5-91f67002fbac]
+aws_lambda_function.api: Refreshing state... [id=stuntman-orders-0f5cc8-api]
+aws_lambda_function_url.api: Refreshing state... [id=stuntman-orders-0f5cc8-api]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_iam_role_policy.api will be updated in-place
+  ~ resource "aws_iam_role_policy" "api" {
+        id          = "stuntman-orders-0f5cc8-api:app"
+        name        = "app"
+      ~ policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = "s3:PutObject"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::stuntman-orders-0f5cc8-receipts/*"
+                    },
+                  - {
+                      - Action   = "sqs:SendMessage"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-0f5cc8"
+                    },
+                  - {
+                      - Action   = [
+                          - "logs:CreateLogStream",
+                          - "logs:PutLogEvents",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:logs:ap-south-1:000000000000:log-group:/aws/lambda/stuntman-orders-0f5cc8-api:*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> (known after apply)
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_lambda_function.api will be updated in-place
+  ~ resource "aws_lambda_function" "api" {
+        id                             = "stuntman-orders-0f5cc8-api"
+        tags                           = {}
+        # (32 unchanged attributes hidden)
+
+      ~ environment {
+          ~ variables = {
+              ~ "BUCKET"    = "stuntman-orders-0f5cc8-receipts" -> "stuntman-orders-0f5cc8-order-receipts"
+                # (2 unchanged elements hidden)
+            }
+        }
+
+        # (3 unchanged blocks hidden)
+    }
+
+  # aws_s3_bucket.receipts must be replaced
+-/+ resource "aws_s3_bucket" "receipts" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      ~ arn                         = "arn:aws:s3:::stuntman-orders-0f5cc8-receipts" -> (known after apply)
+      ~ bucket                      = "stuntman-orders-0f5cc8-receipts" -> "stuntman-orders-0f5cc8-order-receipts" # forces replacement
+      ~ bucket_domain_name          = "stuntman-orders-0f5cc8-receipts.s3.amazonaws.com" -> (known after apply)
+      ~ bucket_namespace            = "global" -> (known after apply)
+      + bucket_prefix               = (known after apply)
+      ~ bucket_region               = "ap-south-1" -> (known after apply)
+      ~ bucket_regional_domain_name = "stuntman-orders-0f5cc8-receipts.s3.ap-south-1.amazonaws.com" -> (known after apply)
+      ~ hosted_zone_id              = "Z11RGJOFQNVJUP" -> (known after apply)
+      ~ id                          = "stuntman-orders-0f5cc8-receipts" -> (known after apply)
+      ~ object_lock_enabled         = false -> (known after apply)
+      + policy                      = (known after apply)
+      ~ request_payer               = "BucketOwner" -> (known after apply)
+      - tags                        = {} -> null
+      ~ tags_all                    = {} -> (known after apply)
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+        # (2 unchanged attributes hidden)
+
+      ~ cors_rule (known after apply)
+
+      ~ grant (known after apply)
+      - grant {
+          - id          = "f7b11509f4d675c3c44f0dd37ca830bb02e8cfa58f04c46283c4bfcbdce1ff45" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      ~ lifecycle_rule (known after apply)
+
+      ~ logging (known after apply)
+
+      ~ object_lock_configuration (known after apply)
+
+      ~ replication_configuration (known after apply)
+
+      ~ server_side_encryption_configuration (known after apply)
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      ~ versioning (known after apply)
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+
+      ~ website (known after apply)
+    }
+
+Plan: 1 to add, 2 to change, 1 to destroy.
+
+Changes to Outputs:
+  ~ app = {
+      ~ bucket = "stuntman-orders-0f5cc8-receipts" -> "stuntman-orders-0f5cc8-order-receipts"
+        # (2 unchanged attributes hidden)
+    }

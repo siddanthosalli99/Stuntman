@@ -1,0 +1,65 @@
+{
+  "scenario": "3-remove-permission",
+  "target": "emulator",
+  "seconds": {
+    "1-base": 38.2,
+    "2-noise": 2.1,
+    "3-plan": 2.0,
+    "4-change": 1.6,
+    "5-go-back": 2.3,
+    "total": 108.8
+  },
+  "noise": false,
+  "seeded": 40,
+  "requests_before": {
+    "sent": 14,
+    "failed": 0
+  },
+  "plan": [
+    {
+      "address": "aws_iam_role_policy.api",
+      "type": "aws_iam_role_policy",
+      "actions": [
+        "update"
+      ]
+    }
+  ],
+  "after_change": {
+    "requests_during": {
+      "sent": 27,
+      "failed": 24
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 16
+    },
+    "new_order": {
+      "status": 502,
+      "saved": false
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": true
+  },
+  "apply_error": null,
+  "after_going_back": {
+    "requests_during": {
+      "sent": 29,
+      "failed": 5
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": true
+  },
+  "verdict": "Failed",
+  "reasons": [
+    "the app is broken after the change"
+  ],
+  "containers_left": 0
+}

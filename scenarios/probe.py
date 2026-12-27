@@ -38,8 +38,16 @@ def post(order_id):
 
 def rows():
     """Every row in the table, by order ID."""
+    if not APP["table"]:
+        return {}
     pages = boto3.client("dynamodb", REGION).get_paginator("scan").paginate(TableName=APP["table"], ConsistentRead=True)
     return {item["id"]["S"]: {k: v["S"] for k, v in item.items()} for page in pages for item in page["Items"]}
+
+
+def gone(error):
+    """Only "it doesn't exist" means lost data. Any other error means we don't know, so stop."""
+    if error.response["Error"]["Code"] not in ("ResourceNotFoundException", "NoSuchBucket"):
+        raise error
 
 
 def snapshot():
@@ -49,14 +57,14 @@ def snapshot():
     try:
         found |= {f"row {k}": digest(json.dumps(v, sort_keys=True).encode()) for k, v in rows().items() if k.startswith("seed-")}
     except ClientError as error:
-        print("table:", error, file=sys.stderr)
+        gone(error)
     s3 = boto3.client("s3", REGION, config=boto3.session.Config(s3={"addressing_style": "path"}))
     try:
-        for page in s3.get_paginator("list_objects_v2").paginate(Bucket=APP["bucket"], Prefix="seed-"):
+        for page in s3.get_paginator("list_objects_v2").paginate(Bucket=APP["bucket"], Prefix="seed-") if APP["bucket"] else []:
             for item in page.get("Contents", []):
                 found[f"receipt {item['Key']}"] = digest(s3.get_object(Bucket=APP["bucket"], Key=item["Key"])["Body"].read())
     except ClientError as error:
-        print("bucket:", error, file=sys.stderr)
+        gone(error)
     return found
 
 
@@ -106,5 +114,12 @@ def traffic():
         time.sleep(0.5)
 
 
+def empty_bucket():
+    """Real AWS only: our own receipts have to go before the bucket can be destroyed."""
+    if APP["bucket"]:
+        boto3.resource("s3", REGION).Bucket(APP["bucket"]).objects.all().delete()
+
+
 if __name__ == "__main__":
-    print(json.dumps({"seed": seed, "snapshot": snapshot, "new_order": new_order, "traffic": traffic}[sys.argv[1]]()))
+    print(json.dumps({"seed": seed, "snapshot": snapshot, "new_order": new_order, "traffic": traffic,
+                      "empty_bucket": empty_bucket}[sys.argv[1]]()))

@@ -1,0 +1,4 @@
+aws_s3_bucket.receipts: Destroying... [id=stuntman-orders-0f5cc8-receipts]
+
+Error: deleting S3 Bucket (stuntman-orders-0f5cc8-receipts): operation error S3: DeleteBucket, https response error StatusCode: 409, RequestID: 8a63f3d5-0119-4855-a1c2-032a12ce1739, HostID: 8a63f3d5-0119-4855-a1c2-032a12ce1739, api error BucketNotEmpty: The bucket you tried to delete is not empty
+
