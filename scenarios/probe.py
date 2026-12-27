@@ -27,7 +27,10 @@ def post(order_id):
     # Only Floci's own containers can look up its function URLs, so call the emulator directly.
     url = os.environ.get("AWS_ENDPOINT_URL") or APP["url"]
     request = urllib.request.Request(
-        url, method="POST", data=json.dumps(order).encode(), headers={"x-token": os.environ["TOKEN"], "Host": host})
+        url, method="POST", data=json.dumps(order).encode(), headers={
+            "x-token": os.environ["TOKEN"], "Host": host,
+            # Without this AWS base64-encodes the body, and the emulator does not.
+            "Content-Type": "application/json"})
     try:
         return urllib.request.urlopen(request, timeout=15).status
     except urllib.error.HTTPError as error:

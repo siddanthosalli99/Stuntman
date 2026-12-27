@@ -1,0 +1,16 @@
+{
+  "scenario": "1-more-memory",
+  "target": "aws",
+  "seconds": {
+    "1-base": 67.2,
+    "2-noise": 5.4,
+    "6-destroy": 68.5,
+    "total": 269.9
+  },
+  "noise": false,
+  "verdict": "Could not rehearse",
+  "reasons": [
+    "CouldNotRehearse: the base version is not healthy: {'ok': False, 'why': 'order seed-00 answered 502'}"
+  ],
+  "destroyed": true
+}
