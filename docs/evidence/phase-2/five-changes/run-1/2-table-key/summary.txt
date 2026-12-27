@@ -1,0 +1,27 @@
+FAILED
+  - data was lost: 40 of 40 test records in aws_dynamodb_table.orders
+
+Changed resources:
+  replace  aws_dynamodb_table.orders
+           Partly tested: the emulator's table is ready at once, so an interruption can be hidden
+  update   aws_iam_role_policy.worker
+           Partly tested: permission changes work at once in the emulator, on real AWS they took minutes
+
+After the change:
+  apply: finished
+  requests during: 0 of 40 failed
+  requests at the end: 0 of 16 failed
+  data in aws_dynamodb_table.orders: 40 of 40 test records lost
+  data in aws_s3_bucket.receipts: 0 of 40 test records lost
+
+After going back:
+  apply: finished
+  requests during: 0 of 40 failed
+  requests at the end: 0 of 16 failed
+  data in aws_dynamodb_table.orders: 40 of 40 test records lost
+  data in aws_s3_bucket.receipts: 0 of 40 test records lost
+
+Not covered:
+  - data in aws_sqs_queue.orders: a Lambda function takes the messages out
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/five/run-1/2-table-key/report.json

@@ -1,0 +1,15 @@
+run-1/3-remove-permission: exit 4 after 133 s: Failed | the app is broken after the change
+run-1/4-rename-bucket: exit 4 after 134 s: Failed | the apply stopped: Error: deleting S3 Bucket (stuntman-orders-rehearsal-receipts): operation error S3: DeleteBucket, https response error StatusCode: 409, RequestID: 43984949-8c51-4dc6-ae74-81ce107e20fd, HostID: 43984949-8c51-4dc6-ae74-81ce107e20fd, api error BucketNotEmpty: The bucket you tried to delete is not empty | not covered: aws_s3_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns the new name
+run-1/2-table-key: exit 4 after 147 s: Failed | data was lost: 40 of 40 test records in aws_dynamodb_table.orders
+run-1/1-more-memory: exit 0 after 147 s: Passed | 
+run-1/5-taken-bucket-name: exit 3 after 132 s: Needs attention | not covered: aws_s3_bucket.taken: S3 names are unique across all of AWS. The emulator can't know if another account owns this name
+run-2/1-more-memory: exit 0 after 144 s: Passed | 
+run-2/3-remove-permission: exit 4 after 131 s: Failed | the app is broken after the change
+run-2/2-table-key: exit 4 after 144 s: Failed | data was lost: 40 of 40 test records in aws_dynamodb_table.orders
+run-2/4-rename-bucket: exit 4 after 133 s: Failed | the apply stopped: Error: deleting S3 Bucket (stuntman-orders-rehearsal-receipts): operation error S3: DeleteBucket, https response error StatusCode: 409, RequestID: cc63433b-1413-40d5-9b5d-0b50d5247184, HostID: cc63433b-1413-40d5-9b5d-0b50d5247184, api error BucketNotEmpty: The bucket you tried to delete is not empty | not covered: aws_s3_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns the new name
+run-2/5-taken-bucket-name: exit 3 after 132 s: Needs attention | not covered: aws_s3_bucket.taken: S3 names are unique across all of AWS. The emulator can't know if another account owns this name
+run-3/1-more-memory: exit 0 after 145 s: Passed | 
+run-3/2-table-key: exit 4 after 146 s: Failed | data was lost: 40 of 40 test records in aws_dynamodb_table.orders
+run-3/3-remove-permission: exit 4 after 130 s: Failed | the app is broken after the change
+run-3/4-rename-bucket: exit 4 after 132 s: Failed | the apply stopped: Error: deleting S3 Bucket (stuntman-orders-rehearsal-receipts): operation error S3: DeleteBucket, https response error StatusCode: 409, RequestID: aa3c6832-dc87-4ad6-8ead-c9d535833521, HostID: aa3c6832-dc87-4ad6-8ead-c9d535833521, api error BucketNotEmpty: The bucket you tried to delete is not empty | not covered: aws_s3_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns the new name
+run-3/5-taken-bucket-name: exit 3 after 132 s: Needs attention | not covered: aws_s3_bucket.taken: S3 names are unique across all of AWS. The emulator can't know if another account owns this name

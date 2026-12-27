@@ -1,0 +1,25 @@
+NEEDS ATTENTION
+  - not covered: aws_s3_bucket.taken: S3 names are unique across all of AWS. The emulator can't know if another account owns this name
+
+Changed resources:
+  create   aws_s3_bucket.taken
+           Not covered: S3 names are unique across all of AWS. The emulator can't know if another account owns this name
+
+After the change:
+  apply: finished
+  requests during: 0 of 27 failed
+  requests at the end: 0 of 16 failed
+  data in aws_dynamodb_table.orders: 0 of 40 test records lost
+  data in aws_s3_bucket.receipts: 0 of 40 test records lost
+
+After going back:
+  apply: finished
+  requests during: 0 of 27 failed
+  requests at the end: 0 of 16 failed
+  data in aws_dynamodb_table.orders: 0 of 40 test records lost
+  data in aws_s3_bucket.receipts: 0 of 40 test records lost
+
+Not covered:
+  - data in aws_sqs_queue.orders: a Lambda function takes the messages out
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/five/run-1/5-taken-bucket-name/report.json

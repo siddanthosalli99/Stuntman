@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "verdict": "Failed",
+  "reasons": [
+    "the app is broken after the change"
+  ],
+  "base": "3296088f4bb54d31e42b6ed5874b29fb975a9136",
+  "head": "d54e978ad622ab7a14d7c1f827214bcdb92155af",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": false,
+  "changes": [
+    {
+      "address": "aws_iam_role_policy.api",
+      "type": "aws_iam_role_policy",
+      "action": "update",
+      "coverage": "Partly tested",
+      "why": "permission changes work at once in the emulator, on real AWS they took minutes",
+      "serious": false,
+      "noise": false
+    }
+  ],
+  "noise": [],
+  "seeded": {
+    "aws_dynamodb_table.orders": 40,
+    "aws_s3_bucket.receipts": 40
+  },
+  "not_checked": [
+    "data in aws_sqs_queue.orders: a Lambda function takes the messages out"
+  ],
+  "after_change": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 28,
+      "failed": 24
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 16
+    },
+    "new_request": {
+      "status": 502,
+      "ok": false
+    },
+    "lost": {}
+  },
+  "after_going_back": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 28,
+      "failed": 4
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {}
+  },
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.3,
+    "1 build the base version": 46.9,
+    "2 seed data": 5.8,
+    "3 start traffic": 11.1,
+    "4 apply the change": 6.9,
+    "5 check": 25.6,
+    "6 go back": 6.4,
+    "7 check again": 27.3,
+    "8 report": 1.6
+  }
+}
