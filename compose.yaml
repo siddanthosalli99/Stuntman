@@ -6,8 +6,8 @@ services:
     environment:
       FLOCI_HOSTNAME: floci
       FLOCI_BASE_URL: http://floci:4566
-      FLOCI_SERVICES_DOCKER_NETWORK: stuntman
-      FLOCI_DOCKER_RESOURCE_NAMESPACE: stuntman
+      FLOCI_SERVICES_DOCKER_NETWORK: ${STUNTMAN_ID:-stuntman}
+      FLOCI_DOCKER_RESOURCE_NAMESPACE: ${STUNTMAN_ID:-stuntman}
       FLOCI_SERVICES_IAM_ENFORCEMENT_ENABLED: "true"
       # Real EC2 and ECS containers join a second network that reaches the internet.
       FLOCI_SERVICES_EC2_MOCK: "true"
@@ -21,10 +21,26 @@ services:
         # The provider calls S3 Control at <account>.<endpoint host>.
         aliases: ["000000000000.floci"]
 
+  # Runs the traffic and data checks. Same pinned image as the Lambda functions.
+  probe:
+    image: public.ecr.aws/lambda/python:3.14@sha256:ac9733382b5be786342d4b61733b9ffac44c1d8868158137052ac542b20437f7
+    profiles: [tools]
+    entrypoint: [sleep, infinity]
+    init: true
+    environment:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_ENDPOINT_URL: http://floci:4566
+    volumes:
+      - ./scenarios/probe.py:/probe.py:ro
+    networks: [stuntman]
+
   terraform:
     image: hashicorp/terraform:1.16.1@sha256:f4d9594d2c8010c03f0149352682166410c58c21d46344cf256fd5a4b721a011
     profiles: [tools]
     entrypoint: [sh, -c]
+    command: [sleep infinity]
+    init: true
     working_dir: /work
     read_only: true
     cap_drop: [ALL]
@@ -46,7 +62,8 @@ services:
 
 networks:
   stuntman:
-    name: stuntman
+    # Each rehearsal can have its own ID, so several can run side by side.
+    name: ${STUNTMAN_ID:-stuntman}
     internal: true
     driver_opts:
       # No gateway address on the host, so containers can't reach the laptop either.
