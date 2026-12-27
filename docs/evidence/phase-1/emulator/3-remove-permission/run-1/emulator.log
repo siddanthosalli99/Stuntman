@@ -1,0 +1,400 @@
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:07,977 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:08,009 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:08,011 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:08,478 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:08,512 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:08,514 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:08,979 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:09,008 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:09,011 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:09,480 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:09,508 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:09,510 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:09,981 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:10,014 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:10,017 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:10,479 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:10,492 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:10,493 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:10,979 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:10,993 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:10,994 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:11,480 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:11,495 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:11,496 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:11,980 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:11,995 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:11,996 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:12,480 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:12,493 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:12,495 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:12,981 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:12,998 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:12,999 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:13,481 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:13,494 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:13,495 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:13,529 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:13,541 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:13,542 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:13,981 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:13,996 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:13,997 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:14,481 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:14,496 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:14,497 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:14,982 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:14,997 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:14,999 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:15,482 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:15,494 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:15,496 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:15,983 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:15,997 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:15,998 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:16,483 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:16,496 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:16,497 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:16,987 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:17,006 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:17,007 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:17,486 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:17,503 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:17,504 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:17,632 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: DescribeLogGroups
+floci-1  | 2026-12-27 20:10:17,632 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: DescribeLogGroups
+floci-1  | 2026-12-27 20:10:17,633 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: ListTagsForResource
+floci-1  | 2026-12-27 20:10:17,633 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: ListTagsForResource
+floci-1  | 2026-12-27 20:10:17,986 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:18,006 INFO  [io.flo.aws.cor.com.IamEnforcementFilter] IAM enforcement DENY: akid=ASIA31UM4LYLJIRCC3G2 action=sqs:SendMessage resource=arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4
+floci-1  | 2026-12-27 20:10:18,007 INFO  [io.flo.aws.cor.com.doc.ContainerLogStreamer] [lambda:stuntman-orders-7047f4-api] [ERROR] ClientError: An error occurred (AccessDeniedException) when calling the SendMessage operation: User: arn:aws:sts::000000000000:assumed-role/stuntman-orders-7047f4-api/stuntman-orders-7047f4-api is not authorized to perform: sqs:SendMessage on resource: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-7047f4 because no identity-based policy allows the sqs:SendMessage action
+Traceback (most recent call last):
+  File "/var/task/app.py", line 16, in api
+    boto3.client("sqs").send_message(QueueUrl=os.environ["QUEUE_URL"], MessageBody=json.dumps(order))
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 606, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/var/lang/lib/python3.14/site-packages/botocore/client.py", line 1094, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+floci-1  | 2026-12-27 20:10:18,486 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:18,987 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:19,487 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:19,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 3 message(s)
+floci-1  | 2026-12-27 20:10:19,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:19,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 3 of 3 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:19,988 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:20,488 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:20,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:20,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:20,509 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:20,988 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:21,488 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:21,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 1 message(s)
+floci-1  | 2026-12-27 20:10:21,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:21,509 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 1 of 1 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:21,992 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:22,490 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:22,500 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:22,500 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:22,511 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:22,991 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:23,491 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:23,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:23,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:23,510 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:23,992 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:24,492 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:24,500 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:24,500 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:24,509 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:24,993 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:25,496 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:25,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:25,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:25,532 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:25,997 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:26,497 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:26,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:26,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:26,531 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:26,998 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:27,500 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:27,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:27,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:27,530 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:28,000 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:28,499 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:28,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:28,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:28,510 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:29,002 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:29,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:29,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:29,503 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:29,523 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:30,005 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:30,502 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:30,502 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:30,505 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:30,525 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:31,007 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:31,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:31,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:31,505 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:31,511 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:32,008 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:32,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:32,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:32,508 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:32,525 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:33,010 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:33,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:33,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:33,511 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:33,533 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:34,009 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:34,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:34,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:34,512 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:34,524 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:35,013 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:35,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:35,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:35,511 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:35,518 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:36,015 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:36,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:36,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:36,516 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:36,531 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:37,017 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:37,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:37,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:37,517 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:37,529 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:38,018 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:38,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:38,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:38,510 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:38,516 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:39,020 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:39,502 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:39,502 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:39,509 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:39,517 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:40,018 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:40,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:40,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:40,509 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:40,519 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:41,019 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:41,116 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:41,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 3 message(s)
+floci-1  | 2026-12-27 20:10:41,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:41,511 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 3 of 3 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:41,521 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:42,024 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:42,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:42,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:42,510 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:42,521 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:43,022 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:43,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: received 2 message(s)
+floci-1  | 2026-12-27 20:10:43,501 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: invoking function stuntman-orders-7047f4-worker
+floci-1  | 2026-12-27 20:10:43,510 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 4e6f2aad-8e5d-4dac-9e9a-0bc957ea5b7a: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 20:10:43,522 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)
+floci-1  | 2026-12-27 20:10:44,022 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 47fc87d8c6f03ede990c8c0c9dda3d5f -> stuntman-orders-7047f4-api (region: ap-south-1)

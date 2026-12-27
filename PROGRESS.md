@@ -1,7 +1,15 @@
 # Progress
 
 ## Now
-Phase 0 is finished (28 December 2026). Phase 1 step A, the emulator check, is next. It has not started.
+Phase 1, steps A to C are finished (28 December 2026). **Next: step D, one session on real AWS, which needs my approval.** There is no go or no-go decision yet.
+
+## Phase 1: The five-change test
+| Step | Result | Evidence |
+|---|---|---|
+| A. Emulator check | Done. The exact-queue permission works | [emulator-check.md](docs/emulator-check.md) |
+| B. Sample stack healthy under traffic | Done. The control `0-no-change` passed | [examples/orders](examples/orders) |
+| C. Five changes, three runs each on the emulator | Done | [five-change-test.md](docs/five-change-test.md) |
+| D. Five changes on real AWS | **Not run** | |
 
 ## Phase 0: Setup
 | "Done when" | Result | Evidence |
@@ -18,12 +26,20 @@ Phase 0 is finished (28 December 2026). Phase 1 step A, the emulator check, is n
 - `allowed_account_ids` makes Terraform itself stop on a wrong account.
 - Terraform keeps its state in memory during a rehearsal, never on disk.
 - Floci's Docker network is isolated from the laptop too, not only from the internet.
+- EC2 and ECS run in Floci's mock mode, because their real containers can reach the internet.
+- Each change is a small Terraform override file on top of the sample stack. Going back means deleting that file.
+- On AWS the changes run one after another: the account allows only 10 Lambda executions at once.
 
 ## Problems and fixes
 - **Bucket creation failed** (`lookup 000000000000.floci`): the provider calls S3 Control at `<account>.<endpoint host>`. Added that name as a network alias.
+- **VPC containers could reach the internet.** Floci puts EC2 and ECS containers on its own open network. Mock mode closes it, and the isolation test now covers it.
+- **False "data was lost" for change 4.** After a failed apply, Terraform's outputs show names of resources that don't exist. The check now reads the state. All 15 runs were repeated.
+- **`docker compose down` left a container behind**, because it ignores one-off containers. Terraform is now a normal service.
 - **The isolation test failed on its second run:** its role already existed. Each run now uses its own ID.
 
 ## To remember
-- Phase 1: IAM enforcement is switched on but **not tested yet**. The `test` key skips it.
+- The `test` key skips all permission checks. Only Terraform may use it.
+- Phase 2: killing the script (SIGTERM) leaves containers behind. The engine must handle it at every step.
+- Phase 2: read names from the state, never from outputs.
 - Phase 2: a user's own provider block won't have `s3_use_path_style` or `allowed_account_ids`. The engine must add them.
 - Phase 3: check that the GitHub runner's Docker supports the `isolated` gateway mode.

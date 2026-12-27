@@ -1,0 +1,81 @@
+{
+  "scenario": "4-rename-bucket",
+  "target": "emulator",
+  "seconds": {
+    "1-base": 38.2,
+    "2-noise": 2.0,
+    "3-plan": 2.0,
+    "4-change": 1.7,
+    "5-go-back": 2.2,
+    "total": 117.9
+  },
+  "noise": false,
+  "seeded": 40,
+  "requests_before": {
+    "sent": 14,
+    "failed": 0
+  },
+  "plan": [
+    {
+      "address": "aws_iam_role_policy.api",
+      "type": "aws_iam_role_policy",
+      "actions": [
+        "update"
+      ]
+    },
+    {
+      "address": "aws_lambda_function.api",
+      "type": "aws_lambda_function",
+      "actions": [
+        "update"
+      ]
+    },
+    {
+      "address": "aws_s3_bucket.receipts",
+      "type": "aws_s3_bucket",
+      "actions": [
+        "delete",
+        "create"
+      ]
+    }
+  ],
+  "after_change": {
+    "requests_during": {
+      "sent": 27,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": false
+  },
+  "apply_error": "Error: deleting S3 Bucket (stuntman-orders-789de8-receipts): operation error S3: DeleteBucket, https response error StatusCode: 409, RequestID: e7977aaf-2759-41d2-a985-a15806e06840, HostID: e7977aaf-2759-41d2-a985-a15806e06840, api error BucketNotEmpty: The bucket you tried to delete is not empty",
+  "after_going_back": {
+    "requests_during": {
+      "sent": 28,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [],
+    "apply_ok": true
+  },
+  "verdict": "Failed",
+  "reasons": [
+    "the apply stopped",
+    "not covered: aws_s3_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns this name"
+  ],
+  "containers_left": 0
+}

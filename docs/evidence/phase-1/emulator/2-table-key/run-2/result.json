@@ -1,0 +1,115 @@
+{
+  "scenario": "2-table-key",
+  "target": "emulator",
+  "seconds": {
+    "1-base": 38.2,
+    "2-noise": 2.0,
+    "3-plan": 2.0,
+    "4-change": 7.6,
+    "5-go-back": 8.3,
+    "total": 130.0
+  },
+  "noise": false,
+  "seeded": 40,
+  "requests_before": {
+    "sent": 14,
+    "failed": 0
+  },
+  "plan": [
+    {
+      "address": "aws_dynamodb_table.orders",
+      "type": "aws_dynamodb_table",
+      "actions": [
+        "delete",
+        "create"
+      ]
+    },
+    {
+      "address": "aws_iam_role_policy.worker",
+      "type": "aws_iam_role_policy",
+      "actions": [
+        "update"
+      ]
+    }
+  ],
+  "after_change": {
+    "requests_during": {
+      "sent": 39,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [
+      "row seed-00",
+      "row seed-01",
+      "row seed-02",
+      "row seed-03",
+      "row seed-04",
+      "row seed-05",
+      "row seed-06",
+      "row seed-07",
+      "row seed-08",
+      "row seed-09",
+      "row seed-10",
+      "row seed-11",
+      "row seed-12",
+      "row seed-13",
+      "row seed-14",
+      "row seed-15",
+      "row seed-16",
+      "row seed-17",
+      "row seed-18",
+      "row seed-19"
+    ],
+    "apply_ok": true
+  },
+  "apply_error": null,
+  "after_going_back": {
+    "requests_during": {
+      "sent": 40,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_order": {
+      "status": 202,
+      "saved": true
+    },
+    "data_lost_or_changed": [
+      "row seed-00",
+      "row seed-01",
+      "row seed-02",
+      "row seed-03",
+      "row seed-04",
+      "row seed-05",
+      "row seed-06",
+      "row seed-07",
+      "row seed-08",
+      "row seed-09",
+      "row seed-10",
+      "row seed-11",
+      "row seed-12",
+      "row seed-13",
+      "row seed-14",
+      "row seed-15",
+      "row seed-16",
+      "row seed-17",
+      "row seed-18",
+      "row seed-19"
+    ],
+    "apply_ok": true
+  },
+  "verdict": "Failed",
+  "reasons": [
+    "data was lost: 20 of 40 records"
+  ],
+  "containers_left": 0
+}

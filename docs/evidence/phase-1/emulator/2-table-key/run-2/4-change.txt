@@ -1,0 +1,6 @@
+aws_dynamodb_table.orders: Destroying... [id=stuntman-orders-16e7b2]
+aws_dynamodb_table.orders: Destruction complete after 1s
+aws_dynamodb_table.orders: Creating...
+aws_dynamodb_table.orders: Creation complete after 6s [id=stuntman-orders-16e7b2]
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
