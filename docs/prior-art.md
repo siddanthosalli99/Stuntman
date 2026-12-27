@@ -10,3 +10,5 @@ Stuntman is **not** the first tool to review Terraform plans, to run Terraform a
 | [dress-rehearsal](https://github.com/pasunboneleve/dress-rehearsal) (created April 2026, MIT) | Runs init, apply, output collection and destroy from scratch | Says that it has no application health or readiness checks |
 
 What Stuntman plans to add to that: traffic during the change, a check that data survived, enforced permissions, going back to the old version, a published comparison with real AWS, and a gate on the real deploy. **None of these exist yet.**
+
+**Searched again before Phase 2 (28 December 2026)**, on the web and on GitHub. Nothing new does the same job. LocalStack's application previews start a fresh copy per pull request, but don't apply the change on top of the old version or report interruption and lost data.
