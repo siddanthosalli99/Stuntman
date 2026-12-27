@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "verdict": "Needs attention",
+  "reasons": [
+    "not covered: aws_s3_bucket.taken: S3 names are unique across all of AWS. The emulator can't know if another account owns this name"
+  ],
+  "base": "3296088f4bb54d31e42b6ed5874b29fb975a9136",
+  "head": "571e9bedfe62496fc4b08500e1b14b6c7fc34a09",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": false,
+  "changes": [
+    {
+      "address": "aws_s3_bucket.taken",
+      "type": "aws_s3_bucket",
+      "action": "create",
+      "coverage": "Not covered",
+      "why": "S3 names are unique across all of AWS. The emulator can't know if another account owns this name",
+      "serious": true,
+      "noise": false
+    }
+  ],
+  "noise": [],
+  "seeded": {
+    "aws_dynamodb_table.orders": 40,
+    "aws_s3_bucket.receipts": 40
+  },
+  "not_checked": [
+    "data in aws_sqs_queue.orders: a Lambda function takes the messages out"
+  ],
+  "after_change": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 27,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {}
+  },
+  "after_going_back": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 27,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {}
+  },
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.2,
+    "1 build the base version": 45.8,
+    "2 seed data": 5.4,
+    "3 start traffic": 11.0,
+    "4 apply the change": 6.4,
+    "5 check": 27.0,
+    "6 go back": 6.2,
+    "7 check again": 27.3,
+    "8 report": 1.7
+  }
+}

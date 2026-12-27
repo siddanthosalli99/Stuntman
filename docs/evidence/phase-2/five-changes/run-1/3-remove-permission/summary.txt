@@ -1,0 +1,25 @@
+FAILED
+  - the app is broken after the change
+
+Changed resources:
+  update   aws_iam_role_policy.api
+           Partly tested: permission changes work at once in the emulator, on real AWS they took minutes
+
+After the change:
+  apply: finished
+  requests during: 24 of 28 failed
+  requests at the end: 16 of 16 failed
+  data in aws_dynamodb_table.orders: 0 of 40 test records lost
+  data in aws_s3_bucket.receipts: 0 of 40 test records lost
+
+After going back:
+  apply: finished
+  requests during: 4 of 28 failed
+  requests at the end: 0 of 16 failed
+  data in aws_dynamodb_table.orders: 0 of 40 test records lost
+  data in aws_s3_bucket.receipts: 0 of 40 test records lost
+
+Not covered:
+  - data in aws_sqs_queue.orders: a Lambda function takes the messages out
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/five/run-1/3-remove-permission/report.json

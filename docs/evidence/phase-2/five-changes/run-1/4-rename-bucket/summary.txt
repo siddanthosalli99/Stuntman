@@ -1,0 +1,30 @@
+FAILED
+  - the apply stopped: Error: deleting S3 Bucket (stuntman-orders-rehearsal-receipts): operation error S3: DeleteBucket, https response error StatusCode: 409, RequestID: 43984949-8c51-4dc6-ae74-81ce107e20fd, HostID: 43984949-8c51-4dc6-ae74-81ce107e20fd, api error BucketNotEmpty: The bucket you tried to delete is not empty
+  - not covered: aws_s3_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns the new name
+
+Changed resources:
+  update   aws_iam_role_policy.api
+           Partly tested: permission changes work at once in the emulator, on real AWS they took minutes
+  update   aws_lambda_function.api
+           Partly tested: never compared with real AWS: environment
+  replace  aws_s3_bucket.receipts
+           Not covered: S3 names are unique across all of AWS. The emulator can't know if another account owns the new name
+
+After the change:
+  apply: Error: deleting S3 Bucket (stuntman-orders-rehearsal-receipts): operation error S3: DeleteBucket, https response error StatusCode: 409, RequestID: 43984949-8c51-4dc6-ae74-81ce107e20fd, HostID: 43984949-8c51-4dc6-ae74-81ce107e20fd, api error BucketNotEmpty: The bucket you tried to delete is not empty
+  requests during: 0 of 28 failed
+  requests at the end: 0 of 16 failed
+  data in aws_dynamodb_table.orders: 0 of 40 test records lost
+  data in aws_s3_bucket.receipts: 0 of 40 test records lost
+
+After going back:
+  apply: finished
+  requests during: 0 of 27 failed
+  requests at the end: 0 of 16 failed
+  data in aws_dynamodb_table.orders: 0 of 40 test records lost
+  data in aws_s3_bucket.receipts: 0 of 40 test records lost
+
+Not covered:
+  - data in aws_sqs_queue.orders: a Lambda function takes the messages out
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/five/run-1/4-rename-bucket/report.json

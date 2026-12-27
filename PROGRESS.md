@@ -1,7 +1,20 @@
 # Progress
 
 ## Now
-**Decision: Go** (28 December 2026). Phase 2, the rehearsal engine, is in progress.
+**Decision: Go** (28 December 2026). Phase 2, the rehearsal engine, is built but **not finished**: the kill test was stopped part-way for the night.
+
+**Next**
+1. Run the full kill test again (about 10 minutes): `scenarios/make_repo.sh <new folder>`, then `.venv/bin/python tests/engine/kill.py <that folder> <output folder>`. Save the output in `docs/evidence/phase-2/kill`.
+2. Run the edge cases again with the final code (`tests/engine/make_cases.sh`, `tests/engine/runs.sh`) and save the output. They gave the expected answers with an earlier commit.
+3. Run `make up isolation down` once, because `compose.yaml` changed.
+4. Hide the key IDs that the emulator makes up in `emulator.log` (secret scanners take them for real ones).
+5. Finish this file, and show how to check Phase 2 by hand.
+
+## Phase 2: The rehearsal engine
+| "Done when" | Result | Evidence |
+|---|---|---|
+| The five changes give the right verdict through the CLI, three times in a row | Passed, 15 of 15, 130 to 147 seconds each | [five-changes](docs/evidence/phase-2/five-changes/results.txt) |
+| Killing it at every step leaves no containers and never gives `Passed` | **Open**, stopped part-way | |
 
 ## Phase 1: The five-change test
 | Step | Result | Evidence |
@@ -30,7 +43,13 @@
 - Each change is a small Terraform override file on top of the sample stack. Going back means deleting that file.
 - On AWS the changes run one after another: the account allows only 10 Lambda executions at once.
 
+- Phase 2: the probe uses Python's standard library and not httpx, because it runs in the Lambda image, which has no httpx and no internet.
+- Phase 2: a slow permission change is listed as a gap, but does not change the verdict. Phase 5 should show if that is right.
+- Phase 2: the Phase 1 scripts stay until Phase 5, because the real-AWS runs use them.
+
 ## Problems and fixes
+- **The first engine run never ended.** The data check read the app's own queue, which live traffic kept filling. Queues that a Lambda function reads are now skipped, and the report says so.
+- **A crashed Terraform container would have looked like a failed change.** The engine now watches all three of its containers.
 - **Bucket creation failed** (`lookup 000000000000.floci`): the provider calls S3 Control at `<account>.<endpoint host>`. Added that name as a network alias.
 - **VPC containers could reach the internet.** Floci puts EC2 and ECS containers on its own open network. Mock mode closes it, and the isolation test now covers it.
 - **False "data was lost" for change 4.** After a failed apply, Terraform's outputs show names of resources that don't exist. The check now reads the state. All 15 runs were repeated.
@@ -40,8 +59,6 @@
 
 ## To remember
 - The `test` key skips all permission checks. Only Terraform may use it.
-- Phase 2: killing the script (SIGTERM) leaves containers behind. The engine must handle it at every step.
-- Phase 2: read names from the state, never from outputs.
-- Phase 2: list slow permission changes and encoded request bodies as known gaps.
-- Phase 2: a user's own provider block won't have `s3_use_path_style` or `allowed_account_ids`. The engine must add them.
+- No real plan noise has appeared yet, so the noise rule is proven only by a unit test.
+- Phase 3: the engine only knows the AWS provider 6.75.0 and runs only from a checkout. Strangers will need other providers, and a packaged version.
 - Phase 3: check that the GitHub runner's Docker supports the `isolated` gateway mode.

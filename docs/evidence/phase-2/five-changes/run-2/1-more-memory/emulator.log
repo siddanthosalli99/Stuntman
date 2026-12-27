@@ -1,0 +1,400 @@
+floci-1  | 2026-12-27 21:37:33,516 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:33,675 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:34,174 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:34,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:34,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:34,514 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:34,674 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:35,174 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:35,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:35,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:35,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:35,676 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:35,843 INFO  [io.flo.aws.ser.lam.WarmPool] Draining 1 container(s) for Lambda environment: arn:aws:lambda:ap-south-1:000000000000:function:stuntman-orders-rehearsal-api
+floci-1  | 2026-12-27 21:37:35,843 INFO  [io.flo.aws.ser.lam.lau.ContainerLauncher] Stopping container 32b11f4a970f78479f93ea637d8f390ad8db062bb6cba9151abf7e2717365f59
+floci-1  | 2026-12-27 21:37:35,843 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Stopping container 32b11f4a970f78479f93ea637d8f390ad8db062bb6cba9151abf7e2717365f59
+floci-1  | 2026-12-27 21:37:36,175 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:36,176 INFO  [io.flo.aws.ser.lam.lau.ContainerLauncher] Launching container for function: stuntman-orders-rehearsal-api
+floci-1  | 2026-12-27 21:37:36,176 INFO  [io.flo.aws.ser.lam.run.RuntimeApiServer] RuntimeApiServer started on port 12002
+floci-1  | 2026-12-27 21:37:36,176 INFO  [io.flo.aws.cor.com.doc.DockerHostResolver] Running in Docker — using current network IP for Runtime API: 172.21.0.2
+floci-1  | 2026-12-27 21:37:36,247 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Created container 5da78fc3c0e3f6428f00b1e0a5da72eab96961befc9dcf306143cc6d263a1c36 (name=floci-aws-stuntman-3e17acf1-stuntman-orders-rehearsal-api-e3fb5891, not yet started)
+floci-1  | 2026-12-27 21:37:36,247 INFO  [io.flo.aws.ser.lam.lau.ContainerLauncher] Created container 5da78fc3c0e3f6428f00b1e0a5da72eab96961befc9dcf306143cc6d263a1c36 for function stuntman-orders-rehearsal-api
+floci-1  | 2026-12-27 21:37:36,392 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Started container 5da78fc3c0e3f6428f00b1e0a5da72eab96961befc9dcf306143cc6d263a1c36
+floci-1  | 2026-12-27 21:37:36,392 INFO  [io.flo.aws.ser.clo.log.CloudWatchLogsService] Created log stream: /aws/lambda/stuntman-orders-rehearsal-api/2026/12/27/[$LATEST]e3fb5891
+floci-1  | 2026-12-27 21:37:36,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 1 message(s)
+floci-1  | 2026-12-27 21:37:36,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:36,511 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 1 of 1 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:36,678 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:36,989 INFO  [io.flo.aws.ser.lam.LambdaService] Updated configuration for function: stuntman-orders-rehearsal-api
+floci-1  | 2026-12-27 21:37:37,177 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:37,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 3 message(s)
+floci-1  | 2026-12-27 21:37:37,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:37,517 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 3 of 3 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:37,677 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:38,180 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:38,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:38,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:38,517 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:38,680 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:39,180 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:39,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:39,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:39,518 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:39,681 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:40,182 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:40,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:40,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:40,527 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:40,683 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:41,183 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:41,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:41,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:41,525 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:41,684 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:42,184 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:42,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:42,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:42,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:42,682 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:43,182 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:43,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:43,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:43,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:43,683 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:44,183 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:44,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:44,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:44,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:44,683 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:45,183 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:45,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:45,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:45,515 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:45,683 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:46,185 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:46,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:46,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:46,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:46,684 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:47,185 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:47,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:47,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:47,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:47,685 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:48,185 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:48,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:48,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:48,514 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:48,686 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:49,188 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:49,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:49,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:49,519 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:49,689 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:50,190 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:50,505 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:50,505 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:50,529 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:50,690 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:51,192 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:51,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:51,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:51,521 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:51,692 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:52,193 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:52,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:52,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:52,520 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:52,691 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:53,193 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:53,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:53,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:53,526 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:53,694 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:54,195 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:54,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:54,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:54,521 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:54,695 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:55,197 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:55,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:55,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:55,521 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:55,697 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:56,198 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:56,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:56,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:56,521 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:56,699 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:57,197 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:57,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:57,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:57,526 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:57,700 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:58,198 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:58,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:58,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:58,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:58,698 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:59,199 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:37:59,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:37:59,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:37:59,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:37:59,699 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:00,202 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:00,503 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:00,503 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:00,526 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:00,703 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:01,201 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:01,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:01,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:01,511 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:01,702 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:02,202 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:02,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:02,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:02,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:02,702 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:03,202 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:03,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:03,505 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:03,515 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:03,703 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:04,203 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:04,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:04,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:04,516 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:04,703 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:05,204 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:05,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:05,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:05,516 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:05,704 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:06,204 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:06,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:06,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:06,514 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:06,705 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:07,103 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:07,205 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:07,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 3 message(s)
+floci-1  | 2026-12-27 21:38:07,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:07,514 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 3 of 3 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:07,706 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:08,209 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:08,503 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:08,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:08,511 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:08,707 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:09,207 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:09,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:09,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:09,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:09,707 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:10,207 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:10,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:10,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:10,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:10,710 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:11,208 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:11,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:11,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:11,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:11,708 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:12,104 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: DescribeLogGroups
+floci-1  | 2026-12-27 21:38:12,104 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: DescribeLogGroups
+floci-1  | 2026-12-27 21:38:12,105 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: ListTagsForResource
+floci-1  | 2026-12-27 21:38:12,105 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: ListTagsForResource
+floci-1  | 2026-12-27 21:38:12,208 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:12,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:12,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:12,514 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:12,708 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:13,209 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:13,503 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:13,503 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:13,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:13,709 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:14,209 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:14,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:14,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:14,515 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:14,709 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:15,210 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:15,269 INFO  [io.flo.aws.ser.lam.WarmPool] Draining 1 container(s) for Lambda environment: arn:aws:lambda:ap-south-1:000000000000:function:stuntman-orders-rehearsal-api
+floci-1  | 2026-12-27 21:38:15,269 INFO  [io.flo.aws.ser.lam.lau.ContainerLauncher] Stopping container 5da78fc3c0e3f6428f00b1e0a5da72eab96961befc9dcf306143cc6d263a1c36
+floci-1  | 2026-12-27 21:38:15,269 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Stopping container 5da78fc3c0e3f6428f00b1e0a5da72eab96961befc9dcf306143cc6d263a1c36
+floci-1  | 2026-12-27 21:38:15,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:15,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:15,514 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:15,710 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:15,710 INFO  [io.flo.aws.ser.lam.lau.ContainerLauncher] Launching container for function: stuntman-orders-rehearsal-api
+floci-1  | 2026-12-27 21:38:15,710 INFO  [io.flo.aws.ser.lam.run.RuntimeApiServer] RuntimeApiServer started on port 12000
+floci-1  | 2026-12-27 21:38:15,710 INFO  [io.flo.aws.cor.com.doc.DockerHostResolver] Running in Docker — using current network IP for Runtime API: 172.21.0.2
+floci-1  | 2026-12-27 21:38:15,739 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Created container d5174a2e4c8bcfc3ec8eee56f67a1f9f85ee4a980b7691bfb864467e6138ed94 (name=floci-aws-stuntman-3e17acf1-stuntman-orders-rehearsal-api-eb310775, not yet started)
+floci-1  | 2026-12-27 21:38:15,739 INFO  [io.flo.aws.ser.lam.lau.ContainerLauncher] Created container d5174a2e4c8bcfc3ec8eee56f67a1f9f85ee4a980b7691bfb864467e6138ed94 for function stuntman-orders-rehearsal-api
+floci-1  | 2026-12-27 21:38:15,848 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Started container d5174a2e4c8bcfc3ec8eee56f67a1f9f85ee4a980b7691bfb864467e6138ed94
+floci-1  | 2026-12-27 21:38:15,848 INFO  [io.flo.aws.ser.clo.log.CloudWatchLogsService] Created log stream: /aws/lambda/stuntman-orders-rehearsal-api/2026/12/27/[$LATEST]eb310775
+floci-1  | 2026-12-27 21:38:16,210 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:16,357 INFO  [io.flo.aws.ser.lam.LambdaService] Updated configuration for function: stuntman-orders-rehearsal-api
+floci-1  | 2026-12-27 21:38:16,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:16,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:16,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:16,711 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:17,211 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:17,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:17,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:17,518 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:17,711 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:18,211 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:18,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:18,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:18,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:18,712 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:19,212 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:19,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:19,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:19,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:19,712 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:20,213 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:20,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:20,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:20,517 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:20,713 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:21,213 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:21,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:21,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:21,514 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:21,714 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:22,213 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:22,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:22,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:22,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:22,714 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:23,214 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:23,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:23,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:23,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:23,715 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:24,215 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:24,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:24,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:24,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:24,715 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:25,216 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:25,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:25,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:25,514 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:25,716 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:26,216 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:26,351 INFO  [io.flo.aws.cor.com.doc.DockerPoolGaugeLogger] Docker pools: control-plane leased=0 available=2 pending=0 max=1024; streaming leased=4 available=2 pending=0 max=3072 streams[logs=2 wait=2] services[lambda=4]; stream threads=4
+floci-1  | 2026-12-27 21:38:26,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:26,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:26,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:26,716 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:27,217 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:27,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:27,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:27,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:27,717 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:28,220 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:28,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:28,505 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:28,519 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:28,721 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:29,222 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:29,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:29,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:29,527 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:29,724 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:30,224 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:30,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:30,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:30,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:30,725 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:31,222 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:31,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:31,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:31,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:31,722 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:32,223 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:32,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:32,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:32,516 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:32,723 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:33,223 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:33,503 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:33,503 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:33,514 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:33,726 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:34,227 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:34,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:34,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:34,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:34,725 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:35,226 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:35,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:35,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:35,537 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:35,726 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:36,229 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:36,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:36,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:36,530 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:36,730 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:37,228 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:37,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:37,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:37,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:37,728 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:38,229 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:38,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:38,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:38,516 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:38,729 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:39,229 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:39,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:39,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:39,515 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:39,730 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:40,230 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:40,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:40,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:40,514 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:40,730 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:41,230 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:41,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:41,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:41,515 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:41,731 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:42,231 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:42,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:42,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:42,512 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:42,732 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:43,232 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:43,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:43,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:43,513 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:43,732 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:44,232 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:44,505 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:44,505 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:44,515 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:44,733 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:45,233 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:45,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:45,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:45,515 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:45,734 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:46,234 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:46,460 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:46,503 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 3 message(s)
+floci-1  | 2026-12-27 21:38:46,503 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:46,514 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 3 of 3 delivered message(s) (0 reported as failed)
+floci-1  | 2026-12-27 21:38:46,734 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:47,234 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-27 21:38:47,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: received 2 message(s)
+floci-1  | 2026-12-27 21:38:47,504 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-27 21:38:47,516 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 69371225-86ac-4b3d-ae60-5d28a283c2b5: Lambda succeeded, deleting 2 of 2 delivered message(s) (0 reported as failed)
