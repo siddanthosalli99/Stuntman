@@ -37,7 +37,10 @@ def git(repo: Path, *args: str) -> bytes:
 
 
 def commit(repo: Path, ref: str) -> str:
-    return git(repo, "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").decode().strip()
+    try:
+        return git(repo, "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").decode().strip()
+    except CouldNotRehearse as error:
+        raise CouldNotRehearse(f"{ref} is not a commit, branch or tag in {repo}") from error
 
 
 class Version:
