@@ -2,17 +2,38 @@
   "format": 1,
   "verdict": "Could not rehearse",
   "reasons": [
-    "the rehearsal did not finish"
+    "stopped after 60 seconds without an end"
   ],
-  "base": "",
-  "head": "",
+  "base": "12b5e2f06716b76d283a87a2b0258dafac5a36f1",
+  "head": "e54e37a7343f7b513272c1f7756324cb8ea11d6f",
   "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
   "first_deploy": false,
-  "changes": [],
+  "changes": [
+    {
+      "address": "terraform_data.hangs",
+      "type": "terraform_data",
+      "action": "create",
+      "coverage": "Not covered",
+      "why": "Stuntman has no test for this yet",
+      "serious": true,
+      "noise": false
+    }
+  ],
   "noise": [],
-  "seeded": {},
-  "not_checked": [],
+  "seeded": {
+    "aws_dynamodb_table.orders": 40,
+    "aws_s3_bucket.receipts": 40
+  },
+  "not_checked": [
+    "data in aws_sqs_queue.orders: a Lambda function takes the messages out"
+  ],
   "after_change": null,
   "after_going_back": null,
-  "seconds_in_the_emulator": {}
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.2,
+    "1 build the base version": 45.7,
+    "2 seed data": 5.6,
+    "3 start traffic": 11.0,
+    "4 apply the change": 66.1
+  }
 }

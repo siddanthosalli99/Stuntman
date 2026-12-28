@@ -1,0 +1,11 @@
+COULD NOT REHEARSE
+  - stopped after 60 seconds without an end
+
+Changed resources:
+  create   terraform_data.hangs
+           Not covered: Stuntman has no test for this yet
+
+Not covered:
+  - data in aws_sqs_queue.orders: a Lambda function takes the messages out
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/edge2/main--hangs/report.json
