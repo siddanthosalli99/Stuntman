@@ -164,3 +164,35 @@
 - The rehearsal runs twice, in the pull request and on main. That costs about 3 minutes and closes the biggest hole.
 - After an apply that failed halfway, a person has to repair things. An automatic way out would also be a way around the gate.
 - The `live` folder is a copy of the example with protections added. Terraform can't switch `prevent_destroy` on from outside.
+
+## Phase 5: how far can it be trusted?
+
+**What we built.** Twenty changes, each rehearsed three times on the emulator and run once on real AWS. A script compares the two and counts the misses. Five changes stayed unseen until the engine was frozen. The numbers are in [results.md](results.md).
+
+**Main ideas**
+- **A false "Passed" is the worst mistake.** A false alarm costs a look. A false "Passed" costs an outage, and people stop checking because the tool said it was fine. So we count it on its own.
+- **Write the expected results first.** If you write them afterwards, you explain what you see instead of testing it. Git shows the order: the expectations were committed before the runs.
+- **Keep some changes unseen.** If you improve the rules with the same changes that you score, you only measure how well you fitted them. It is the same reason why machine learning has a test set.
+- **"Never tested" is not "a small gap".** Our one false "Passed" came from mixing these up. The list knew that nobody had compared the setting, and the rule still allowed `Passed`.
+- **An emulator checks the request, not your account.** Limits, names that other people own and roles that don't exist are facts of the real account. Most of the gaps are of this kind.
+
+**Likely questions**
+
+1. *What was your worst result?*
+   Reserving 5 executions for a Lambda function. The rehearsal said `Passed`, and AWS refused it, because the account must keep 10 free. Now a setting that was never compared with real AWS can't get `Passed`.
+
+2. *What did that fix cost?*
+   More "I don't know". A longer worker timeout works fine on AWS. The old rules said `Passed`, the new ones say "not covered". I prefer that, because the old answer was right by luck.
+
+3. *Do you still have a known miss?*
+   Yes, a false alarm. A queue rule that refuses plain HTTP breaks the app in the emulator, because the emulator only speaks HTTP. It was one of the unseen changes, so I published it and did not fix it for this score.
+
+4. *Why not just read the plan?*
+   A plan shows replacements, and that finds some of the problems. It can't show a removed permission that breaks the app, or a setting that AWS refuses. But a plan takes seconds, so use both.
+
+5. *Is 20 changes enough?*
+   No. It is one small stack, one AWS run per change, and I wrote both the tool and the changes. It shows where the tool fails. It doesn't prove a percentage for other people's code.
+
+**Trade-offs**
+- A stricter rule gives fewer wrong "Passed" and more "Needs attention". If there are too many, people stop reading them. The way out is to compare more settings with real AWS, not to loosen the rule.
+- One AWS run per change saves time and credits, but a rare effect can be missed. Change 9 hung in one of six emulator runs, so rare effects do exist.

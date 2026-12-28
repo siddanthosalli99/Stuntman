@@ -1,0 +1,5 @@
+=== 15-big-batches, second attempt 22:17:59
+15-big-batches: Failed | the apply stopped: Error: updating Lambda Event Source Mapping (1c5db51a-2333-43be-8b35-c5825c4f1efb): operation error Lambda: UpdateEventSourceMapping, https response error StatusCode: 400, InvalidParameterValueException: Maximum batch window in seconds must be greater than 0 if maximum batch size is greater than 10 | going back didn't work
+state left: []
+
+aws: [ERROR]: An error occurred (InternalError) when calling the DescribeNetworkInterfaces operation (reached max retries: 2): An internal error has occurred

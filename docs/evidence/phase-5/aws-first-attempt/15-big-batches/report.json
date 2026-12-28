@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "verdict": "Could not rehearse",
+  "reasons": [
+    "the base version is not healthy: 1 of 16 requests failed"
+  ],
+  "base": "38d10bf7594873165b9eb2b1f487f72abf3df45b",
+  "head": "7c5d505abbb9b6a4ee8e7139a533fab54b6dabf3",
+  "emulator": "none: real AWS, ap-south-1",
+  "first_deploy": false,
+  "changes": [],
+  "noise": [],
+  "seeded": {
+    "aws_dynamodb_table.orders": 40,
+    "aws_s3_bucket.receipts": 40
+  },
+  "not_checked": [
+    "data in aws_sqs_queue.orders: a Lambda function takes the messages out"
+  ],
+  "after_change": null,
+  "after_going_back": null,
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 3.3,
+    "1 build the base version": 78.0,
+    "2 seed data": 25.6,
+    "3 start traffic": 85.5
+  },
+  "apply_steps": [],
+  "traffic": []
+}

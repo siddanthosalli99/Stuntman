@@ -1,0 +1,19 @@
+=== 6-function-name 21:22:33
+6-function-name: Failed | the app is broken after the change | going back didn't work
+nothing left
+=== 11-https-only-queue 21:29:16
+11-https-only-queue: Passed | 
+nothing left
+=== 13-role-name 21:47:40
+13-role-name: Needs attention | 8 requests failed during the change
+nothing left
+=== 15-big-batches 22:05:44
+15-big-batches: Could not rehearse | the base version is not healthy: 1 of 16 requests failed
+nothing left
+=== 16-worker-timeout 22:09:09
+16-worker-timeout: Passed | 
+
+aws: [ERROR]: An error occurred (InternalError) when calling the DescribeSubnets operation (reached max retries: 2): An internal error has occurred
+
+aws: [ERROR]: An error occurred (InternalError) when calling the DescribeNetworkInterfaces operation (reached max retries: 2): An internal error has occurred
+STOP: resources left

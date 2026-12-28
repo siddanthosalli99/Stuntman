@@ -1,0 +1,28 @@
+Initializing the backend...
+
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.75.0
+
+Terraform has been successfully initialized!
+aws_cloudwatch_log_group.worker: Refreshing state... [id=/aws/lambda/stuntman-orders-e4d44b68-worker]
+aws_cloudwatch_log_group.api: Refreshing state... [id=/aws/lambda/stuntman-orders-e4d44b68-api]
+aws_iam_role.worker: Refreshing state... [id=stuntman-orders-e4d44b68-worker]
+aws_iam_role.api: Refreshing state... [id=stuntman-orders-e4d44b68-api]
+aws_sqs_queue.orders: Refreshing state... [id=https://sqs.ap-south-1.amazonaws.com/<account>/stuntman-orders-e4d44b68]
+aws_dynamodb_table.orders: Refreshing state... [id=stuntman-orders-e4d44b68]
+aws_s3_bucket.receipts: Refreshing state... [id=stuntman-orders-e4d44b68-receipts]
+aws_iam_role_policy.worker: Refreshing state... [id=stuntman-orders-e4d44b68-worker:app]
+aws_iam_role_policy.api: Refreshing state... [id=stuntman-orders-e4d44b68-api:app]
+aws_lambda_function.worker: Refreshing state... [id=stuntman-orders-e4d44b68-worker]
+aws_lambda_function.api: Refreshing state... [id=stuntman-orders-e4d44b68-api]
+aws_lambda_function_url.api: Refreshing state... [id=stuntman-orders-e4d44b68-api]
+aws_lambda_event_source_mapping.worker: Refreshing state... [id=1c5db51a-2333-43be-8b35-c5825c4f1efb]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Terraform 1.16.1
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+Outputs: 0

@@ -1,0 +1,93 @@
+Initializing the backend...
+
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.75.0
+
+Terraform has been successfully initialized!
+aws_cloudwatch_log_group.worker: Refreshing state... [id=/aws/lambda/stuntman-orders-8b38ed63-worker]
+aws_cloudwatch_log_group.api: Refreshing state... [id=/aws/lambda/stuntman-orders-8b38ed63-api]
+aws_iam_role.api: Refreshing state... [id=stuntman-orders-8b38ed63-api]
+aws_iam_role.worker: Refreshing state... [id=stuntman-orders-8b38ed63-worker]
+aws_sqs_queue.orders: Refreshing state... [id=https://sqs.ap-south-1.amazonaws.com/<account>/stuntman-orders-8b38ed63]
+aws_dynamodb_table.orders: Refreshing state... [id=stuntman-orders-8b38ed63]
+aws_s3_bucket.receipts: Refreshing state... [id=stuntman-orders-8b38ed63-receipts]
+aws_iam_role_policy.api: Refreshing state... [id=stuntman-orders-8b38ed63-api:app]
+aws_iam_role_policy.worker: Refreshing state... [id=stuntman-orders-8b38ed63-worker:app]
+aws_lambda_function.api: Refreshing state... [id=stuntman-orders-8b38ed63-api]
+aws_lambda_function.worker: Refreshing state... [id=stuntman-orders-8b38ed63-worker]
+aws_lambda_function_url.api: Refreshing state... [id=stuntman-orders-8b38ed63-api]
+aws_lambda_event_source_mapping.worker: Refreshing state... [id=404fb6d2-26ee-404f-a6ae-d466b53926e4]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_lambda_function.api must be replaced
+-/+ resource "aws_lambda_function" "api" {
+      ~ architectures                  = [
+          - "x86_64",
+        ] -> (known after apply)
+      ~ arn                            = "arn:aws:lambda:ap-south-1:<account>:function:stuntman-orders-8b38ed63-api" -> (known after apply)
+      ~ code_sha256                    = "gfQyKrzXIjUOguyQV5syEONtP7ZZNYiI/mEDs2YQcmw=" -> (known after apply)
+      ~ function_name                  = "stuntman-orders-8b38ed63-api" -> "stuntman-orders-8b38ed63-orders-api" # forces replacement
+      ~ id                             = "stuntman-orders-8b38ed63-api" -> (known after apply)
+      ~ invoke_arn                     = "arn:aws:apigateway:ap-south-1:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-south-1:<account>:function:stuntman-orders-8b38ed63-api/invocations" -> (known after apply)
+      ~ last_modified                  = "2026-12-28T15:53:22.737+0000" -> (known after apply)
+      - layers                         = [] -> null
+      ~ qualified_arn                  = "arn:aws:lambda:ap-south-1:<account>:function:stuntman-orders-8b38ed63-api:$LATEST" -> (known after apply)
+      ~ qualified_invoke_arn           = "arn:aws:apigateway:ap-south-1:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-south-1:<account>:function:stuntman-orders-8b38ed63-api:$LATEST/invocations" -> (known after apply)
+      ~ response_streaming_invoke_arn  = "arn:aws:apigateway:ap-south-1:lambda:path/2021-11-15/functions/arn:aws:lambda:ap-south-1:<account>:function:stuntman-orders-8b38ed63-api/response-streaming-invocations" -> (known after apply)
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      ~ source_code_size               = 1025 -> (known after apply)
+      - tags                           = {} -> null
+      ~ version                        = "$LATEST" -> (known after apply)
+        # (18 unchanged attributes hidden)
+
+      ~ ephemeral_storage (known after apply)
+      - ephemeral_storage {
+          - size = 512 -> null
+        }
+
+      ~ logging_config (known after apply)
+      - logging_config {
+          - log_format            = "Text" -> null
+          - log_group             = "/aws/lambda/stuntman-orders-8b38ed63-api" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      ~ tracing_config (known after apply)
+      - tracing_config {
+          - mode = "PassThrough" -> null
+        }
+
+        # (1 unchanged block hidden)
+    }
+
+  # aws_lambda_function_url.api must be replaced
+-/+ resource "aws_lambda_function_url" "api" {
+      ~ function_arn       = "arn:aws:lambda:ap-south-1:<account>:function:stuntman-orders-8b38ed63-api" -> (known after apply)
+      ~ function_name      = "stuntman-orders-8b38ed63-api" -> "stuntman-orders-8b38ed63-orders-api" # forces replacement
+      ~ function_url       = "https://zk3o5syvwctlrtf75pdgjzunoi0hyulm.lambda-url.ap-south-1.on.aws/" -> (known after apply)
+      ~ id                 = "stuntman-orders-8b38ed63-api" -> (known after apply)
+      ~ url_id             = "zk3o5syvwctlrtf75pdgjzunoi0hyulm" -> (known after apply)
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 2 to add, 0 to change, 2 to destroy.
+Terraform 1.16.1
+aws_lambda_function.api: Plan to replace
+aws_lambda_function_url.api: Plan to replace
+aws_lambda_function_url.api: Destroying... [id=stuntman-orders-8b38ed63-api]
+aws_lambda_function_url.api: Destruction complete after 1s
+aws_lambda_function.api: Destroying... [id=stuntman-orders-8b38ed63-api]
+aws_lambda_function.api: Destruction complete after 5s
+aws_lambda_function.api: Creating...
+aws_lambda_function.api: Creation complete after 6s [id=stuntman-orders-8b38ed63-orders-api]
+aws_lambda_function_url.api: Creating...
+aws_lambda_function_url.api: Creation complete after 1s [id=stuntman-orders-8b38ed63-orders-api]
+Apply complete! Resources: 2 added, 0 changed, 2 destroyed.
+Outputs: 0

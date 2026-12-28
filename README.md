@@ -2,7 +2,7 @@
 
 A rehearsal for Terraform changes: perform the change on a stand-in for AWS, show what happened, and say what could not be checked.
 
-**Status: early and unproven.** In a first test, the rehearsal matched real AWS for four of five Terraform changes. For the fifth it said that it could not know, which was right. That is one small stack and one AWS run per change. See [the test](docs/five-change-test.md). See [PROGRESS.md](PROGRESS.md).
+**Status: early.** In [a test with 20 changes](docs/results.md), each also run once on real AWS, the rehearsal gave the right verdict for 18, and for 3 of the 5 changes that it had never seen before. One was a false alarm, and one it could not judge. Before we improved the rules, it said `Passed` for a change that AWS refused. All of that is one small stack, written by the author of the tool. See [PROGRESS.md](PROGRESS.md).
 
 ## Add it to your repo
 

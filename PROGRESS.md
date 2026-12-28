@@ -1,9 +1,21 @@
 # Progress
 
 ## Now
-**Phase 4, the gate to real AWS, is finished** (28 December 2026). **Next: Phase 5**, the trust test. It starts when I say so.
+**Phase 5, the trust test, is finished** (28 December 2026). **Next: Phase 6**, the launch. It starts when I say so.
 
 **On AWS now:** only the setup in `infra/aws` (sign-in, roles, state bucket) and AWS's own free backup of the deleted table, which expires on 1 February 2027. The live orders stack (14 resources) was removed on 28 December 2026 with `infra/aws/destroy-live.sh` ([removal](docs/evidence/phase-4/removal/destroy.txt), [what is left](docs/evidence/phase-4/removal/left.txt)). The next deploy is rehearsed as a first deploy.
+
+## Phase 5: How far can it be trusted?
+| "Done when" | Result | Evidence |
+|---|---|---|
+| `docs/results.md` has the full table with every miss | Done: 18 of 20 right, 1 false alarm, 1 not covered, no false "Passed". Before the improvement 15 of 20, with 1 false "Passed". On the 5 unseen changes 3 of 5 | [results.md](docs/results.md) |
+| All AWS resources of the test are gone | Passed | [left](docs/evidence/phase-5/aws/left-2.txt) |
+
+Also run: the [isolation test](docs/evidence/phase-5/after/isolation.txt) with the frozen engine.
+
+**Check it yourself**
+1. Run the last command in [results.md](docs/results.md#repeat-it). It works out the score from the raw reports in a second.
+2. `scenarios/make_repo.sh /tmp/orders`, then `.venv/bin/stuntman rehearse --repo /tmp/orders --base main --head 14-reserved-concurrency`. It says `NEEDS ATTENTION` and names the account limit. Before Phase 5 it said `PASSED`.
 
 ## Phase 4: The gate to real AWS
 | "Done when" | Result | Evidence |
@@ -95,7 +107,13 @@ The five changes ran with an earlier commit than the kill test. The only change 
 - Phase 4: only `Needs attention` asks for a reason. The queue whose messages can't be checked is always listed, so it doesn't count.
 - Phase 4: no new budget alert. The account already has a zero-spend budget.
 
+- Phase 5: a setting that was never compared with real AWS is `Not covered` and can't be `Passed`. The price is more "Needs attention".
+- Phase 5: the engine stays as it was when it was frozen. The false alarm of change 11 is published and not fixed yet.
+- Phase 5: the old scripts `rehearse.py` and `probe.py` are gone. The emulator and AWS now use the same engine.
+
 ## Problems and fixes
+- **A false "Passed"** for reserved executions: a setting that nobody had compared counted as a small gap. Fixed in `1a5ed22`.
+- **One AWS session was lost** when the laptop was switched off, and a stack stayed there for about five hours. Results are now saved in the project folder, and `scenarios/aws/run.py destroy` removes what a crash left.
 - **The approval page showed only 10 of 14 actions.** It used the short list of the pull request comment. Now it shows all.
 - **The state bucket's name is in the logs of the first two deploy runs.** It was a variable, and is now a secret. The bucket is private, so the name gives no access.
 - **A push went out with a failing style check,** because its output was shortened and hid the exit code. Fixed in the next commit.
@@ -116,4 +134,5 @@ The five changes ran with an earlier commit than the kill test. The only change 
 - The fork `siddant-launchpad/Stuntman` was only for the fork test and can be deleted.
 - The gate can check that a reason exists, not that it is good. The first deploy says "approved production".
 - An AWS account can have GitHub as identity provider only once. If Self-Heal needs it later, it must use the existing one.
-- The coverage list doesn't say yet that a new versioned bucket works on AWS, although the first deploy shows it. Phase 5 should add it.
+- Known false alarm: a rule that refuses plain HTTP breaks the app in the emulator, which only offers plain HTTP. Such a policy should give `Needs attention`, not `Failed`.
+- Known risk: renaming a table without `moved` can hang on the emulator, seen in 1 of 6 runs. The report then says `Could not rehearse` after 10 minutes.

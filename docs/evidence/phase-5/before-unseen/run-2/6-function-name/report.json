@@ -1,0 +1,902 @@
+{
+  "format": 1,
+  "verdict": "Failed",
+  "reasons": [
+    "the app is broken after the change",
+    "not covered: aws_lambda_function.api: Stuntman has no test for this yet",
+    "not covered: aws_lambda_function_url.api: Stuntman has no test for this yet"
+  ],
+  "base": "1a334d505354bdbf5bc6dbd85e7b1950cba5fbce",
+  "head": "8a4e5efc5ba48b4834a19c3ca4d040db7b9c7762",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": false,
+  "changes": [
+    {
+      "address": "aws_lambda_function.api",
+      "type": "aws_lambda_function",
+      "action": "replace",
+      "attributes": [
+        "code_signing_config_arn",
+        "description",
+        "function_name",
+        "image_uri",
+        "kms_key_arn",
+        "layers",
+        "source_kms_key_arn",
+        "tags"
+      ],
+      "coverage": "Not covered",
+      "why": "Stuntman has no test for this yet",
+      "serious": true,
+      "noise": false
+    },
+    {
+      "address": "aws_lambda_function_url.api",
+      "type": "aws_lambda_function_url",
+      "action": "replace",
+      "attributes": [
+        "function_name",
+        "qualifier"
+      ],
+      "coverage": "Not covered",
+      "why": "Stuntman has no test for this yet",
+      "serious": true,
+      "noise": false
+    }
+  ],
+  "noise": [],
+  "seeded": {
+    "aws_dynamodb_table.orders": 40,
+    "aws_s3_bucket.receipts": 40
+  },
+  "not_checked": [
+    "data in aws_sqs_queue.orders: a Lambda function takes the messages out"
+  ],
+  "after_change": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 50,
+      "failed": 47
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 16
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {}
+  },
+  "after_going_back": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 50,
+      "failed": 26
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {}
+  },
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.1,
+    "1 build the base version": 45.9,
+    "2 seed data": 5.6,
+    "3 start traffic": 11.0,
+    "4 apply the change": 17.5,
+    "5 check": 27.2,
+    "6 go back": 17.3,
+    "7 check again": 27.0,
+    "8 report": 1.6
+  },
+  "apply_steps": [
+    {
+      "address": "aws_lambda_function_url.api",
+      "action": "delete",
+      "start": 69.7,
+      "end": 69.7,
+      "ok": true
+    },
+    {
+      "address": "aws_lambda_function.api",
+      "action": "delete",
+      "start": 69.7,
+      "end": 75.9,
+      "ok": true
+    },
+    {
+      "address": "aws_lambda_function.api",
+      "action": "create",
+      "start": 75.9,
+      "end": 81.1,
+      "ok": true
+    },
+    {
+      "address": "aws_lambda_function_url.api",
+      "action": "create",
+      "start": 81.1,
+      "end": 81.1,
+      "ok": true
+    },
+    {
+      "address": "aws_lambda_function_url.api",
+      "action": "delete",
+      "start": 114.4,
+      "end": 114.4,
+      "ok": true
+    },
+    {
+      "address": "aws_lambda_function.api",
+      "action": "delete",
+      "start": 114.4,
+      "end": 120.6,
+      "ok": true
+    },
+    {
+      "address": "aws_lambda_function.api",
+      "action": "create",
+      "start": 120.6,
+      "end": 125.7,
+      "ok": true
+    },
+    {
+      "address": "aws_lambda_function_url.api",
+      "action": "create",
+      "start": 125.7,
+      "end": 125.7,
+      "ok": true
+    }
+  ],
+  "traffic": [
+    [
+      52.8,
+      true
+    ],
+    [
+      53.3,
+      true
+    ],
+    [
+      53.8,
+      true
+    ],
+    [
+      54.3,
+      true
+    ],
+    [
+      54.8,
+      true
+    ],
+    [
+      55.3,
+      true
+    ],
+    [
+      55.8,
+      true
+    ],
+    [
+      56.3,
+      true
+    ],
+    [
+      56.8,
+      true
+    ],
+    [
+      57.3,
+      true
+    ],
+    [
+      57.8,
+      true
+    ],
+    [
+      58.3,
+      true
+    ],
+    [
+      58.8,
+      true
+    ],
+    [
+      59.3,
+      true
+    ],
+    [
+      59.8,
+      true
+    ],
+    [
+      60.3,
+      true
+    ],
+    [
+      60.8,
+      true
+    ],
+    [
+      61.3,
+      true
+    ],
+    [
+      61.8,
+      true
+    ],
+    [
+      62.3,
+      true
+    ],
+    [
+      62.8,
+      true
+    ],
+    [
+      63.3,
+      true
+    ],
+    [
+      63.8,
+      true
+    ],
+    [
+      64.3,
+      true
+    ],
+    [
+      64.8,
+      true
+    ],
+    [
+      65.3,
+      true
+    ],
+    [
+      65.8,
+      true
+    ],
+    [
+      66.3,
+      true
+    ],
+    [
+      66.8,
+      true
+    ],
+    [
+      67.3,
+      true
+    ],
+    [
+      67.8,
+      true
+    ],
+    [
+      68.3,
+      true
+    ],
+    [
+      68.8,
+      true
+    ],
+    [
+      69.3,
+      true
+    ],
+    [
+      69.8,
+      false
+    ],
+    [
+      70.3,
+      false
+    ],
+    [
+      70.9,
+      false
+    ],
+    [
+      71.4,
+      false
+    ],
+    [
+      71.9,
+      false
+    ],
+    [
+      72.4,
+      false
+    ],
+    [
+      72.9,
+      false
+    ],
+    [
+      73.4,
+      false
+    ],
+    [
+      73.9,
+      false
+    ],
+    [
+      74.4,
+      false
+    ],
+    [
+      74.9,
+      false
+    ],
+    [
+      75.4,
+      false
+    ],
+    [
+      75.9,
+      false
+    ],
+    [
+      76.4,
+      false
+    ],
+    [
+      76.9,
+      false
+    ],
+    [
+      77.4,
+      false
+    ],
+    [
+      77.9,
+      false
+    ],
+    [
+      78.4,
+      false
+    ],
+    [
+      78.9,
+      false
+    ],
+    [
+      79.4,
+      false
+    ],
+    [
+      79.9,
+      false
+    ],
+    [
+      80.4,
+      false
+    ],
+    [
+      80.9,
+      false
+    ],
+    [
+      81.4,
+      false
+    ],
+    [
+      81.9,
+      false
+    ],
+    [
+      82.4,
+      false
+    ],
+    [
+      82.9,
+      false
+    ],
+    [
+      83.4,
+      false
+    ],
+    [
+      83.9,
+      false
+    ],
+    [
+      84.4,
+      false
+    ],
+    [
+      84.9,
+      false
+    ],
+    [
+      85.4,
+      false
+    ],
+    [
+      85.9,
+      false
+    ],
+    [
+      86.4,
+      false
+    ],
+    [
+      86.9,
+      false
+    ],
+    [
+      87.4,
+      false
+    ],
+    [
+      87.9,
+      false
+    ],
+    [
+      88.4,
+      false
+    ],
+    [
+      88.9,
+      false
+    ],
+    [
+      89.4,
+      false
+    ],
+    [
+      89.9,
+      false
+    ],
+    [
+      90.4,
+      false
+    ],
+    [
+      90.9,
+      false
+    ],
+    [
+      91.4,
+      false
+    ],
+    [
+      91.9,
+      false
+    ],
+    [
+      92.4,
+      false
+    ],
+    [
+      92.9,
+      false
+    ],
+    [
+      93.4,
+      false
+    ],
+    [
+      93.9,
+      false
+    ],
+    [
+      94.4,
+      false
+    ],
+    [
+      94.9,
+      false
+    ],
+    [
+      95.4,
+      false
+    ],
+    [
+      95.9,
+      false
+    ],
+    [
+      96.4,
+      false
+    ],
+    [
+      96.9,
+      false
+    ],
+    [
+      97.4,
+      false
+    ],
+    [
+      97.9,
+      false
+    ],
+    [
+      98.4,
+      false
+    ],
+    [
+      98.9,
+      false
+    ],
+    [
+      99.4,
+      false
+    ],
+    [
+      99.9,
+      false
+    ],
+    [
+      100.4,
+      false
+    ],
+    [
+      100.9,
+      false
+    ],
+    [
+      101.4,
+      false
+    ],
+    [
+      101.9,
+      false
+    ],
+    [
+      102.4,
+      false
+    ],
+    [
+      102.9,
+      false
+    ],
+    [
+      103.4,
+      false
+    ],
+    [
+      103.9,
+      false
+    ],
+    [
+      104.4,
+      false
+    ],
+    [
+      104.9,
+      false
+    ],
+    [
+      105.4,
+      false
+    ],
+    [
+      105.9,
+      false
+    ],
+    [
+      106.4,
+      false
+    ],
+    [
+      106.9,
+      false
+    ],
+    [
+      107.4,
+      false
+    ],
+    [
+      107.9,
+      false
+    ],
+    [
+      108.4,
+      false
+    ],
+    [
+      108.9,
+      false
+    ],
+    [
+      109.4,
+      false
+    ],
+    [
+      109.9,
+      false
+    ],
+    [
+      110.4,
+      false
+    ],
+    [
+      110.9,
+      false
+    ],
+    [
+      111.4,
+      false
+    ],
+    [
+      111.9,
+      false
+    ],
+    [
+      112.4,
+      false
+    ],
+    [
+      112.9,
+      false
+    ],
+    [
+      113.4,
+      false
+    ],
+    [
+      113.9,
+      false
+    ],
+    [
+      114.4,
+      false
+    ],
+    [
+      114.9,
+      false
+    ],
+    [
+      115.4,
+      false
+    ],
+    [
+      115.9,
+      false
+    ],
+    [
+      116.4,
+      false
+    ],
+    [
+      116.9,
+      false
+    ],
+    [
+      117.4,
+      false
+    ],
+    [
+      117.9,
+      false
+    ],
+    [
+      118.4,
+      false
+    ],
+    [
+      118.9,
+      false
+    ],
+    [
+      119.4,
+      false
+    ],
+    [
+      119.9,
+      false
+    ],
+    [
+      120.4,
+      false
+    ],
+    [
+      120.9,
+      false
+    ],
+    [
+      121.4,
+      false
+    ],
+    [
+      121.9,
+      false
+    ],
+    [
+      122.4,
+      false
+    ],
+    [
+      122.9,
+      false
+    ],
+    [
+      123.4,
+      false
+    ],
+    [
+      123.9,
+      false
+    ],
+    [
+      124.4,
+      false
+    ],
+    [
+      124.9,
+      false
+    ],
+    [
+      125.4,
+      false
+    ],
+    [
+      125.9,
+      true
+    ],
+    [
+      126.4,
+      true
+    ],
+    [
+      126.9,
+      true
+    ],
+    [
+      127.4,
+      true
+    ],
+    [
+      127.9,
+      true
+    ],
+    [
+      128.4,
+      true
+    ],
+    [
+      128.9,
+      true
+    ],
+    [
+      129.4,
+      true
+    ],
+    [
+      129.9,
+      true
+    ],
+    [
+      130.4,
+      true
+    ],
+    [
+      130.9,
+      true
+    ],
+    [
+      131.4,
+      true
+    ],
+    [
+      131.9,
+      true
+    ],
+    [
+      132.4,
+      true
+    ],
+    [
+      132.9,
+      true
+    ],
+    [
+      133.4,
+      true
+    ],
+    [
+      133.9,
+      true
+    ],
+    [
+      134.4,
+      true
+    ],
+    [
+      134.9,
+      true
+    ],
+    [
+      135.4,
+      true
+    ],
+    [
+      135.9,
+      true
+    ],
+    [
+      136.4,
+      true
+    ],
+    [
+      136.9,
+      true
+    ],
+    [
+      137.4,
+      true
+    ],
+    [
+      137.9,
+      true
+    ],
+    [
+      138.4,
+      true
+    ],
+    [
+      138.9,
+      true
+    ],
+    [
+      139.4,
+      true
+    ],
+    [
+      139.9,
+      true
+    ],
+    [
+      140.4,
+      true
+    ],
+    [
+      140.9,
+      true
+    ],
+    [
+      141.4,
+      true
+    ],
+    [
+      141.9,
+      true
+    ],
+    [
+      142.4,
+      true
+    ],
+    [
+      142.9,
+      true
+    ],
+    [
+      143.4,
+      true
+    ],
+    [
+      143.9,
+      true
+    ],
+    [
+      144.4,
+      true
+    ],
+    [
+      144.9,
+      true
+    ],
+    [
+      145.4,
+      true
+    ]
+  ]
+}
