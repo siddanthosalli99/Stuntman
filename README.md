@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: {fetch-depth: 2, persist-credentials: false}
-      - uses: siddanthosalli99/Stuntman@74a70e519e5ab8496cbc56f1a7bea7e4fa293669
+      - uses: siddanthosalli99/Stuntman@1901da98a700780218349455827bb6e30710dc73
 ```
 
 **2.** `.github/workflows/stuntman-comment.yml` posts the comment. It never runs the pull request's code:
@@ -72,7 +72,7 @@ jobs:
     if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-24.04
     steps:
-      - uses: siddanthosalli99/Stuntman/comment@74a70e519e5ab8496cbc56f1a7bea7e4fa293669
+      - uses: siddanthosalli99/Stuntman/comment@1901da98a700780218349455827bb6e30710dc73
 ```
 
 **3.** `stuntman.yaml` in the top folder says how to run and reach your app:
@@ -131,4 +131,4 @@ It says `FAILED`: the data was lost. For your own repo, first run `stuntman prep
 
 ## More
 
-[How a rehearsal works](docs/architecture.md) · [Results](docs/results.md) · [Threat model](docs/threat-model.md) · [What the emulator really does](docs/emulator-check.md) · [Progress](PROGRESS.md) · MIT licence
+[How a rehearsal works](docs/architecture.md) · [Results](docs/results.md) · [Threat model](docs/threat-model.md) · [What the emulator really does](docs/emulator-check.md) · MIT licence

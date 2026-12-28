@@ -4,11 +4,11 @@
 
 Please read the limits too: one small stack, one AWS run per change, and the same author wrote the tool and the changes. Of the five changes that were kept unseen, **3 of 5** were right.
 
-All runs were on 28 December 2026. The [expected results and the scoring rules](../scenarios/README.md) were committed in `4d5458b`, before any of the new changes ran.
+All runs were on 28 December 2026. The [expected results and the scoring rules](../scenarios/README.md) were committed in `53fd6bd`, before any of the new changes ran. The raw output shows [older commit IDs](evidence/commits.md).
 
 ## The score
 
-| | Before (`4d5458b`) | After (`1a5ed22`) | After, only the 5 unseen |
+| | Before (`53fd6bd`) | After (`d558578`) | After, only the 5 unseen |
 |---|---|---|---|
 | Right | 12 | 14 | 2 |
 | Right, by admitting a gap | 3 | 4 | 1 |

@@ -24,7 +24,7 @@ For changes 1 to 4, the emulator and AWS must agree on all three, in every run:
 
 Requests that fail only *during* a change are reported but not compared, because timing in the emulator is not AWS timing. If they make the two verdicts differ, the write-up says so.
 
-The verdict rules are in [`rehearse.py`](https://github.com/siddanthosalli99/Stuntman/blob/9487c68/scenarios/rehearse.py), function `verdict`. Phase 5 replaced that script with the engine.
+The verdict rules are in [`rehearse.py`](https://github.com/siddanthosalli99/Stuntman/blob/da51760/scenarios/rehearse.py), function `verdict`. Phase 5 replaced that script with the engine.
 
 # Fifteen more, for the trust test: expected results
 

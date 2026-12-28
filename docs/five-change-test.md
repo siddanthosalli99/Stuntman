@@ -2,7 +2,7 @@
 
 **Result: the emulator matched real AWS for changes 1 to 4. For change 5 it was wrong, as expected, and the verdict said so.** Both sides ran on 28 December 2026.
 
-The [expected results](../scenarios/README.md) were committed in `442027d`, before any of the five changes was planned or applied.
+The [expected results](../scenarios/README.md) were committed in `8ac0fa9`, before any of the five changes was planned or applied.
 
 ## Emulator, three runs per change
 
@@ -50,7 +50,7 @@ The rules were written before the test.
 | Change 5 gives `Needs attention`, with the name marked as not covered | Met, in all three emulator runs |
 | A rehearsal takes under 10 minutes | Met: 2 min 11 s at most |
 
-The result meets the "Go" row. Whether to continue is a separate decision, recorded in [PROGRESS.md](../PROGRESS.md).
+The result meets the "Go" row. The project went on after this test.
 
 ## What went wrong on the way
 

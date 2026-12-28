@@ -1,4 +1,4 @@
-"""Step A: does the pinned emulator behave as CLAUDE.md section 3 says?
+"""Step A: does the pinned emulator behave as docs/emulator-check.md says?
 
 Runs inside the private network (see run.sh). Usage: check.py <check name>
 Exits non-zero when an observation differs from what is expected.
