@@ -86,7 +86,7 @@ resource "aws_lambda_function" "api" {
   handler          = "app.api"
   filename         = "app.zip"
   source_code_hash = filebase64sha256("app.zip")
-  memory_size      = 256
+  memory_size      = 512
   timeout          = 10
   environment {
     variables = {
