@@ -3,9 +3,13 @@
 *.tfstate.*
 *.tfplan
 .terraform/
+# Built from app.py by `stuntman package`
+*.zip
 # Downloaded providers and staged test files
 .cache/
 __pycache__/
 # Python environment and rehearsal reports
 .venv/
 stuntman-report/
+# Made during the setup, see infra/aws/README.md
+infra/aws/backend.tf

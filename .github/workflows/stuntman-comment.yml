@@ -2,7 +2,7 @@
 name: Stuntman comment
 on:
   workflow_run:
-    workflows: [Stuntman]
+    workflows: [Stuntman, Stuntman live]
     types: [completed]
 permissions: {contents: read, actions: read, pull-requests: write}
 jobs:
