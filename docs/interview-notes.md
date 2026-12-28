@@ -101,3 +101,32 @@
 - Always waiting 20 seconds after each apply makes a rehearsal slower, but short waits would miss late failures.
 - Messages in a queue that the app reads can't be checked, because reading them changes what the app gets.
 - The traffic uses the address from before the change, like real customers. If a change replaces the URL, the verdict is `Failed`, even if the new URL works.
+
+## Phase 3: the GitHub Action and the report
+
+**What we built.** Every pull request that changes Terraform gets a rehearsal on GitHub's own machine, one comment with the verdict, and a link to an HTML report with a timeline.
+
+**Main ideas**
+- **Two jobs, split by trust.** The rehearsal runs a stranger's code, so it has a read-only token and no secrets. The comment job can write, so it never runs that code. `workflow_run` starts it from the main branch, where a pull request can't change it.
+- **An artifact is input from a stranger.** The comment job checks the format and size of `report.json`, escapes every value, and makes the HTML itself. It never publishes HTML that came from the pull request.
+- **The number comes from GitHub.** If the report said which pull request to comment on, one pull request could write on another.
+- **A page without scripts.** The report is one file and loads nothing. A Content Security Policy forbids scripts, so even an escaping mistake could not run code.
+- **Download first, then close the door.** Providers come from the internet before the rehearsal. The rehearsal has no internet.
+
+**Likely questions**
+
+1. *Why not `pull_request_target`? It can comment directly.*
+   It runs with a token that can write. If it also checks out the pull request's code, a stranger's code gets that token. Splitting the work avoids this.
+
+2. *Can someone fake a "Passed"?*
+   Yes, in the comment. A pull request can change its own workflow and upload any report. That is why the comment is advice. The gate in Phase 4 must not trust it.
+
+3. *What do you compare in a pull request?*
+   The target branch with the merged result, not with the branch itself. If main has moved on, comparing with the branch would look as if the pull request removes the new things.
+
+4. *Why does "Needs attention" not turn the check red?*
+   It means that a person should look. If unknown things always blocked, people would switch the tool off.
+
+**Trade-offs**
+- Two workflow files instead of one. That is the price of working safely for forks.
+- Installing from the checkout takes longer than a ready image, but the code, the image versions and the coverage list can't drift apart.

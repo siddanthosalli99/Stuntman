@@ -234,5 +234,17 @@ def test_a_damaged_report_is_never_passed(tmp_path, content):
     assert "Could not rehearse" in (tmp_path / "report.html").read_text()
 
 
+def test_a_report_that_contradicts_itself_is_not_shown(tmp_path):
+    def shown(**changed):
+        made = Report(after_going_back=check(), **changed)
+        (tmp_path / "report.json").write_text(made.model_dump_json())
+        CliRunner().invoke(app, ["render", str(tmp_path)])
+        return (tmp_path / "comment.md").read_text().splitlines()[0]
+
+    assert shown(verdict="Passed", after_change=check()) == "### ✓ Stuntman: Passed"
+    assert "Could not" in shown(verdict="Passed", after_change=check(apply_errors=["Error: x"]))
+    assert "Could not" in shown(verdict="Failed", after_change=check(lost={"unknown": 1}))
+
+
 def test_image_is_pinned():
     assert re.fullmatch(r"floci/floci:[\d.]+@sha256:[0-9a-f]{64}", image())

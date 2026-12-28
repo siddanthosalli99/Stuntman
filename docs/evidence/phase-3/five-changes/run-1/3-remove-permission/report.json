@@ -1,0 +1,655 @@
+{
+  "format": 1,
+  "verdict": "Failed",
+  "reasons": [
+    "the app is broken after the change"
+  ],
+  "base": "8e5f7bb2ba234d610fc116578475f20a05ee473f",
+  "head": "da731737416a3228898352f07eba70c2e2d5bfae",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": false,
+  "changes": [
+    {
+      "address": "aws_iam_role_policy.api",
+      "type": "aws_iam_role_policy",
+      "action": "update",
+      "coverage": "Partly tested",
+      "why": "permission changes work at once in the emulator, on real AWS they took minutes",
+      "serious": false,
+      "noise": false
+    }
+  ],
+  "noise": [],
+  "seeded": {
+    "aws_dynamodb_table.orders": 40,
+    "aws_s3_bucket.receipts": 40
+  },
+  "not_checked": [
+    "data in aws_sqs_queue.orders: a Lambda function takes the messages out"
+  ],
+  "after_change": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 28,
+      "failed": 25
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 16
+    },
+    "new_request": {
+      "status": 502,
+      "ok": false
+    },
+    "lost": {}
+  },
+  "after_going_back": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 27,
+      "failed": 3
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {}
+  },
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.8,
+    "1 build the base version": 48.1,
+    "2 seed data": 6.0,
+    "3 start traffic": 11.1,
+    "4 apply the change": 7.2,
+    "5 check": 25.8,
+    "6 go back": 6.6,
+    "7 check again": 27.3,
+    "8 report": 1.7
+  },
+  "apply_steps": [
+    {
+      "address": "aws_iam_role_policy.api",
+      "action": "update",
+      "start": 74.0,
+      "end": 74.0,
+      "ok": true
+    },
+    {
+      "address": "aws_iam_role_policy.api",
+      "action": "update",
+      "start": 106.4,
+      "end": 106.4,
+      "ok": true
+    }
+  ],
+  "traffic": [
+    [
+      56.0,
+      true
+    ],
+    [
+      56.5,
+      true
+    ],
+    [
+      57.0,
+      true
+    ],
+    [
+      57.5,
+      true
+    ],
+    [
+      58.0,
+      true
+    ],
+    [
+      58.5,
+      true
+    ],
+    [
+      59.0,
+      true
+    ],
+    [
+      59.5,
+      true
+    ],
+    [
+      60.0,
+      true
+    ],
+    [
+      60.5,
+      true
+    ],
+    [
+      61.0,
+      true
+    ],
+    [
+      61.5,
+      true
+    ],
+    [
+      62.0,
+      true
+    ],
+    [
+      62.5,
+      true
+    ],
+    [
+      63.0,
+      true
+    ],
+    [
+      63.5,
+      true
+    ],
+    [
+      64.0,
+      true
+    ],
+    [
+      64.5,
+      true
+    ],
+    [
+      65.0,
+      true
+    ],
+    [
+      65.5,
+      true
+    ],
+    [
+      66.0,
+      true
+    ],
+    [
+      66.5,
+      true
+    ],
+    [
+      67.0,
+      true
+    ],
+    [
+      67.5,
+      true
+    ],
+    [
+      68.0,
+      true
+    ],
+    [
+      68.5,
+      true
+    ],
+    [
+      69.0,
+      true
+    ],
+    [
+      69.5,
+      true
+    ],
+    [
+      70.0,
+      true
+    ],
+    [
+      70.5,
+      true
+    ],
+    [
+      71.0,
+      true
+    ],
+    [
+      71.5,
+      true
+    ],
+    [
+      72.0,
+      true
+    ],
+    [
+      72.5,
+      true
+    ],
+    [
+      73.0,
+      true
+    ],
+    [
+      73.5,
+      true
+    ],
+    [
+      74.0,
+      false
+    ],
+    [
+      74.5,
+      false
+    ],
+    [
+      75.0,
+      false
+    ],
+    [
+      75.5,
+      false
+    ],
+    [
+      76.0,
+      false
+    ],
+    [
+      76.5,
+      false
+    ],
+    [
+      77.0,
+      false
+    ],
+    [
+      77.5,
+      false
+    ],
+    [
+      78.0,
+      false
+    ],
+    [
+      78.5,
+      false
+    ],
+    [
+      79.0,
+      false
+    ],
+    [
+      79.5,
+      false
+    ],
+    [
+      80.0,
+      false
+    ],
+    [
+      80.5,
+      false
+    ],
+    [
+      81.0,
+      false
+    ],
+    [
+      81.5,
+      false
+    ],
+    [
+      82.0,
+      false
+    ],
+    [
+      82.5,
+      false
+    ],
+    [
+      83.0,
+      false
+    ],
+    [
+      83.5,
+      false
+    ],
+    [
+      84.0,
+      false
+    ],
+    [
+      84.5,
+      false
+    ],
+    [
+      85.0,
+      false
+    ],
+    [
+      85.5,
+      false
+    ],
+    [
+      86.0,
+      false
+    ],
+    [
+      86.5,
+      false
+    ],
+    [
+      87.0,
+      false
+    ],
+    [
+      87.5,
+      false
+    ],
+    [
+      88.0,
+      false
+    ],
+    [
+      88.5,
+      false
+    ],
+    [
+      89.0,
+      false
+    ],
+    [
+      89.5,
+      false
+    ],
+    [
+      90.0,
+      false
+    ],
+    [
+      90.5,
+      false
+    ],
+    [
+      91.0,
+      false
+    ],
+    [
+      91.5,
+      false
+    ],
+    [
+      92.0,
+      false
+    ],
+    [
+      92.5,
+      false
+    ],
+    [
+      93.0,
+      false
+    ],
+    [
+      93.5,
+      false
+    ],
+    [
+      94.0,
+      false
+    ],
+    [
+      94.5,
+      false
+    ],
+    [
+      95.0,
+      false
+    ],
+    [
+      95.5,
+      false
+    ],
+    [
+      96.0,
+      false
+    ],
+    [
+      96.5,
+      false
+    ],
+    [
+      97.1,
+      false
+    ],
+    [
+      97.6,
+      false
+    ],
+    [
+      98.1,
+      false
+    ],
+    [
+      98.6,
+      false
+    ],
+    [
+      99.1,
+      false
+    ],
+    [
+      99.6,
+      false
+    ],
+    [
+      100.1,
+      false
+    ],
+    [
+      100.6,
+      false
+    ],
+    [
+      101.1,
+      false
+    ],
+    [
+      101.6,
+      false
+    ],
+    [
+      102.1,
+      false
+    ],
+    [
+      102.6,
+      false
+    ],
+    [
+      103.1,
+      false
+    ],
+    [
+      103.6,
+      false
+    ],
+    [
+      104.1,
+      false
+    ],
+    [
+      104.6,
+      false
+    ],
+    [
+      105.1,
+      false
+    ],
+    [
+      105.6,
+      false
+    ],
+    [
+      106.1,
+      false
+    ],
+    [
+      106.6,
+      true
+    ],
+    [
+      107.1,
+      true
+    ],
+    [
+      107.6,
+      true
+    ],
+    [
+      108.1,
+      true
+    ],
+    [
+      108.6,
+      true
+    ],
+    [
+      109.1,
+      true
+    ],
+    [
+      109.6,
+      true
+    ],
+    [
+      110.1,
+      true
+    ],
+    [
+      110.6,
+      true
+    ],
+    [
+      111.1,
+      true
+    ],
+    [
+      111.6,
+      true
+    ],
+    [
+      112.1,
+      true
+    ],
+    [
+      112.6,
+      true
+    ],
+    [
+      113.1,
+      true
+    ],
+    [
+      113.6,
+      true
+    ],
+    [
+      114.1,
+      true
+    ],
+    [
+      114.6,
+      true
+    ],
+    [
+      115.1,
+      true
+    ],
+    [
+      115.6,
+      true
+    ],
+    [
+      116.1,
+      true
+    ],
+    [
+      116.6,
+      true
+    ],
+    [
+      117.1,
+      true
+    ],
+    [
+      117.6,
+      true
+    ],
+    [
+      118.1,
+      true
+    ],
+    [
+      118.6,
+      true
+    ],
+    [
+      119.1,
+      true
+    ],
+    [
+      119.6,
+      true
+    ],
+    [
+      120.1,
+      true
+    ],
+    [
+      120.6,
+      true
+    ],
+    [
+      121.1,
+      true
+    ],
+    [
+      121.6,
+      true
+    ],
+    [
+      122.1,
+      true
+    ],
+    [
+      122.6,
+      true
+    ],
+    [
+      123.1,
+      true
+    ],
+    [
+      123.6,
+      true
+    ],
+    [
+      124.1,
+      true
+    ],
+    [
+      124.6,
+      true
+    ],
+    [
+      125.1,
+      true
+    ],
+    [
+      125.6,
+      true
+    ],
+    [
+      126.1,
+      true
+    ]
+  ]
+}

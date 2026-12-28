@@ -19,6 +19,18 @@ Git commits --(in memory)--> Terraform container --> Floci (AWS emulator) --> ap
 | 6 and 7 | Go back to the base version and check everything again | `Needs attention` |
 | 8 | Choose the verdict, clean up, write the report | |
 
+## On a pull request
+
+```
+pull_request: read-only token, no secrets          workflow_run: runs from the main branch, may comment
+  rehearse the change --> report.json (artifact) -->  check its format and size --> new report.html
+                                                                                --> one comment, updated
+```
+
+The first job runs code from the pull request, so it gets nothing worth stealing. The second one may write, so it never runs that code. It treats `report.json` as text from a stranger: it makes the page and the comment again from checked data, and asks GitHub which pull request the run belongs to.
+
+What is compared: the target branch (`HEAD^1`) and the pull request merged into it (`HEAD`), because that is what a merge would deploy.
+
 ## The parts
 
 | File | Job |
@@ -29,6 +41,8 @@ Git commits --(in memory)--> Terraform container --> Floci (AWS emulator) --> ap
 | [`probes/probe.py`](../src/stuntman/probes/probe.py) | Traffic and data checks, run inside the private network |
 | [`verdict.py`](../src/stuntman/verdict.py) | The rules, and the lookup in the [coverage list](../coverage) |
 | [`report.py`](../src/stuntman/report.py) | The JSON format (`"format": 1`) and the terminal summary |
+| [`page.py`](../src/stuntman/page.py) and [`comment.py`](../src/stuntman/comment.py) | The HTML report and the pull request comment |
+| [`action.yml`](../action.yml) and [`comment/action.yml`](../comment/action.yml) | The two halves of the GitHub Action |
 | [`config.py`](../src/stuntman/config.py) | `stuntman.yaml` |
 
 ## Decisions
@@ -41,10 +55,14 @@ Git commits --(in memory)--> Terraform container --> Floci (AWS emulator) --> ap
 - **An unknown resource type is `Not covered`, and that means `Needs attention`.** The list has only what we compared with real AWS.
 - **Noise needs an exact match.** A difference counts as noise only if the unchanged base shows the same resource, action and values.
 
+- **The Action runs from its own checkout.** The code, the pinned images and the coverage list always belong to the same commit.
+- **Providers are downloaded before the rehearsal,** in a container with internet that never runs them. The rehearsal then has them, and no internet.
+
 ## Limits today
 
 - Linux and x86 only, run from a checkout of this repo, after `stuntman prepare`.
-- Only the AWS provider, version 6.75.0. Code that needs another provider, or a module from the internet, gives `Could not rehearse`.
+- Terraform 1.16.1 only. Code that needs a module from the internet gives `Could not rehearse`.
+- Other versions of the AWS provider work, but the coverage list was made with 6.75.0.
 - Queues that a Lambda function reads, and queues with a dead-letter queue, are not checked for lost messages.
 - The app is reached through one URL. Without `traffic` in `stuntman.yaml` the best possible verdict is `Needs attention`.
 - Seconds in the report are emulator seconds, not AWS seconds.

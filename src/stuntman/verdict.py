@@ -7,6 +7,7 @@ import yaml
 from .emulator import ROOT, image
 from .report import Change, Check, Report
 
+PROVIDER = "6.75.0"  # The version of the AWS provider in all our comparisons with real AWS.
 NEVER = "Stuntman has no test for this yet"
 
 
