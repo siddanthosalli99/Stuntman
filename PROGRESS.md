@@ -108,10 +108,11 @@ The five changes ran with an earlier commit than the kill test. The only change 
 - Phase 4: no new budget alert. The account already has a zero-spend budget.
 
 - Phase 5: a setting that was never compared with real AWS is `Not covered` and can't be `Passed`. The price is more "Needs attention".
-- Phase 5: the engine stays as it was when it was frozen. The false alarm of change 11 is published and not fixed yet.
+- Phase 5: the engine stays as it was when it was frozen. The false alarm of change 11 was fixed after the score, and the published score doesn't include that.
 - Phase 5: the old scripts `rehearse.py` and `probe.py` are gone. The emulator and AWS now use the same engine.
 
 ## Problems and fixes
+- **A false alarm** for a queue policy that refuses plain HTTP: the emulator has nothing else, so the app broke only there. The report now says that it can't tell ([four rehearsals](docs/evidence/phase-5/fix-11)).
 - **A false "Passed"** for reserved executions: a setting that nobody had compared counted as a small gap. Fixed in `1a5ed22`.
 - **One AWS session was lost** when the laptop was switched off, and a stack stayed there for about five hours. Results are now saved in the project folder, and `scenarios/aws/run.py destroy` removes what a crash left.
 - **The approval page showed only 10 of 14 actions.** It used the short list of the pull request comment. Now it shows all.
@@ -134,5 +135,5 @@ The five changes ran with an earlier commit than the kill test. The only change 
 - The fork `siddant-launchpad/Stuntman` was only for the fork test and can be deleted.
 - The gate can check that a reason exists, not that it is good. The first deploy says "approved production".
 - An AWS account can have GitHub as identity provider only once. If Self-Heal needs it later, it must use the existing one.
-- Known false alarm: a rule that refuses plain HTTP breaks the app in the emulator, which only offers plain HTTP. Such a policy should give `Needs attention`, not `Failed`.
+- The emulator only has plain HTTP. If a **change** adds a rule about that and the app breaks, the verdict is `Needs attention`, also when something else in the same change broke the app. If the **base** already has such a rule, the app is broken before the change, and the verdict is `Could not rehearse`.
 - Known risk: renaming a table without `moved` can hang on the emulator, seen in 1 of 6 runs. The report then says `Could not rehearse` after 10 minutes.

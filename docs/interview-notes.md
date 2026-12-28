@@ -184,8 +184,8 @@
 2. *What did that fix cost?*
    More "I don't know". A longer worker timeout works fine on AWS. The old rules said `Passed`, the new ones say "not covered". I prefer that, because the old answer was right by luck.
 
-3. *Do you still have a known miss?*
-   Yes, a false alarm. A queue rule that refuses plain HTTP breaks the app in the emulator, because the emulator only speaks HTTP. It was one of the unseen changes, so I published it and did not fix it for this score.
+3. *Did the unseen changes find anything?*
+   Yes, a false alarm. A queue rule that refuses plain HTTP breaks the app in the emulator, because the emulator only speaks HTTP. It was one of the unseen changes, so I published the miss first and fixed it afterwards, outside the score. Now the report says that it can't tell. The price: if another part of the same change really breaks the app, it also says only `Needs attention`.
 
 4. *Why not just read the plan?*
    A plan shows replacements, and that finds some of the problems. It can't show a removed permission that breaks the app, or a setting that AWS refuses. But a plan takes seconds, so use both.

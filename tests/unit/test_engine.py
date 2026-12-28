@@ -17,7 +17,7 @@ from stuntman.errors import CouldNotRehearse
 from stuntman.gate import explain, gate
 from stuntman.page import page
 from stuntman.report import ApplyStep, Change, Check, NewRequest, Report, Requests
-from stuntman.terraform import Version, apply_steps, changes, readable, safety_files
+from stuntman.terraform import Version, apply_steps, changes, https_only, readable, safety_files
 from stuntman.verdict import cover, decide, load_coverage
 
 COVERAGE = load_coverage()
@@ -70,6 +70,16 @@ def test_failed(bad):
     assert verdict(change=bad) == "Failed"
     assert verdict(change=bad, changes=[changed(serious=True)]) == "Failed"  # The worst one wins.
     assert verdict(back=bad) == "Needs attention"
+
+
+def test_a_rule_against_plain_http_is_no_proof_that_the_app_is_broken():
+    broken = {"requests_at_the_end": Requests(sent=9, failed=9)}
+    assert verdict(change=broken, https_only=["p"]) == "Needs attention"
+    assert verdict(change=broken | {"lost": {"t": 1}}, https_only=["p"]) == "Failed"
+    assert verdict(change=broken | {"apply_errors": ["Error: x"]}, https_only=["p"]) == "Failed"
+    policy = {"values": {"policy": '{"Condition": {"Bool": {"AWS:SecureTransport": "false"}}}'}}
+    state = {"p": policy, "old": policy, "other": {"values": {"policy": "{}"}}}
+    assert https_only(state, ["p", "other", "destroyed"]) == ["p"]  # Only what the change touched.
 
 
 def test_needs_attention():

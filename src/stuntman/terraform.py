@@ -294,6 +294,12 @@ def changes(plan: dict[str, Any]) -> list[dict[str, Any]]:
     return found
 
 
+def https_only(state: dict[str, dict[str, Any]], changed: list[str]) -> list[str]:
+    """Changed resources with a rule about plain HTTP, like a policy that denies it. Read after the apply,
+    because a plan often doesn't know the text of a new policy yet."""
+    return [a for a in changed if a in state and "aws:securetransport" in json.dumps(state[a]["values"]).lower()]
+
+
 def moves(plan: dict[str, Any]) -> dict[str, str]:
     """Old address to new address, from `moved` blocks."""
     found = plan.get("resource_changes", [])

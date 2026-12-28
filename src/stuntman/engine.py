@@ -16,7 +16,7 @@ from .emulator import ACCOUNT, Emulator, image
 from .errors import CouldNotRehearse
 from .page import page
 from .report import Check, NewRequest, Report, Requests
-from .terraform import Terraform, Version, changes, commit, moves, read_config
+from .terraform import Terraform, Version, changes, commit, https_only, moves, read_config
 from .verdict import PROVIDER, cover, decide, load_coverage
 
 SETTLE = 20  # Seconds of traffic after each apply before judging.
@@ -174,6 +174,7 @@ class Rehearsal:
         self.report.changes = [cover(c, coverage, {n["fingerprint"] for n in noise}) for c in changes(plan)]
         started = time.time()
         problems = self.apply("change")
+        self.find_https_only()
         self.step("5 check")
         self.report.after_change = self.check(started, problems, moves(plan))
 
@@ -193,6 +194,7 @@ class Rehearsal:
         self.terraform.load(new)
         self.report.changes = [cover(c, coverage, set()) for c in changes(self.terraform.plan("change"))]
         problems = self.apply("change")
+        self.find_https_only()
         self.report.not_checked.append("data and going back: there is no older version")
         self.step("5 check")
         check = Check(apply_errors=problems)
@@ -208,6 +210,10 @@ class Rehearsal:
         problems, steps = self.terraform.apply(name, self.began)
         self.report.apply_steps += steps
         return problems
+
+    def find_https_only(self) -> None:
+        changed = [c.address for c in self.report.changes if not c.noise]
+        self.report.https_only = https_only(self.terraform.state(), changed)
 
     # --- data and traffic ---
 

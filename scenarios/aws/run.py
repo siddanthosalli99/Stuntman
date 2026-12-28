@@ -119,6 +119,7 @@ def use_real_aws(account: str) -> None:
                       attributes=found["attributes"], coverage="Tested", why="this is real AWS")  # fmt: skip
 
     engine.Emulator, engine.ACCOUNT, engine.read_config, engine.cover = RealAws, account, read_config, no_gaps
+    engine.https_only = lambda state, changed: []  # Real AWS has HTTPS, so a broken app is really broken.
     terraform.SETTINGS.clear()
     terraform.SETTINGS.update(allowed_account_ids=[account], default_tags=[{"tags": {"project": "stuntman"}}])
 

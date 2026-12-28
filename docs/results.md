@@ -58,7 +58,7 @@ Raw output: [scores](evidence/phase-5/after/score.md), [emulator, final](evidenc
 
 **14, reserved executions: a false "Passed", before the improvement.** AWS refused the change, because this account must keep 10 executions free. The emulator has no such limit. The coverage list knew that nobody had ever compared this setting with real AWS, but our rule treated that as a small gap. Now a setting that was never compared can't get `Passed`.
 
-**11, HTTPS only: a false alarm, not fixed.** The new rule refuses plain HTTP. The app uses HTTPS on AWS, but the emulator only offers plain HTTP, so the app broke there and nowhere else. The report did list the queue policy as not covered, but the first line said `Failed`. We knew about plain HTTP when we wrote this change, and kept it out of the engine's work, because the change was one of the unseen five. The engine is frozen for this score, so the miss stays.
+**11, HTTPS only: a false alarm.** The new rule refuses plain HTTP. The app uses HTTPS on AWS, but the emulator only offers plain HTTP, so the app broke there and nowhere else. The report did list the queue policy as not covered, but the first line said `Failed`. We knew about plain HTTP when we wrote this change, and kept it out of the engine's work, because the change was one of the unseen five. The engine is frozen for this score, so the miss stays in it. **Fixed afterwards:** the same change now gives [`Needs attention`](evidence/phase-5/fix-11/11-https-only-queue/report.json). The score above doesn't include that.
 
 **16, worker timeout: "not covered", although AWS was fine.** This is the price of the new rule. The old rules would have said `Passed`, which was right here, by luck.
 

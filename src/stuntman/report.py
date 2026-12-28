@@ -57,6 +57,7 @@ class Report(BaseModel):
     first_deploy: bool = False
     changes: list[Change] = []
     noise: list[str] = []
+    https_only: list[str] = []  # Changed resources with a rule about plain HTTP. The emulator has nothing else.
     seeded: dict[str, int] = {}
     not_checked: list[str] = []
     after_change: Check | None = None

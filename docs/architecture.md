@@ -87,6 +87,7 @@ If an apply fails halfway, the next real plan differs from the rehearsal, and th
 - **Data is found through the state, by address, and `moved` blocks are followed.** A renamed resource is not reported as lost data.
 - **Only records that we put there are compared.** Records that the app writes or changes on its own don't cause false alarms.
 - **An unknown resource type is `Not covered`, and that means `Needs attention`.** The list has only what we compared with real AWS.
+- **A rule against plain HTTP is no proof of a broken app.** The emulator only has plain HTTP. If the app breaks and the change touched such a rule, the verdict is `Needs attention`. Lost data or a stopped apply is still `Failed`.
 - **Noise needs an exact match.** A difference counts as noise only if the unchanged base shows the same resource, action and values.
 
 - **The Action runs from its own checkout.** The code, the pinned images and the coverage list always belong to the same commit.

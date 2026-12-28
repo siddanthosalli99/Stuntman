@@ -58,7 +58,12 @@ def decide(report: Report) -> None:
         failed.append(f"the apply stopped: {'; '.join(after.apply_errors)}")
     for address, count in after.lost.items():
         failed.append(f"data was lost: {count} of {report.seeded[address]} test records in {address}")
-    if broken(after):
+    if broken(after) and report.https_only:
+        attention.append(
+            "not covered: the app is broken after the change, but the emulator only has plain HTTP, and "
+            f"{', '.join(report.https_only)} has a rule about that. Real AWS uses HTTPS, so the app may work there"
+        )
+    elif broken(after):
         failed.append("the app is broken after the change")
     elif after.requests_during and after.requests_during.failed:
         attention.append(f"{after.requests_during.failed} requests failed during the change")
