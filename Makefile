@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help install images prepare up down smoke isolation emulator test unit
+.PHONY: help install images prepare up down smoke isolation emulator test unit sample
 
 IMAGES := $(shell grep -oE '[a-z./]+/[a-z]+:[0-9.]+@sha256:[0-9a-f]{64}' compose.yaml)
 
@@ -43,3 +43,13 @@ emulator: ## Check that the emulator behaves as we expect
 	bash tests/emulator/run.sh
 
 test: smoke isolation emulator ## Run all three
+
+SAMPLE := docs/evidence/phase-5/after/run-1/2-table-key/report.json
+BLOB := https://github.com/siddanthosalli99/Stuntman/blob/main
+
+sample: ## Make docs/index.html, the sample report, from a recorded run
+	mkdir -p .cache/sample
+	cp $(SAMPLE) .cache/sample/report.json
+	.venv/bin/stuntman render .cache/sample
+	sed 's|<body>|<body><p style="max-width:60rem;margin:0 auto;padding:.7rem 1.25rem"><b>Sample from a recorded run</b> on 28 December 2026, not a live result. The change: <a style="color:inherit" href="$(BLOB)/scenarios/2-table-key/change_override.tf">a new key for a DynamoDB table</a>. <a style="color:inherit" href="$(BLOB)/$(SAMPLE)">Raw data</a> · <a style="color:inherit" href="https://github.com/siddanthosalli99/Stuntman">About Stuntman</a></p>|' .cache/sample/report.html >docs/index.html
+	grep -q 'Sample from a recorded run' docs/index.html
