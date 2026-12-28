@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -108,7 +109,9 @@ class Emulator:
             raise CouldNotRehearse("the private network is not closed, so nothing was applied")
 
     def logs(self) -> str:
-        return self.run("logs", "--no-color", "--tail", "400", "floci", timeout=60).stdout.decode(errors="replace")
+        text = self.run("logs", "--no-color", "--tail", "400", "floci", timeout=60).stdout.decode(errors="replace")
+        # The emulator makes up key IDs that secret scanners take for real ones.
+        return re.sub(r"(AKIA|ASIA)[A-Z0-9]{12,}", "<emulator-key>", text)
 
     def stop(self) -> int:
         left = clean_up(self.id)

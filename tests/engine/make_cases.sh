@@ -2,7 +2,8 @@
 # Extra branches for the edge cases, on top of a repo from scenarios/make_repo.sh.
 # Usage: make_cases.sh <repo>
 set -euo pipefail
-cd "$1"
+repo=$(cd "$1" && pwd)
+cd "$(dirname "$0")/../.."; cd "$repo"
 branch() { git switch -qC "$1" "${2:-main}"; }
 save() { git add -A; git commit -qm "$(git branch --show-current)"; }
 
@@ -34,6 +35,10 @@ moved {
 }
 T
 save
+
+# Real noise: this tag changes on every plan. The change on top is harmless, so the verdict is "Passed".
+branch noisy; sed -i 's/^  visibility_timeout_seconds = 30/&\n  tags = { planned = timestamp() }/' infra/main.tf; save
+branch noisy-change noisy; cp "$OLDPWD/scenarios/1-more-memory/change_override.tf" infra/; save
 
 # A stack without an app: a module, a second provider, a number as key, a plain queue and a FIFO queue.
 branch stores; git rm -rqf infra; mkdir -p infra/store
