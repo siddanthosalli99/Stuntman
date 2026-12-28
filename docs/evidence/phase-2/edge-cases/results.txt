@@ -1,0 +1,10 @@
+main--typo: exit 5 after 0 s: Could not rehearse | stuntman.yaml has a mistake. trafic: Extra inputs are not permitted
+broken-base--main: exit 5 after 44 s: Could not rehearse | the base version did not build: Error: setting SQS Queue (http://floci:4566/000000000000/missing) attribute (Policy): operation error SQS: SetQueueAttributes, https response error StatusCode: 400, RequestID: a20ae0fc-d8ff-458f-9cd1-b707df6a17fd, AWS.SimpleQueueService.NonExistentQueue: The specified queue does not exist.
+empty--main: exit 3 after 48 s: Needs attention | not covered: aws_s3_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns this name
+main--no-traffic: exit 3 after 79 s: Needs attention | not covered: the app itself was not checked, because stuntman.yaml has no traffic
+main--sick-base: exit 5 after 172 s: Could not rehearse | the base version is not healthy: a request was answered with 403, not 202
+main--empty: exit 5 after 1 s: Could not rehearse | there is no Terraform code in infra at empty
+main--nonexistent: exit 5 after 0 s: Could not rehearse | nonexistent is not a commit, branch or tag in /tmp/claude-1000/s/113671344924/scratchpad/orders
+main--moved: exit 3 after 139 s: Needs attention | going back lost data in aws_dynamodb_table.orders
+noisy--noisy-change: exit 0 after 146 s: Passed | 
+stores--stores-lost: exit 4 after 196 s: Failed | data was lost: 20 of 20 test records in aws_sqs_queue.plain | data was lost: 20 of 20 test records in module.store.aws_dynamodb_table.numbers | not covered: the app itself was not checked, because stuntman.yaml has no traffic | not covered: aws_sqs_queue.plain: Stuntman has no test for this yet

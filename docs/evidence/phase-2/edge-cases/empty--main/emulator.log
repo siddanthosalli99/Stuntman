@@ -1,0 +1,89 @@
+floci-1  |  _____  _      ___   ____   __
+floci-1  | |  ___|| |    / _ \ / ___| | |
+floci-1  | | |_   | |   | | | || |    | |
+floci-1  | |  _|  | |___| |_| || |__  | |
+floci-1  | |_|    |_____|\___/ \____| |_|
+floci-1  | 
+floci-1  |    AWS Local Emulator  ·  Always Free
+floci-1  | 
+floci-1  |              Powered by Quarkus 4.0.1
+floci-1  | 2026-12-28 03:10:16,713 INFO  [io.flo.aws.cor.com.doc.ContainerDetector] Container detection result: true
+floci-1  | 2026-12-28 03:10:16,728 WARN  [io.qua.res.rea.ser.run.StaticResourceShadowingCheck] Static resources shadow Jakarta REST endpoints: requests with the listed HTTP methods to the listed paths are served the static resource and the endpoint is never invoked, so if the endpoint has security annotations, they do not protect the static resource. Move the static resources or change the endpoint paths, or secure the static resources with configuration, see https://quarkus.io/guides/security-authorize-web-endpoints-reference#authorization-using-configuration:
+floci-1  | GET /_floci/signin/floci-header.svg, /_floci/signin/floci.svg, /_floci/signin/signin.css -> io.floci.aws.services.s3.S3Controller#getObject
+floci-1  | HEAD /_floci/signin/floci-header.svg, /_floci/signin/floci.svg, /_floci/signin/signin.css -> io.floci.aws.services.s3.S3Controller#headObject
+floci-1  | If the shadowing is intended, for example when an endpoint is a fallback for the paths without a static resource, set quarkus.log.category."io.quarkus.resteasy.reactive.server.runtime.StaticResourceShadowingCheck".level=ERROR to disable this warning.
+floci-1  | 2026-12-28 03:10:16,733 INFO  [io.flo.aws.cor.com.doc.DockerClientProducer] Creating control-plane DockerClient pool (maxConnections=1,024) for host: unix:///var/run/docker.sock
+floci-1  | 2026-12-28 03:10:16,734 INFO  [io.flo.aws.cor.com.doc.DockerClientProducer] At most 32 container creates and starts run at once
+floci-1  | 2026-12-28 03:10:16,734 INFO  [io.flo.aws.cor.com.doc.DockerClientProducer] Wrapping control-plane docker transport in transient-I/O retry
+floci-1  | 2026-12-28 03:10:16,736 INFO  [io.flo.aws.ser.iot.IotMqttBrokerService] IoT MQTT broker auto-start disabled by configuration
+floci-1  | 2026-12-28 03:10:16,737 INFO  [io.flo.aws.lif.EmulatorLifecycle] === AWS Local Emulator 2.7.0 Starting ===
+floci-1  | 2026-12-28 03:10:16,737 INFO  [io.flo.aws.lif.EmulatorLifecycle] Endpoint:  http://0.0.0.0:4566
+floci-1  | 2026-12-28 03:10:16,737 INFO  [io.flo.aws.lif.EmulatorLifecycle] Region:    us-east-1  Account: 000000000000
+floci-1  | 2026-12-28 03:10:16,737 INFO  [io.flo.aws.lif.EmulatorLifecycle] Storage:   memory  Path: /app/data
+floci-1  | 2026-12-28 03:10:16,737 INFO  [io.flo.aws.lif.EmulatorLifecycle] TLS:       disabled (HTTP only)
+floci-1  | 2026-12-28 03:10:16,737 INFO  [io.flo.aws.lif.EmulatorLifecycle] IAM:       policy enforcement enabled
+floci-1  | 2026-12-28 03:10:16,737 INFO  [io.flo.aws.cor.sto.PersistentPathValidator] Storage mode: persistent (state for resourceexplorer2=hybrid is written to /app/data)
+floci-1  | 2026-12-28 03:10:16,737 INFO  [io.flo.aws.cor.com.ServiceRegistry] Enabled services: [ssm, sqs, s3, dynamodb, sns, lambda, apigateway, iam, msk, amazonmq, elasticache, memorydb, rds, rds-data, dsql, neptune, docdb, redshift, redshift-data, redshift-serverless, eventbridge, eventbridgev2, cloudmap, emr, emrserverless, emrcontainers, wafv2, scheduler, cloudwatchlogs, cloudwatchmetrics, paymentcryptography, paymentcryptography, secretsmanager, apigatewayv2, kinesis, kinesisanalytics, kms, cognito, stepfunctions, swf, cloudformation, acm, athena, glue, firehose, ses, opensearch, ec2, ecs, appconfig, appconfigdata, ecr, resource-groups, tagging, bedrock, bedrock-runtime, eks, mwaa, pipes, bedrock-agentcore-control, bedrock-agentcore, elbv2, elb, codebuild, batch, sagemaker, codedeploy, codepipeline, servicequotas, ram, configservice, cloudtrail, lightsail, cloudcontrol, ssoadmin, ssooidc, macie2, kinesisvideo, observabilityadmin, account, accessanalyzer, identitystore, budgets, detective, inspector2, securityhub, autoscaling, applicationautoscaling, elasticbeanstalk, backup, resourceexplorer2, fis, transfer, route53, textract, comprehend, rekognition, pricing, transcribe, translate, ce, cur, bcmpricingcalculator, timestreaminfluxdb, bcmdataexports, oam, cloudfront, cloudfront-keyvaluestore, appsync, s3vectors, s3tables, iot, iotdata, cloudhsmv2, organizations, rum, guardduty, route53resolver, connect, appintegrations, xray, dlm, signer, cognitoidentity, globalaccelerator, datasync, networkfirewall, servicecatalog, controlcatalog, controltower, aps, lakeformation, efs, codegurureviewer, codeartifact, verifiedpermissions, quicksight, marketplace, dms]
+floci-1  | 2026-12-28 03:10:16,737 INFO  [io.flo.aws.ser.app.gra.SchemaCreationWorker] SchemaCreationWorker started with 4 threads
+floci-1  | 2026-12-28 03:10:16,738 INFO  [io.flo.aws.ser.dyn.DynamoDbTtlService] DynamoDB TTL sweeper scheduled (60s interval)
+floci-1  | 2026-12-28 03:10:16,738 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] SqsEventSourcePoller initialized, 0 ESM(s) active
+floci-1  | 2026-12-28 03:10:16,738 INFO  [io.flo.aws.ser.lam.DynamoDbStreamsEventSourcePoller] DynamoDbStreamsEventSourcePoller initialized
+floci-1  | 2026-12-28 03:10:16,742 INFO  [io.flo.aws.lif.EmulatorLifecycle] === AWS Local Emulator Ready ===
+floci-1  | 2026-12-28 03:10:16,742 INFO  [io.flo.aws.lif.EmulatorLifecycle] Ready.
+floci-1  | 2026-12-28 03:10:16,743 INFO  [io.flo.aws.ser.fir.FirehoseService] Firehose buffer flusher started (tick every 1s)
+floci-1  | 2026-12-28 03:10:16,743 INFO  [io.flo.aws.cor.com.doc.ContainerDetector] Container detection result: true
+floci-1  | 2026-12-28 03:10:16,743 INFO  [io.flo.aws.ser.lam.WarmPool] Warm pool idle eviction enabled: timeout=300s, check interval=30s
+floci-1  | 2026-12-28 03:10:16,752 INFO  [io.flo.aws.cor.com.doc.CurrentContainerNetworkResolver] Detected current Docker network for spawned containers: stuntman-75be0ccf (172.20.0.3)
+floci-1  | 2026-12-28 03:10:16,753 INFO  [io.flo.aws.cor.com.dns.EmbeddedDnsServer] Embedded DNS server started on 172.20.0.3:53, resolving [localhost.floci.io, localhost.localstack.cloud, floci] → 172.20.0.3
+floci-1  | 2026-12-28 03:10:16,753 INFO  [io.flo.aws.ser.sch.ScheduleDispatcher] Scheduler dispatcher started (delay between scans 10s)
+floci-1  | 2026-12-28 03:10:16,753 INFO  [io.flo.aws.ser.clo.CloudTrailLogWriter] CloudTrail log writer started (flushIntervalSeconds=60)
+floci-1  | 2026-12-28 03:10:16,756 INFO  [io.flo.aws.con.PartitionStartupValidator] Partition: aws (default-region us-east-1, dns suffix amazonaws.com)
+floci-1  | 2026-12-28 03:10:16,757 INFO  [io.flo.aws.ser.ec2.FlowLogService] FlowLog generator scheduled (every 60s)
+floci-1  | 2026-12-28 03:10:16,757 INFO  [io.flo.aws.ser.sqs.SqsRetentionSweeper] SQS retention sweeper scheduled (60s interval)
+floci-1  | 2026-12-28 03:10:16,757 INFO  [io.flo.aws.ser.sec.SecretRotationScheduler] Secrets Manager rotation scheduler started (tick every 60s)
+floci-1  | 2026-12-28 03:10:16,758 INFO  [io.quarkus] floci 2.7.0 native (powered by Quarkus 4.0.1) started in 0.046s. Listening on: http://0.0.0.0:4566
+floci-1  | 2026-12-28 03:10:16,758 INFO  [io.quarkus] Profile prod activated. 
+floci-1  | 2026-12-28 03:10:16,758 INFO  [io.quarkus] Installed features: [cdi, config-yaml, floci-core, rest, rest-jackson, security, smallrye-context-propagation, vertx]
+floci-1  | 2026-12-28 03:10:24,184 INFO  [io.flo.aws.ser.iam.IamService] Created IAM role: stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-28 03:10:24,184 INFO  [io.flo.aws.ser.iam.IamService] Created IAM role: stuntman-orders-rehearsal-api
+floci-1  | 2026-12-28 03:10:24,184 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: CreateLogGroup
+floci-1  | 2026-12-28 03:10:24,184 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: CreateLogGroup
+floci-1  | 2026-12-28 03:10:24,184 INFO  [io.flo.aws.ser.clo.log.CloudWatchLogsService] Created log group: /aws/lambda/stuntman-orders-rehearsal-worker in region ap-south-1
+floci-1  | 2026-12-28 03:10:24,184 INFO  [io.flo.aws.ser.clo.log.CloudWatchLogsService] Created log group: /aws/lambda/stuntman-orders-rehearsal-api in region ap-south-1
+floci-1  | 2026-12-28 03:10:24,184 INFO  [io.flo.aws.ser.sqs.SqsService] Created standard queue: stuntman-orders-rehearsal in region ap-south-1
+floci-1  | 2026-12-28 03:10:24,185 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: PutRetentionPolicy
+floci-1  | 2026-12-28 03:10:24,185 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: PutRetentionPolicy
+floci-1  | 2026-12-28 03:10:24,186 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: DescribeLogGroups
+floci-1  | 2026-12-28 03:10:24,186 INFO  [io.flo.aws.ser.dyn.DynamoDbService] Created table: stuntman-orders-rehearsal in region ap-south-1
+floci-1  | 2026-12-28 03:10:24,186 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: DescribeLogGroups
+floci-1  | 2026-12-28 03:10:24,186 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: ListTagsForResource
+floci-1  | 2026-12-28 03:10:24,186 INFO  [io.flo.aws.ser.s3.S3Service] Created bucket: stuntman-orders-rehearsal-receipts in region: ap-south-1
+floci-1  | 2026-12-28 03:10:24,186 INFO  [io.flo.aws.cor.com.AwsJson11Controller] AwsJson11Controller logs action: ListTagsForResource
+floci-1  | 2026-12-28 03:10:49,265 INFO  [io.flo.aws.ser.s3.S3Service] Created bucket: awslambda-ap-south-1-tasks in region: ap-south-1
+floci-1  | 2026-12-28 03:10:49,265 INFO  [io.flo.aws.ser.lam.LambdaService] Created Lambda function: stuntman-orders-rehearsal-worker in region ap-south-1
+floci-1  | 2026-12-28 03:10:54,287 INFO  [io.flo.aws.ser.lam.LambdaService] Created Lambda function: stuntman-orders-rehearsal-api in region ap-south-1
+floci-1  | 2026-12-28 03:10:54,303 INFO  [io.flo.aws.ser.lam.LambdaService] Created ESM 25bb3126-a14b-4721-b91e-eb446c76029a: arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-rehearsal → stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-28 03:10:59,305 INFO  [io.flo.aws.ser.lam.LambdaService] Created Function URL for stuntman-orders-rehearsal-api (qualifier: null): http://516001102cca372792f355aae33fa831.lambda-url.ap-south-1.floci:4566/
+floci-1  | 2026-12-28 03:10:59,306 INFO  [io.flo.aws.ser.lam.LambdaService] Added permission FunctionURLAllowPublicAccess to function stuntman-orders-rehearsal-api
+floci-1  | 2026-12-28 03:10:59,307 INFO  [io.flo.aws.ser.lam.LambdaService] Added permission FunctionURLAllowInvokeAction to function stuntman-orders-rehearsal-api
+floci-1  | 2026-12-28 03:11:01,521 INFO  [io.flo.aws.ser.eve.EventBridgeService] EventBridge initialized, 0 scheduler(s) restored
+floci-1  | 2026-12-28 03:11:01,523 INFO  [io.flo.aws.ser.lam.LambdaUrlInvocationController] Lambda URL invocation: POST 516001102cca372792f355aae33fa831 -> stuntman-orders-rehearsal-api (region: ap-south-1)
+floci-1  | 2026-12-28 03:11:01,523 INFO  [io.flo.aws.ser.lam.lau.ContainerLauncher] Launching container for function: stuntman-orders-rehearsal-api
+floci-1  | 2026-12-28 03:11:01,523 INFO  [io.flo.aws.ser.lam.run.RuntimeApiServer] RuntimeApiServer started on port 12000
+floci-1  | 2026-12-28 03:11:01,523 INFO  [io.flo.aws.cor.com.doc.DockerHostResolver] Running in Docker — using current network IP for Runtime API: 172.20.0.3
+floci-1  | 2026-12-28 03:11:01,546 INFO  [io.flo.aws.cor.com.doc.ImageCacheService] Image already present locally, skipping pull: public.ecr.aws/lambda/python:3.14@sha256:ac9733382b5be786342d4b61733b9ffac44c1d8868158137052ac542b20437f7
+floci-1  | 2026-12-28 03:11:01,575 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Created container 04de2b778df7cafbe89f3d2b50ccfb23d0412b44258627068d6ae5021c3cbeac (name=floci-aws-stuntman-75be0ccf-stuntman-orders-rehearsal-api-19e3d0d9, not yet started)
+floci-1  | 2026-12-28 03:11:01,575 INFO  [io.flo.aws.ser.lam.lau.ContainerLauncher] Created container 04de2b778df7cafbe89f3d2b50ccfb23d0412b44258627068d6ae5021c3cbeac for function stuntman-orders-rehearsal-api
+floci-1  | 2026-12-28 03:11:01,717 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Started container 04de2b778df7cafbe89f3d2b50ccfb23d0412b44258627068d6ae5021c3cbeac
+floci-1  | 2026-12-28 03:11:01,717 INFO  [io.flo.aws.cor.com.doc.DockerClientProducer] Creating streaming DockerClient pool (maxConnections=3,072) for host: unix:///var/run/docker.sock
+floci-1  | 2026-12-28 03:11:01,718 INFO  [io.flo.aws.ser.clo.log.CloudWatchLogsService] Created log stream: /aws/lambda/stuntman-orders-rehearsal-api/2026/12/28/[$LATEST]19e3d0d9
+floci-1  | 2026-12-28 03:11:02,304 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 25bb3126-a14b-4721-b91e-eb446c76029a: received 1 message(s)
+floci-1  | 2026-12-28 03:11:02,304 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 25bb3126-a14b-4721-b91e-eb446c76029a: invoking function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-28 03:11:02,304 INFO  [io.flo.aws.ser.lam.lau.ContainerLauncher] Launching container for function: stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-28 03:11:02,304 INFO  [io.flo.aws.ser.lam.run.RuntimeApiServer] RuntimeApiServer started on port 12001
+floci-1  | 2026-12-28 03:11:02,304 INFO  [io.flo.aws.cor.com.doc.DockerHostResolver] Running in Docker — using current network IP for Runtime API: 172.20.0.3
+floci-1  | 2026-12-28 03:11:02,339 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Created container 5193f4f581c181f79fe2265d3a6651d567c7e1d1e43d6a519128063fdf203153 (name=floci-aws-stuntman-75be0ccf-stuntman-orders-rehearsal-worker-49c45400, not yet started)
+floci-1  | 2026-12-28 03:11:02,339 INFO  [io.flo.aws.ser.lam.lau.ContainerLauncher] Created container 5193f4f581c181f79fe2265d3a6651d567c7e1d1e43d6a519128063fdf203153 for function stuntman-orders-rehearsal-worker
+floci-1  | 2026-12-28 03:11:02,445 INFO  [io.flo.aws.cor.com.doc.ContainerLifecycleManager] Started container 5193f4f581c181f79fe2265d3a6651d567c7e1d1e43d6a519128063fdf203153
+floci-1  | 2026-12-28 03:11:02,445 INFO  [io.flo.aws.ser.clo.log.CloudWatchLogsService] Created log stream: /aws/lambda/stuntman-orders-rehearsal-worker/2026/12/28/[$LATEST]49c45400
+floci-1  | 2026-12-28 03:11:02,640 INFO  [io.flo.aws.ser.lam.SqsEventSourcePoller] ESM 25bb3126-a14b-4721-b91e-eb446c76029a: Lambda succeeded, deleting 1 of 1 delivered message(s) (0 reported as failed)

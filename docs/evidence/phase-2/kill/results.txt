@@ -1,0 +1,31 @@
+ok    SIGKILL        at step 0: Could not rehearse (the rehearsal did not finish), exit -9, clean after 1 s, 0 left
+ok    SIGKILL        at step 1: Could not rehearse (the rehearsal did not finish), exit -9, clean after 1 s, 0 left
+ok    SIGKILL        at step 2: Could not rehearse (the rehearsal did not finish), exit -9, clean after 1 s, 0 left
+ok    SIGKILL        at step 3: Could not rehearse (the rehearsal did not finish), exit -9, clean after 1 s, 0 left
+ok    SIGKILL        at step 4: Could not rehearse (the rehearsal did not finish), exit -9, clean after 1 s, 0 left
+ok    SIGKILL        at step 5: Could not rehearse (the rehearsal did not finish), exit -9, clean after 1 s, 0 left
+ok    SIGTERM        at step 0: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    SIGTERM        at step 1: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    SIGKILL        at step 6: Could not rehearse (the rehearsal did not finish), exit -9, clean after 1 s, 0 left
+ok    SIGTERM        at step 2: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    SIGKILL        at step 7: Could not rehearse (the rehearsal did not finish), exit -9, clean after 1 s, 0 left
+ok    SIGTERM        at step 3: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    SIGKILL        at step 8: Could not rehearse (the rehearsal did not finish), exit -9, clean after 1 s, 0 left
+ok    SIGTERM        at step 4: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    SIGTERM        at step 5: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    SIGINT         at step 1: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    SIGTERM        at step 6: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    SIGTERM        at step 7: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    SIGINT         at step 4: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    floci dies     at step 1: Could not rehearse (the emulator or one of our own containers crashed), exit 5, clean after 0 s, 0 left
+ok    SIGTERM        at step 8: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    floci dies     at step 2: Could not rehearse (the emulator or one of our own containers crashed), exit 5, clean after 0 s, 0 left
+ok    floci dies     at step 3: Could not rehearse (the base version is not healthy: 14 of 16 requests failed), exit 5, clean after 0 s, 0 left
+ok    floci dies     at step 4: Could not rehearse (the emulator or one of our own containers crashed), exit 5, clean after 0 s, 0 left
+ok    SIGINT         at step 8: Could not rehearse (interrupted), exit 5, clean after 0 s, 0 left
+ok    floci dies     at step 5: Could not rehearse (the emulator or one of our own containers crashed), exit 5, clean after 0 s, 0 left
+ok    floci dies     at step 6: Could not rehearse (the emulator or one of our own containers crashed), exit 5, clean after 0 s, 0 left
+ok    terraform dies at step 4: Could not rehearse (terraform init failed: exit code 137), exit 5, clean after 0 s, 0 left
+ok    probe dies     at step 5: Could not rehearse (the traffic stopped by itself), exit 5, clean after 0 s, 0 left
+ok    floci dies     at step 7: Could not rehearse (the emulator or one of our own containers crashed), exit 5, clean after 0 s, 0 left
+30 of 30 ok

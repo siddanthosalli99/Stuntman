@@ -1,0 +1,152 @@
+{
+  "format": 1,
+  "verdict": "Needs attention",
+  "reasons": [
+    "not covered: aws_s3_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns this name"
+  ],
+  "base": "7433cf6f4bae53ce5975b8b552f7674f43ba6b8a",
+  "head": "12b5e2f06716b76d283a87a2b0258dafac5a36f1",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": true,
+  "changes": [
+    {
+      "address": "aws_cloudwatch_log_group.api",
+      "type": "aws_cloudwatch_log_group",
+      "action": "create",
+      "coverage": "Tested",
+      "why": "matched real AWS in our tests",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_cloudwatch_log_group.worker",
+      "type": "aws_cloudwatch_log_group",
+      "action": "create",
+      "coverage": "Tested",
+      "why": "matched real AWS in our tests",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_dynamodb_table.orders",
+      "type": "aws_dynamodb_table",
+      "action": "create",
+      "coverage": "Partly tested",
+      "why": "the emulator's table is ready at once, a real one takes longer",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_iam_role.api",
+      "type": "aws_iam_role",
+      "action": "create",
+      "coverage": "Partly tested",
+      "why": "new roles work at once in the emulator, on real AWS that can take a while",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_iam_role.worker",
+      "type": "aws_iam_role",
+      "action": "create",
+      "coverage": "Partly tested",
+      "why": "new roles work at once in the emulator, on real AWS that can take a while",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_iam_role_policy.api",
+      "type": "aws_iam_role_policy",
+      "action": "create",
+      "coverage": "Partly tested",
+      "why": "permissions work at once in the emulator, on real AWS that can take minutes",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_iam_role_policy.worker",
+      "type": "aws_iam_role_policy",
+      "action": "create",
+      "coverage": "Partly tested",
+      "why": "permissions work at once in the emulator, on real AWS that can take minutes",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_lambda_event_source_mapping.worker",
+      "type": "aws_lambda_event_source_mapping",
+      "action": "create",
+      "coverage": "Partly tested",
+      "why": "only an SQS queue with default settings was compared with real AWS",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_lambda_function.api",
+      "type": "aws_lambda_function",
+      "action": "create",
+      "coverage": "Partly tested",
+      "why": "account limits, for example on concurrent executions, are not checked",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_lambda_function.worker",
+      "type": "aws_lambda_function",
+      "action": "create",
+      "coverage": "Partly tested",
+      "why": "account limits, for example on concurrent executions, are not checked",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_lambda_function_url.api",
+      "type": "aws_lambda_function_url",
+      "action": "create",
+      "coverage": "Partly tested",
+      "why": "AWS base64-encodes some request bodies, the emulator doesn't",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_s3_bucket.receipts",
+      "type": "aws_s3_bucket",
+      "action": "create",
+      "coverage": "Not covered",
+      "why": "S3 names are unique across all of AWS. The emulator can't know if another account owns this name",
+      "serious": true,
+      "noise": false
+    },
+    {
+      "address": "aws_sqs_queue.orders",
+      "type": "aws_sqs_queue",
+      "action": "create",
+      "coverage": "Partly tested",
+      "why": "only a standard queue with default settings was compared with real AWS",
+      "serious": false,
+      "noise": false
+    }
+  ],
+  "noise": [],
+  "seeded": {},
+  "not_checked": [
+    "data and going back: there is no older version"
+  ],
+  "after_change": {
+    "apply_errors": [],
+    "requests_during": null,
+    "requests_at_the_end": null,
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {}
+  },
+  "after_going_back": null,
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.2,
+    "4 apply the first version": 41.8,
+    "5 check": 3.8,
+    "8 report": 1.6
+  }
+}

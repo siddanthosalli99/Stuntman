@@ -1,20 +1,23 @@
 # Progress
 
 ## Now
-**Decision: Go** (28 December 2026). Phase 2, the rehearsal engine, is built but **not finished**: the kill test was stopped part-way for the night.
-
-**Next**
-1. Run the full kill test again (about 10 minutes): `scenarios/make_repo.sh <new folder>`, then `.venv/bin/python tests/engine/kill.py <that folder> <output folder>`. Save the output in `docs/evidence/phase-2/kill`.
-2. Run the edge cases again with the final code (`tests/engine/make_cases.sh`, `tests/engine/runs.sh`) and save the output. They gave the expected answers with an earlier commit.
-3. Run `make up isolation down` once, because `compose.yaml` changed.
-4. Hide the key IDs that the emulator makes up in `emulator.log` (secret scanners take them for real ones).
-5. Finish this file, and show how to check Phase 2 by hand.
+**Phase 2, the rehearsal engine, is finished** (28 December 2026). **Next: Phase 3**, the GitHub Action and the report. The report's design is shown first.
 
 ## Phase 2: The rehearsal engine
 | "Done when" | Result | Evidence |
 |---|---|---|
-| The five changes give the right verdict through the CLI, three times in a row | Passed, 15 of 15, 130 to 147 seconds each | [five-changes](docs/evidence/phase-2/five-changes/results.txt) |
-| Killing it at every step leaves no containers and never gives `Passed` | **Open**, stopped part-way | |
+| The five changes give the right verdict through the CLI, three times in a row | Passed, 15 of 15, 130 to 147 seconds each | [five changes](docs/evidence/phase-2/five-changes/results.txt) |
+| Killing it at every step leaves no containers and never gives `Passed` | Passed, 30 of 30: killed, stopped, Ctrl+C, and our own containers dying | [kill test](docs/evidence/phase-2/kill/results.txt) |
+
+Also run: [edge cases](docs/evidence/phase-2/edge-cases/README.md) and the [isolation test](docs/evidence/phase-2/isolation.txt) again.
+
+The five changes ran with an earlier commit than the kill test. The only change to the engine in between hides key IDs in the emulator's log.
+
+**Check it yourself**
+1. `make install prepare unit`
+2. `scenarios/make_repo.sh /tmp/orders`
+3. `.venv/bin/stuntman rehearse --repo /tmp/orders --base main --head 2-table-key` says `FAILED`, data was lost.
+4. Run it again and press Ctrl+C in the middle. `docker ps -a` shows no `stuntman-` containers, and `stuntman-report/report.json` says `Could not rehearse`.
 
 ## Phase 1: The five-change test
 | Step | Result | Evidence |
@@ -59,6 +62,5 @@
 
 ## To remember
 - The `test` key skips all permission checks. Only Terraform may use it.
-- No real plan noise has appeared yet, so the noise rule is proven only by a unit test.
 - Phase 3: the engine only knows the AWS provider 6.75.0 and runs only from a checkout. Strangers will need other providers, and a packaged version.
 - Phase 3: check that the GitHub runner's Docker supports the `isolated` gateway mode.

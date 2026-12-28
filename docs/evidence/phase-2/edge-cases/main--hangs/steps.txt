@@ -1,0 +1,5 @@
+0 start a clean emulator
+1 build the base version
+2 seed data
+3 start traffic
+4 apply the change

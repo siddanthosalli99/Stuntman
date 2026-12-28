@@ -1,0 +1,21 @@
+NEEDS ATTENTION
+  - not covered: the app itself was not checked, because stuntman.yaml has no traffic
+
+Changed resources:
+  update   aws_lambda_function.api
+           Tested: matched real AWS in our tests
+
+After the change:
+  apply: finished
+  data in aws_dynamodb_table.orders: 0 of 20 test records lost
+  data in aws_s3_bucket.receipts: 0 of 20 test records lost
+
+After going back:
+  apply: finished
+  data in aws_dynamodb_table.orders: 0 of 20 test records lost
+  data in aws_s3_bucket.receipts: 0 of 20 test records lost
+
+Not covered:
+  - data in aws_sqs_queue.orders: a Lambda function takes the messages out
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/edge2/main--no-traffic/report.json

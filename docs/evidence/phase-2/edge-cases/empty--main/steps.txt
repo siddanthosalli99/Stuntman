@@ -1,0 +1,4 @@
+0 start a clean emulator
+4 apply the first version
+5 check
+8 report

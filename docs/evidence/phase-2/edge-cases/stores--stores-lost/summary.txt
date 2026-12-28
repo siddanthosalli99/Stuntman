@@ -1,0 +1,27 @@
+FAILED
+  - data was lost: 20 of 20 test records in aws_sqs_queue.plain
+  - data was lost: 20 of 20 test records in module.store.aws_dynamodb_table.numbers
+  - not covered: the app itself was not checked, because stuntman.yaml has no traffic
+  - not covered: aws_sqs_queue.plain: Stuntman has no test for this yet
+
+Changed resources:
+  replace  aws_sqs_queue.plain
+           Not covered: Stuntman has no test for this yet
+  replace  module.store.aws_dynamodb_table.numbers
+           Partly tested: the emulator's table is ready at once, so an interruption can be hidden
+
+After the change:
+  apply: finished
+  data in aws_s3_bucket.other: 0 of 20 test records lost
+  data in aws_sqs_queue.fifo: 0 of 20 test records lost
+  data in aws_sqs_queue.plain: 20 of 20 test records lost
+  data in module.store.aws_dynamodb_table.numbers: 20 of 20 test records lost
+
+After going back:
+  apply: finished
+  data in aws_s3_bucket.other: 0 of 20 test records lost
+  data in aws_sqs_queue.fifo: 0 of 20 test records lost
+  data in aws_sqs_queue.plain: 20 of 20 test records lost
+  data in module.store.aws_dynamodb_table.numbers: 20 of 20 test records lost
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/edge2/stores--stores-lost/report.json

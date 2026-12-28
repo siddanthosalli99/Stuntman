@@ -1,0 +1,4 @@
+COULD NOT REHEARSE
+  - nonexistent is not a commit, branch or tag in /tmp/claude-1000/s/113671344924/scratchpad/orders
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/edge2/main--nonexistent/report.json

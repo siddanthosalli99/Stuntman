@@ -25,6 +25,15 @@ branch sick-base; sed -i 's/x-token: rehearsal-token/x-token: wrong/' stuntman.y
 branch typo; sed -i 's/^traffic:/trafic:/' stuntman.yaml; save
 branch no-traffic 1-more-memory; sed -i '/^traffic:/,$d' stuntman.yaml; save
 
+# The apply of the change never ends.
+branch hangs; echo 'timeout_minutes: 1' >> stuntman.yaml
+cat >> infra/main.tf <<'T'
+resource "terraform_data" "hangs" {
+  provisioner "local-exec" { command = "sleep 600" }
+}
+T
+save
+
 # Renamed in the code only: `moved` keeps the table and its rows.
 branch moved
 sed -i 's/aws_dynamodb_table" "orders"/aws_dynamodb_table" "renamed"/; s/aws_dynamodb_table\.orders/aws_dynamodb_table.renamed/' infra/main.tf

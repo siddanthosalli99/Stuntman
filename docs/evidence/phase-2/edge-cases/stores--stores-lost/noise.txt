@@ -1,0 +1,18 @@
+Initializing the backend...
+
+Initializing modules...
+
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.75.0
+
+Terraform has been successfully initialized!
+aws_s3_bucket.other: Refreshing state... [id=stuntman-other-region]
+aws_sqs_queue.fifo: Refreshing state... [id=http://floci:4566/000000000000/ordered.fifo]
+aws_sqs_queue.plain: Refreshing state... [id=http://floci:4566/000000000000/plain]
+module.store.aws_dynamodb_table.numbers: Refreshing state... [id=numbers]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

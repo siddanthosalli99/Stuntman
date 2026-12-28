@@ -83,7 +83,7 @@
 **Likely questions**
 
 1. *How do you stop your tool from saying "Passed" when it crashed?*
-   "Passed" is written last, after all checks and the clean-up. Until then the report on disk says `Could not rehearse`. A test kills it at every step, in different ways, and checks this.
+   "Passed" is written last, after all checks and the clean-up. Until then the report on disk says `Could not rehearse`. A test stops it at every step, in different ways, 30 times in total, and checks this.
 
 2. *How do you check that data survived?*
    We put known records in each store, save a hash of each one, and compare after the change and after going back. Counts alone would miss a record with changed content.

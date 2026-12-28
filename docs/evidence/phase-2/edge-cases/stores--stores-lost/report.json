@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "verdict": "Failed",
+  "reasons": [
+    "data was lost: 20 of 20 test records in aws_sqs_queue.plain",
+    "data was lost: 20 of 20 test records in module.store.aws_dynamodb_table.numbers",
+    "not covered: the app itself was not checked, because stuntman.yaml has no traffic",
+    "not covered: aws_sqs_queue.plain: Stuntman has no test for this yet"
+  ],
+  "base": "af81690730d598d12bb12259a7238f1907be63f6",
+  "head": "28c5a1533d9b55433b3b03178e9071935b167f7e",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": false,
+  "changes": [
+    {
+      "address": "aws_sqs_queue.plain",
+      "type": "aws_sqs_queue",
+      "action": "replace",
+      "coverage": "Not covered",
+      "why": "Stuntman has no test for this yet",
+      "serious": true,
+      "noise": false
+    },
+    {
+      "address": "module.store.aws_dynamodb_table.numbers",
+      "type": "aws_dynamodb_table",
+      "action": "replace",
+      "coverage": "Partly tested",
+      "why": "the emulator's table is ready at once, so an interruption can be hidden",
+      "serious": false,
+      "noise": false
+    }
+  ],
+  "noise": [],
+  "seeded": {
+    "aws_s3_bucket.other": 20,
+    "aws_sqs_queue.fifo": 20,
+    "aws_sqs_queue.plain": 20,
+    "module.store.aws_dynamodb_table.numbers": 20
+  },
+  "not_checked": [],
+  "after_change": {
+    "apply_errors": [],
+    "requests_during": null,
+    "requests_at_the_end": null,
+    "new_request": null,
+    "lost": {
+      "aws_sqs_queue.plain": 20,
+      "module.store.aws_dynamodb_table.numbers": 20
+    }
+  },
+  "after_going_back": {
+    "apply_errors": [],
+    "requests_during": null,
+    "requests_at_the_end": null,
+    "new_request": null,
+    "lost": {
+      "aws_sqs_queue.plain": 20,
+      "module.store.aws_dynamodb_table.numbers": 20
+    }
+  },
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.2,
+    "1 build the base version": 35.8,
+    "2 seed data": 2.6,
+    "3 start traffic": 0.0,
+    "4 apply the change": 73.3,
+    "5 check": 4.2,
+    "6 go back": 73.2,
+    "7 check again": 4.2,
+    "8 report": 1.6
+  }
+}
