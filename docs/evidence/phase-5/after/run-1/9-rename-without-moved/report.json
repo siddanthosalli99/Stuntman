@@ -1,0 +1,833 @@
+{
+  "format": 1,
+  "verdict": "Failed",
+  "reasons": [
+    "data was lost: 40 of 40 test records in aws_dynamodb_table.orders"
+  ],
+  "base": "1a334d505354bdbf5bc6dbd85e7b1950cba5fbce",
+  "head": "ab78d698d1f4049c122760f40df260d5ae21b404",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": false,
+  "changes": [
+    {
+      "address": "aws_dynamodb_table.main",
+      "type": "aws_dynamodb_table",
+      "action": "create",
+      "attributes": [
+        "billing_mode",
+        "hash_key",
+        "import_table",
+        "local_secondary_index",
+        "name",
+        "on_demand_throughput",
+        "region",
+        "replica"
+      ],
+      "coverage": "Partly tested",
+      "why": "the emulator's table is ready at once, a real one takes longer",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_dynamodb_table.orders",
+      "type": "aws_dynamodb_table",
+      "action": "delete",
+      "attributes": [
+        "arn",
+        "attribute",
+        "billing_mode",
+        "deletion_protection_enabled",
+        "global_secondary_index",
+        "global_table_witness",
+        "hash_key",
+        "id",
+        "import_table",
+        "local_secondary_index",
+        "name",
+        "on_demand_throughput",
+        "point_in_time_recovery",
+        "read_capacity",
+        "region",
+        "replica",
+        "server_side_encryption",
+        "stream_arn",
+        "stream_enabled",
+        "stream_label",
+        "stream_view_type",
+        "table_class",
+        "tags",
+        "tags_all",
+        "ttl",
+        "warm_throughput",
+        "write_capacity"
+      ],
+      "coverage": "Partly tested",
+      "why": "the emulator's table is gone at once, a real one takes longer",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_iam_role_policy.worker",
+      "type": "aws_iam_role_policy",
+      "action": "update",
+      "attributes": [
+        "policy"
+      ],
+      "coverage": "Partly tested",
+      "why": "permission changes work at once in the emulator, on real AWS they took minutes",
+      "serious": false,
+      "noise": false
+    }
+  ],
+  "noise": [],
+  "seeded": {
+    "aws_dynamodb_table.orders": 40,
+    "aws_s3_bucket.receipts": 40
+  },
+  "not_checked": [
+    "data in aws_sqs_queue.orders: a Lambda function takes the messages out"
+  ],
+  "after_change": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 40,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {
+      "aws_dynamodb_table.orders": 40
+    }
+  },
+  "after_going_back": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 40,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {
+      "aws_dynamodb_table.orders": 40
+    }
+  },
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.3,
+    "1 build the base version": 46.1,
+    "2 seed data": 5.6,
+    "3 start traffic": 11.0,
+    "4 apply the change": 12.3,
+    "5 check": 27.2,
+    "6 go back": 12.3,
+    "7 check again": 27.5,
+    "8 report": 1.8
+  },
+  "apply_steps": [
+    {
+      "address": "aws_dynamodb_table.orders",
+      "action": "delete",
+      "start": 70.2,
+      "end": 70.2,
+      "ok": true
+    },
+    {
+      "address": "aws_dynamodb_table.main",
+      "action": "create",
+      "start": 70.2,
+      "end": 76.2,
+      "ok": true
+    },
+    {
+      "address": "aws_dynamodb_table.main",
+      "action": "delete",
+      "start": 109.8,
+      "end": 109.8,
+      "ok": true
+    },
+    {
+      "address": "aws_dynamodb_table.orders",
+      "action": "create",
+      "start": 109.8,
+      "end": 115.8,
+      "ok": true
+    }
+  ],
+  "traffic": [
+    [
+      53.2,
+      true
+    ],
+    [
+      53.7,
+      true
+    ],
+    [
+      54.2,
+      true
+    ],
+    [
+      54.7,
+      true
+    ],
+    [
+      55.2,
+      true
+    ],
+    [
+      55.7,
+      true
+    ],
+    [
+      56.2,
+      true
+    ],
+    [
+      56.7,
+      true
+    ],
+    [
+      57.2,
+      true
+    ],
+    [
+      57.7,
+      true
+    ],
+    [
+      58.2,
+      true
+    ],
+    [
+      58.7,
+      true
+    ],
+    [
+      59.2,
+      true
+    ],
+    [
+      59.7,
+      true
+    ],
+    [
+      60.2,
+      true
+    ],
+    [
+      60.7,
+      true
+    ],
+    [
+      61.2,
+      true
+    ],
+    [
+      61.7,
+      true
+    ],
+    [
+      62.2,
+      true
+    ],
+    [
+      62.7,
+      true
+    ],
+    [
+      63.2,
+      true
+    ],
+    [
+      63.7,
+      true
+    ],
+    [
+      64.2,
+      true
+    ],
+    [
+      64.7,
+      true
+    ],
+    [
+      65.2,
+      true
+    ],
+    [
+      65.7,
+      true
+    ],
+    [
+      66.2,
+      true
+    ],
+    [
+      66.7,
+      true
+    ],
+    [
+      67.2,
+      true
+    ],
+    [
+      67.7,
+      true
+    ],
+    [
+      68.2,
+      true
+    ],
+    [
+      68.7,
+      true
+    ],
+    [
+      69.2,
+      true
+    ],
+    [
+      69.7,
+      true
+    ],
+    [
+      70.2,
+      true
+    ],
+    [
+      70.7,
+      true
+    ],
+    [
+      71.2,
+      true
+    ],
+    [
+      71.7,
+      true
+    ],
+    [
+      72.2,
+      true
+    ],
+    [
+      72.7,
+      true
+    ],
+    [
+      73.2,
+      true
+    ],
+    [
+      73.7,
+      true
+    ],
+    [
+      74.2,
+      true
+    ],
+    [
+      74.7,
+      true
+    ],
+    [
+      75.2,
+      true
+    ],
+    [
+      75.7,
+      true
+    ],
+    [
+      76.2,
+      true
+    ],
+    [
+      76.7,
+      true
+    ],
+    [
+      77.2,
+      true
+    ],
+    [
+      77.7,
+      true
+    ],
+    [
+      78.2,
+      true
+    ],
+    [
+      78.7,
+      true
+    ],
+    [
+      79.2,
+      true
+    ],
+    [
+      79.7,
+      true
+    ],
+    [
+      80.2,
+      true
+    ],
+    [
+      80.7,
+      true
+    ],
+    [
+      81.2,
+      true
+    ],
+    [
+      81.7,
+      true
+    ],
+    [
+      82.2,
+      true
+    ],
+    [
+      82.7,
+      true
+    ],
+    [
+      83.2,
+      true
+    ],
+    [
+      83.7,
+      true
+    ],
+    [
+      84.2,
+      true
+    ],
+    [
+      84.7,
+      true
+    ],
+    [
+      85.2,
+      true
+    ],
+    [
+      85.7,
+      true
+    ],
+    [
+      86.2,
+      true
+    ],
+    [
+      86.7,
+      true
+    ],
+    [
+      87.2,
+      true
+    ],
+    [
+      87.7,
+      true
+    ],
+    [
+      88.2,
+      true
+    ],
+    [
+      88.7,
+      true
+    ],
+    [
+      89.2,
+      true
+    ],
+    [
+      89.7,
+      true
+    ],
+    [
+      90.2,
+      true
+    ],
+    [
+      90.7,
+      true
+    ],
+    [
+      91.2,
+      true
+    ],
+    [
+      91.7,
+      true
+    ],
+    [
+      92.2,
+      true
+    ],
+    [
+      92.7,
+      true
+    ],
+    [
+      93.2,
+      true
+    ],
+    [
+      93.7,
+      true
+    ],
+    [
+      94.2,
+      true
+    ],
+    [
+      94.7,
+      true
+    ],
+    [
+      95.2,
+      true
+    ],
+    [
+      95.7,
+      true
+    ],
+    [
+      96.2,
+      true
+    ],
+    [
+      96.7,
+      true
+    ],
+    [
+      97.2,
+      true
+    ],
+    [
+      97.7,
+      true
+    ],
+    [
+      98.2,
+      true
+    ],
+    [
+      98.7,
+      true
+    ],
+    [
+      99.2,
+      true
+    ],
+    [
+      99.7,
+      true
+    ],
+    [
+      100.2,
+      true
+    ],
+    [
+      100.7,
+      true
+    ],
+    [
+      101.2,
+      true
+    ],
+    [
+      101.7,
+      true
+    ],
+    [
+      102.2,
+      true
+    ],
+    [
+      102.7,
+      true
+    ],
+    [
+      103.2,
+      true
+    ],
+    [
+      103.7,
+      true
+    ],
+    [
+      104.2,
+      true
+    ],
+    [
+      104.7,
+      true
+    ],
+    [
+      105.2,
+      true
+    ],
+    [
+      105.7,
+      true
+    ],
+    [
+      106.2,
+      true
+    ],
+    [
+      106.7,
+      true
+    ],
+    [
+      107.2,
+      true
+    ],
+    [
+      107.7,
+      true
+    ],
+    [
+      108.2,
+      true
+    ],
+    [
+      108.7,
+      true
+    ],
+    [
+      109.2,
+      true
+    ],
+    [
+      109.7,
+      true
+    ],
+    [
+      110.2,
+      true
+    ],
+    [
+      110.7,
+      true
+    ],
+    [
+      111.2,
+      true
+    ],
+    [
+      111.8,
+      true
+    ],
+    [
+      112.3,
+      true
+    ],
+    [
+      112.8,
+      true
+    ],
+    [
+      113.3,
+      true
+    ],
+    [
+      113.8,
+      true
+    ],
+    [
+      114.3,
+      true
+    ],
+    [
+      114.8,
+      true
+    ],
+    [
+      115.3,
+      true
+    ],
+    [
+      115.8,
+      true
+    ],
+    [
+      116.3,
+      true
+    ],
+    [
+      116.8,
+      true
+    ],
+    [
+      117.3,
+      true
+    ],
+    [
+      117.8,
+      true
+    ],
+    [
+      118.3,
+      true
+    ],
+    [
+      118.8,
+      true
+    ],
+    [
+      119.3,
+      true
+    ],
+    [
+      119.8,
+      true
+    ],
+    [
+      120.3,
+      true
+    ],
+    [
+      120.8,
+      true
+    ],
+    [
+      121.3,
+      true
+    ],
+    [
+      121.8,
+      true
+    ],
+    [
+      122.3,
+      true
+    ],
+    [
+      122.8,
+      true
+    ],
+    [
+      123.3,
+      true
+    ],
+    [
+      123.8,
+      true
+    ],
+    [
+      124.3,
+      true
+    ],
+    [
+      124.8,
+      true
+    ],
+    [
+      125.3,
+      true
+    ],
+    [
+      125.8,
+      true
+    ],
+    [
+      126.3,
+      true
+    ],
+    [
+      126.8,
+      true
+    ],
+    [
+      127.3,
+      true
+    ],
+    [
+      127.8,
+      true
+    ],
+    [
+      128.3,
+      true
+    ],
+    [
+      128.8,
+      true
+    ],
+    [
+      129.3,
+      true
+    ],
+    [
+      129.8,
+      true
+    ],
+    [
+      130.3,
+      true
+    ],
+    [
+      130.8,
+      true
+    ],
+    [
+      131.3,
+      true
+    ],
+    [
+      131.8,
+      true
+    ],
+    [
+      132.3,
+      true
+    ],
+    [
+      132.8,
+      true
+    ],
+    [
+      133.3,
+      true
+    ],
+    [
+      133.8,
+      true
+    ],
+    [
+      134.3,
+      true
+    ],
+    [
+      134.8,
+      true
+    ],
+    [
+      135.3,
+      true
+    ],
+    [
+      135.8,
+      true
+    ]
+  ]
+}
