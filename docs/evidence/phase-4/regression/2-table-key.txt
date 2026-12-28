@@ -24,4 +24,3 @@ After going back:
 Not covered:
   - data in aws_sqs_queue.orders: a Lambda function takes the messages out
 
-Report: /tmp/claude-1000/s/863608200215/scratchpad/o-2-table-key/report.json
