@@ -12,6 +12,7 @@ from .errors import CouldNotRehearse
 from .page import page
 from .report import Report, summary
 from .terraform import Version, commit, download_providers, read_config
+from .verdict import decide
 
 EXIT = {
     "Passed": 0,
@@ -58,8 +59,13 @@ def render(folder: Annotated[Path, typer.Argument(help="Folder with report.json"
         if file.stat().st_size > LARGEST:
             raise ValueError("too large")
         report = Report.model_validate_json(file.read_bytes())
+        if report.verdict != "Could not rehearse":
+            again = report.model_copy(update={"verdict": "Could not rehearse"})
+            decide(again)
+            if again.verdict != report.verdict:
+                raise ValueError("the verdict does not fit the results")
         html, text = page(report), comment(report)
-    except OSError, ValueError, ArithmeticError:
+    except OSError, ValueError, ArithmeticError, LookupError:
         report = Report(reasons=["the rehearsal left no report, or a damaged one"])
         html, text = page(report), comment(report)
     folder.mkdir(parents=True, exist_ok=True)

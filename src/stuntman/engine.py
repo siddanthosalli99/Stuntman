@@ -16,7 +16,7 @@ from .errors import CouldNotRehearse
 from .page import page
 from .report import Check, NewRequest, Report, Requests
 from .terraform import Terraform, Version, changes, commit, moves, read_config
-from .verdict import cover, decide, load_coverage
+from .verdict import PROVIDER, cover, decide, load_coverage
 
 SETTLE = 20  # Seconds of traffic after each apply before judging.
 FINAL = 8  # The last seconds of that decide whether requests still fail.
@@ -199,6 +199,9 @@ class Rehearsal:
         self.report.after_change = check
 
     def apply(self, name: str) -> list[str]:
+        gap = f"AWS provider {self.terraform.provider}: we compared only {PROVIDER} with real AWS"
+        if self.terraform.provider != PROVIDER and gap not in self.report.not_checked:
+            self.report.not_checked.append(gap)
         problems, steps = self.terraform.apply(name, self.began)
         self.report.apply_steps += steps
         return problems

@@ -177,6 +177,7 @@ class Terraform:
     def __init__(self, emulator: Emulator, config: Config, out: Path) -> None:
         self.emulator, self.out = emulator, out
         self.folder = shlex.quote(f"/work/src/{config.terraform}")
+        self.provider = ""  # The version of the AWS provider, known after the first plan.
         self.timeout = config.timeout_minutes * 60
 
     def sh(self, script: str, data: bytes | None = None) -> subprocess.CompletedProcess[bytes]:
@@ -202,6 +203,8 @@ class Terraform:
         started = self.terraform(name, "init -no-color -input=false")
         if started.returncode:
             raise CouldNotRehearse(f"terraform init failed: {'; '.join(errors(started))}")
+        if found := re.search(rb"hashicorp/aws v(\d[\w.-]*\w)", started.stdout):
+            self.provider = found[1].decode()
         backend = self.sh("cat /work/data/terraform.tfstate").stdout
         if json.loads(backend or b"{}").get("backend", {}).get("type") != "local":
             raise CouldNotRehearse("the state is not local, so nothing was applied")

@@ -1,13 +1,22 @@
 # Progress
 
 ## Now
-**Phase 2, the rehearsal engine, is finished** (28 December 2026). **Phase 3**, the GitHub Action and the report, has started.
+**Phase 3**, the GitHub Action and the report, is built. **One test is open:** a pull request from a fork. The design was approved on 28 December 2026.
 
 ## Phase 3: GitHub Action and report
-- Draft: `report.html` next to `report.json`, made by `src/stuntman/page.py`. The design waits for approval.
-- The engine now records when each request was sent and when each Terraform step ran. All five verdicts stayed the same in one run each.
-- Next: pack the tool as an image, other AWS provider versions, the Action, the comment job, five real pull requests and one from a fork.
-- GitHub's `ubuntu-24.04` runner has Docker 28.0.4. A real run there must still prove the closed network.
+| "Done when" | Result | Evidence |
+|---|---|---|
+| Five real pull requests, one per change, each get the right comment | Passed, 5 of 5, 3 to 3.5 minutes each on GitHub | [pull requests](https://github.com/siddanthosalli99/Stuntman/pulls), [copies](docs/evidence/phase-3/github/comments.md) |
+| A pull request from a fork works without any secret | **Not tested yet** | |
+
+Also run:
+- The [isolation test](docs/evidence/phase-3/github/isolation.txt) passes on GitHub's runner with Docker 28.0.4. It runs on every push.
+- The engine changed, so the Phase 2 tests ran again: [15 of 15 verdicts](docs/evidence/phase-3/five-changes/results.txt) and [30 of 30 kills](docs/evidence/phase-3/kill/results.txt). After those runs the engine changed once more, to name an AWS provider version that we never compared. Three single rehearsals ran after that.
+- [Another provider version](docs/evidence/phase-3/provider-6.70.0/report.json) works, and the report says that we only compared 6.75.0.
+- A second run updates the same comment.
+- A [report full of hostile text](docs/evidence/phase-3/github/hostile-report.md) from a test pull request did no harm.
+
+**Check it yourself:** open [example 3](https://github.com/siddanthosalli99/Stuntman/pull/3), read the comment and open "Full report" (GitHub asks you to sign in).
 
 ## Phase 2: The rehearsal engine
 | "Done when" | Result | Evidence |
@@ -56,7 +65,14 @@ The five changes ran with an earlier commit than the kill test. The only change 
 - Phase 2: a slow permission change is listed as a gap, but does not change the verdict. Phase 5 should show if that is right.
 - Phase 2: the Phase 1 scripts stay until Phase 5, because the real-AWS runs use them.
 
+- Phase 3: two workflow files, not one. Only `workflow_run` can comment on a pull request from a fork without giving its code a token that can write.
+- Phase 3: the Action installs from its own checkout and not from an image, so code, images and coverage list can't drift apart.
+- Phase 3: `Needs attention` gives a warning, and the check stays green. `Failed` and `Could not rehearse` turn it red.
+- Phase 3: the comment job makes the HTML itself. It never publishes HTML from a pull request.
+
 ## Problems and fixes
+- **A faked report could say `Passed` although its own data said that the apply stopped.** The comment job now works out the verdict again and rejects a report that doesn't fit. A consistent fake is still possible, so the comment is advice and Phase 4 must not trust it.
+- **"Matched real AWS" was shown for provider versions that we never compared.** The report now names the version.
 - **The first engine run never ended.** The data check read the app's own queue, which live traffic kept filling. Queues that a Lambda function reads are now skipped, and the report says so.
 - **A crashed Terraform container would have looked like a failed change.** The engine now watches all three of its containers.
 - **Bucket creation failed** (`lookup 000000000000.floci`): the provider calls S3 Control at `<account>.<endpoint host>`. Added that name as a network alias.
@@ -68,5 +84,4 @@ The five changes ran with an earlier commit than the kill test. The only change 
 
 ## To remember
 - The `test` key skips all permission checks. Only Terraform may use it.
-- Phase 3: the engine only knows the AWS provider 6.75.0 and runs only from a checkout. Strangers will need other providers, and a packaged version.
-- Phase 3: check that the GitHub runner's Docker supports the `isolated` gateway mode.
+- Phase 4: the gate must make its own rehearsal on the main branch. A pull request can fake its report.

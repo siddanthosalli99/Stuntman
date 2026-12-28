@@ -4,7 +4,45 @@ A rehearsal for Terraform changes: perform the change on a stand-in for AWS, sho
 
 **Status: early and unproven.** In a first test, the rehearsal matched real AWS for four of five Terraform changes. For the fifth it said that it could not know, which was right. That is one small stack and one AWS run per change. See [the test](docs/five-change-test.md). See [PROGRESS.md](PROGRESS.md).
 
-## Try it
+## Add it to your repo
+
+Each pull request gets one comment, updated after every push. [These five](https://github.com/siddanthosalli99/Stuntman/pulls) show what it looks like. There is no release yet, so replace `COMMIT` by the newest commit of this repo.
+
+`.github/workflows/stuntman.yml` rehearses the change. It has no secrets and can't write anything:
+
+```yaml
+name: Stuntman
+on: pull_request
+permissions: {contents: read}
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 2, persist-credentials: false}
+      - uses: siddanthosalli99/Stuntman@COMMIT
+```
+
+`.github/workflows/stuntman-comment.yml` posts the comment. It must be on your main branch first, and it never runs the pull request's code:
+
+```yaml
+name: Stuntman comment
+on:
+  workflow_run: {workflows: [Stuntman], types: [completed]}
+permissions: {actions: read, pull-requests: write}
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: siddanthosalli99/Stuntman/comment@COMMIT
+```
+
+Tell it about your code in a `stuntman.yaml` in the top folder, like [this one](stuntman.yaml). The check turns red for `Failed` and `Could not rehearse`. `Needs attention` only gives a warning.
+
+**The comment is advice, not a lock.** Someone who can open a pull request can also change the workflow in it and fake a report. Look at changes in `.github/` yourself.
+
+## Try it on a laptop
 
 Needs Linux on x86, Docker 28 or later, `make`, `jq` and Python 3.14.
 
