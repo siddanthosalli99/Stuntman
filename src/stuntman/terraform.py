@@ -3,10 +3,12 @@
 import hashlib
 import io
 import json
+import os
 import re
 import shlex
 import subprocess
 import tarfile
+import tempfile
 import zipfile
 from datetime import datetime
 from pathlib import Path, PurePosixPath
@@ -14,8 +16,8 @@ from typing import Any
 
 import hcl2
 
-from .config import Config
-from .emulator import ACCOUNT, Emulator
+from .config import FILE, Config, parse
+from .emulator import ACCOUNT, ROOT, Emulator, image
 from .errors import CouldNotRehearse
 from .report import ApplyStep
 
@@ -44,6 +46,11 @@ def commit(repo: Path, ref: str) -> str:
         return git(repo, "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").decode().strip()
     except CouldNotRehearse as error:
         raise CouldNotRehearse(f"{ref} is not a commit, branch or tag in {repo}") from error
+
+
+def read_config(repo: Path, sha: str) -> Config:
+    listed = git(repo, "ls-tree", "--name-only", sha, "--", FILE)
+    return parse(git(repo, "show", f"{sha}:{FILE}").decode() if listed else "")
 
 
 class Version:
@@ -98,6 +105,39 @@ class Version:
             for member, data in self.members:
                 archive.addfile(member, io.BytesIO(data) if member.isfile() else None)
         return out.getvalue()
+
+
+def download_providers(version: Version) -> None:
+    """Get the providers that this version needs. Only here has Terraform internet, and here it runs no provider."""
+    cache = ROOT / ".cache"
+    cache.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cache) as folder:
+        work = Path(folder)
+        code = shlex.quote(f"src/{version.folder}")
+        script = (
+            f"mkdir src out && tar -x -C src && cd {code} && terraform get -no-color >&2 && "
+            "terraform providers mirror -platform=linux_amd64 /work/out"
+        )
+        done = subprocess.run(
+            ["docker", "run", "--rm", "-i", "--user", f"{os.getuid()}:{os.getgid()}", "--cap-drop", "ALL",
+             "--security-opt", "no-new-privileges:true", "-v", f"{work}:/work", "-w", "/work", "-e", "HOME=/work",
+             "-e", "CHECKPOINT_DISABLE=1", "--entrypoint", "sh", image("hashicorp/terraform"), "-c", script],
+            input=version.tar(), capture_output=True, timeout=900,
+        )  # fmt: skip
+        if done.returncode:
+            raise CouldNotRehearse(f"the providers could not be downloaded: {'; '.join(errors(done))}")
+        for packed in (work / "out").rglob("*.zip"):
+            number, platform = packed.stem.split("_", 1)[1].split("_", 1)
+            target = cache / "providers" / packed.parent.relative_to(work / "out") / number / platform
+            if target.is_dir():
+                continue
+            unpacked = work / "unpacked" / packed.stem
+            with zipfile.ZipFile(packed) as archive:
+                archive.extractall(unpacked)  # noqa: S202 - zipfile never writes outside the folder
+            for file in unpacked.iterdir():
+                file.chmod(0o755)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            unpacked.rename(target)
 
 
 def safety_files(code: dict[str, bytes]) -> dict[str, Any]:

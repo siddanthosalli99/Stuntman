@@ -65,6 +65,34 @@ class Report(BaseModel):
     traffic: list[tuple[float, bool]] = []  # When each request was sent, and if the answer was right.
 
 
+Cell = tuple[bool | None, str]
+
+
+def rows(report: Report) -> list[tuple[str, str, list[Cell]]]:
+    """What was checked, for the page and the comment: a name, a resource, and one result per check."""
+    both = [c for c in (report.after_change, report.after_going_back) if c]
+    if not both:
+        return []
+
+    def requests(r: Requests | None) -> Cell:
+        return (not r.failed, f"{r.failed} of {r.sent} failed") if r else (None, "Not checked")
+
+    def new(r: NewRequest | None) -> Cell:
+        return (r.ok, "Worked" if r.ok else f"Failed (answer: {r.status})") if r else (None, "Not checked")
+
+    found: list[tuple[str, str, list[Cell]]] = [
+        ("Terraform apply", "", [(not c.apply_errors, "Stopped" if c.apply_errors else "Finished") for c in both]),
+        ("Requests during the apply and just after", "", [requests(c.requests_during) for c in both]),
+        ("Requests in the last seconds", "", [requests(c.requests_at_the_end) for c in both]),
+        ("One new request, up to its data", "", [new(c.new_request) for c in both]),
+    ]
+    for address, seeded in report.seeded.items():
+        lost = [c.lost.get(address, 0) for c in both]
+        cells: list[Cell] = [(not n, f"{n} of {seeded} lost" if n else f"All {seeded} kept") for n in lost]
+        found.append(("Test records in", address, cells))
+    return found
+
+
 def summary(report: Report) -> str:
     lines = [f"{report.verdict.upper()}", *(f"  - {reason}" for reason in report.reasons)]
     if report.changes:

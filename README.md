@@ -6,7 +6,7 @@ A rehearsal for Terraform changes: perform the change on a stand-in for AWS, sho
 
 ## Try it
 
-Needs Linux on x86, Docker 28 or later, Terraform 1.16.1, `make`, `jq`, `unzip` and Python 3.14.
+Needs Linux on x86, Docker 28 or later, `make`, `jq` and Python 3.14.
 
 ```bash
 make install    # Python packages, in .venv
@@ -15,7 +15,7 @@ scenarios/make_repo.sh /tmp/orders    # a small example repo, with one branch pe
 .venv/bin/stuntman rehearse --repo /tmp/orders --base main --head 2-table-key    # about 2 minutes
 ```
 
-This change looks harmless in a pull request, and it deletes every row in the table. The settings are in [`stuntman.yaml`](examples/orders/stuntman.yaml), and [how it works](docs/architecture.md) has the steps and the limits.
+This change looks harmless in a pull request, and it deletes every row in the table. The settings are in [`stuntman.yaml`](stuntman.yaml), and [how it works](docs/architecture.md) has the steps and the limits.
 
 `make unit` checks the code in seconds. `make up`, `make test` and `make down` check the emulator and the isolation.
 

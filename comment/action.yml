@@ -1,0 +1,63 @@
+name: Stuntman comment
+description: Post the report of a rehearsal on its pull request. Runs after the rehearsal, and never runs the pull request's code.
+author: siddanthosalli99
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.14"
+
+    - name: Install Stuntman
+      shell: bash
+      run: make -C "$GITHUB_ACTION_PATH/.." install
+
+    - name: Get the report
+      continue-on-error: true # Without a report the comment says "Could not rehearse".
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: stuntman-report
+        path: ${{ runner.temp }}/stuntman
+        run-id: ${{ github.event.workflow_run.id }}
+        github-token: ${{ github.token }}
+
+    - name: Check it and make the page and the comment
+      shell: bash
+      env:
+        OUT: ${{ runner.temp }}/stuntman
+      run: '"$GITHUB_ACTION_PATH/../.venv/bin/stuntman" render "$OUT"'
+
+    - name: Publish the page
+      id: page
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        path: ${{ runner.temp }}/stuntman/report.html
+        archive: false # So that it opens in the browser.
+
+    - name: Write the comment, or update the one from before
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+        BRANCH: ${{ github.event.workflow_run.head_branch }}
+        SHA: ${{ github.event.workflow_run.head_sha }}
+        RUN: ${{ github.event.workflow_run.html_url }}
+        PAGE: ${{ steps.page.outputs.artifact-url }}
+        TEXT: ${{ runner.temp }}/stuntman/comment.md
+      run: |
+        # The number comes from GitHub and never from the report, or a pull request could comment on another one.
+        # shortcut: one branch with two open pull requests gets one comment, compare the base too if that matters.
+        number=$(gh api -X GET "repos/$REPO/pulls" -f state=open -f head="$OWNER:$BRANCH" \
+          --jq 'map(select(.head.sha == env.SHA))[0].number // empty')
+        if [ -z "$number" ]; then echo "No open pull request ends at $SHA any more."; exit 0; fi
+        body="$RUNNER_TEMP/body.md"
+        { echo "<!-- stuntman -->"; cat "$TEXT"; echo; echo "[Full report]($PAGE) · [Run]($RUN) · commit ${SHA:0:7}"; } >"$body"
+        old=$(gh api --paginate "repos/$REPO/issues/$number/comments" --jq '.[]
+          | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- stuntman -->"))) | .id' | tail -n 1)
+        if [ -n "$old" ]; then
+          gh api -X PATCH "repos/$REPO/issues/comments/$old" -F body=@"$body" --jq .html_url
+        else
+          gh api "repos/$REPO/issues/$number/comments" -F body=@"$body" --jq .html_url
+        fi

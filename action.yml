@@ -1,0 +1,50 @@
+name: Stuntman for Terraform
+description: Rehearse a pull request's Terraform change on a stand-in for AWS, under traffic, and report what happened.
+author: siddanthosalli99
+branding: {icon: play-circle, color: red}
+
+inputs:
+  base:
+    description: The version that runs now. The default is the target branch of the pull request.
+    default: HEAD^1
+  head:
+    description: The version to try. The default is the pull request merged into its target branch.
+    default: HEAD
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.14"
+
+    - name: Install Stuntman and download its images
+      shell: bash
+      run: make -C "$GITHUB_ACTION_PATH" install images
+
+    - name: Rehearse
+      shell: bash
+      env:
+        BASE: ${{ inputs.base }}
+        HEAD: ${{ inputs.head }}
+        OUT: ${{ runner.temp }}/stuntman
+      run: |
+        stuntman="$GITHUB_ACTION_PATH/.venv/bin/stuntman"
+        # If this fails, the rehearsal below says that it could not rehearse, and why.
+        "$stuntman" prepare --base "$BASE" --head "$HEAD" || true
+        code=0
+        "$stuntman" rehearse --base "$BASE" --head "$HEAD" --out "$OUT" || code=$?
+        "$stuntman" render "$OUT"
+        cat "$OUT/comment.md" >>"$GITHUB_STEP_SUMMARY"
+        # "Needs attention" asks a person to look. It does not block by itself.
+        if [ "$code" = 3 ]; then echo "::warning::Stuntman: needs attention"; exit 0; fi
+        exit "$code"
+
+    - name: Keep the report
+      if: always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: stuntman-report
+        # Only this file: the logs next to it can contain secrets.
+        path: ${{ runner.temp }}/stuntman/report.json
+        if-no-files-found: warn

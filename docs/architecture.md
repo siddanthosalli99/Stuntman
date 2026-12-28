@@ -43,7 +43,7 @@ Git commits --(in memory)--> Terraform container --> Floci (AWS emulator) --> ap
 
 ## Limits today
 
-- Linux and x86 only, run from a checkout of this repo, after `make prepare`.
+- Linux and x86 only, run from a checkout of this repo, after `stuntman prepare`.
 - Only the AWS provider, version 6.75.0. Code that needs another provider, or a module from the internet, gives `Could not rehearse`.
 - Queues that a Lambda function reads, and queues with a dead-letter queue, are not checked for lost messages.
 - The app is reached through one URL. Without `traffic` in `stuntman.yaml` the best possible verdict is `Needs attention`.

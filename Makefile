@@ -1,8 +1,7 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help install prepare up down smoke isolation emulator test unit
+.PHONY: help install images prepare up down smoke isolation emulator test unit
 
-PROVIDER := registry.terraform.io/hashicorp/aws/6.75.0/linux_amd64
 IMAGES := $(shell grep -oE '[a-z./]+/[a-z]+:[0-9.]+@sha256:[0-9a-f]{64}' compose.yaml)
 
 help: ## Show the commands
@@ -19,14 +18,11 @@ unit: ## Check the Python code: style, types and rules (seconds, no Docker)
 	.venv/bin/mypy
 	.venv/bin/pytest -q
 
-prepare: ## Download the pinned images and the AWS provider (needs internet)
+images: ## Download the pinned images (needs internet)
 	@printf '%s\n' $(IMAGES) | xargs -P 3 -I{} sh -c 'docker image inspect {} >/dev/null 2>&1 || docker pull -q {}'
-	@test -d .cache/providers/$(PROVIDER) || { \
-	  set -e; mkdir -p .cache/zip; \
-	  (cd tests/smoke && terraform providers mirror -platform=linux_amd64 ../../.cache/zip); \
-	  unzip -q -o .cache/zip/registry.terraform.io/hashicorp/aws/*_6.75.0_linux_amd64.zip -d .cache/unpacked; \
-	  mkdir -p .cache/providers/$(dir $(PROVIDER)); \
-	  mv .cache/unpacked .cache/providers/$(PROVIDER); }
+
+prepare: images ## Also download the AWS provider (after `make install`)
+	.venv/bin/stuntman prepare
 
 up: prepare ## Start a clean emulator
 	docker compose up -d --wait floci

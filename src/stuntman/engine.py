@@ -11,12 +11,11 @@ from pathlib import Path
 from types import FrameType
 from typing import IO, Any
 
-from . import config as settings
 from .emulator import ACCOUNT, Emulator, image
 from .errors import CouldNotRehearse
 from .page import page
 from .report import Check, NewRequest, Report, Requests
-from .terraform import Terraform, Version, changes, commit, git, moves
+from .terraform import Terraform, Version, changes, commit, moves, read_config
 from .verdict import cover, decide, load_coverage
 
 SETTLE = 20  # Seconds of traffic after each apply before judging.
@@ -138,9 +137,7 @@ class Rehearsal:
         coverage = load_coverage()
         base, head = (commit(self.repo, ref) for ref in self.refs)
         self.report.base, self.report.head = base, head
-        listed = git(self.repo, "ls-tree", "--name-only", head, "--", settings.FILE)
-        text = git(self.repo, "show", f"{head}:{settings.FILE}").decode() if listed else ""
-        self.config = settings.parse(text)
+        self.config = read_config(self.repo, head)
         old, new = Version(self.repo, base, self.config), Version(self.repo, head, self.config)
         if not new.code:
             raise CouldNotRehearse(f"there is no Terraform code in {self.config.terraform} at {self.refs[1]}")

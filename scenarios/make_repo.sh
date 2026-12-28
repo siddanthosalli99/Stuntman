@@ -7,7 +7,7 @@ mkdir -p "$1/infra"; cd "$1"
 git init -q -b main
 git config user.name stuntman; git config user.email stuntman@example.com; git config commit.gpgsign false
 cp "$root"/examples/orders/{*.tf,app.py,.terraform.lock.hcl} infra/
-cp "$root/examples/orders/stuntman.yaml" .
+sed "s|^terraform: .*|terraform: infra|" "$root/stuntman.yaml" >stuntman.yaml
 git add -A; git commit -qm "The orders stack"
 for change in "$root"/scenarios/[0-9]-*/; do
   git switch -qc "$(basename "$change")" main

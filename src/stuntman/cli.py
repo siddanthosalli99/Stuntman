@@ -6,8 +6,12 @@ from typing import Annotated
 
 import typer
 
+from .comment import comment
 from .engine import Rehearsal
-from .report import summary
+from .errors import CouldNotRehearse
+from .page import page
+from .report import Report, summary
+from .terraform import Version, commit, download_providers, read_config
 
 EXIT = {
     "Passed": 0,
@@ -16,12 +20,51 @@ EXIT = {
     "Could not rehearse": 5,
 }  # 1 and 2 mean a crash or a wrong option.
 
+LARGEST = 1_000_000  # Bytes of a report.json that we did not make ourselves.
+
 app = typer.Typer(add_completion=False, pretty_exceptions_enable=False)
 
 
 @app.callback()
 def main() -> None:
     """Rehearse a Terraform change on a stand-in for AWS."""
+
+
+@app.command()
+def prepare(
+    base: Annotated[str, typer.Option(help="The version that runs now, as a Git ref")] = "HEAD",
+    head: Annotated[str, typer.Option(help="The version to try")] = "HEAD",
+    repo: Annotated[Path, typer.Option(help="The Git repo")] = Path("."),
+) -> None:
+    """Download the Terraform providers that both versions need. A rehearsal itself has no internet."""
+    try:
+        shas = [commit(repo, ref) for ref in (base, head)]
+        settings = read_config(repo, shas[1])
+        versions = [v for v in (Version(repo, sha, settings) for sha in dict.fromkeys(shas)) if v.code]
+        if not versions:
+            raise CouldNotRehearse(f"there is no Terraform code in {settings.terraform}")
+        for version in versions:
+            download_providers(version)
+    except CouldNotRehearse as error:
+        print(f"Could not prepare: {error}", file=sys.stderr)
+        raise typer.Exit(1) from error
+
+
+@app.command()
+def render(folder: Annotated[Path, typer.Argument(help="Folder with report.json")]) -> None:
+    """Make report.html and comment.md again from report.json. The file can come from anyone."""
+    try:
+        file = folder / "report.json"
+        if file.stat().st_size > LARGEST:
+            raise ValueError("too large")
+        report = Report.model_validate_json(file.read_bytes())
+        html, text = page(report), comment(report)
+    except OSError, ValueError, ArithmeticError:
+        report = Report(reasons=["the rehearsal left no report, or a damaged one"])
+        html, text = page(report), comment(report)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "report.html").write_text(html)
+    (folder / "comment.md").write_text(text)
 
 
 @app.command()
