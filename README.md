@@ -6,6 +6,10 @@ A rehearsal for Terraform changes. `terraform plan` says what Terraform intends 
 
 This change added a sort key to a table. The apply finished, no request failed, and all data was gone. **[Open the full report](https://siddanthosalli99.github.io/Stuntman/)** (a recorded run), or read the comments on [five example pull requests](https://github.com/siddanthosalli99/Stuntman/pulls).
 
+<a href="https://youtu.be/gQKtwWROBYA"><img src="docs/video.png" width="640" alt="Watch the Stuntman video on YouTube"></a>
+
+**[▶ Watch the video](https://youtu.be/gQKtwWROBYA)**: a real rehearsal of a change that applies cleanly and loses all the data, then recorded results: the report on the pull request and the gate to real AWS. No voice, only captions.
+
 ## What it does
 
 1. Builds the **current** version of your code on a local AWS emulator, writes test records and starts traffic.
