@@ -1,0 +1,77 @@
+Initializing the backend...
+
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.75.0
+
+Terraform has been successfully initialized!
+aws_cloudwatch_log_group.worker: Refreshing state... [id=/aws/lambda/stuntman-orders-a1d1f1bf-worker]
+aws_cloudwatch_log_group.api: Refreshing state... [id=/aws/lambda/stuntman-orders-a1d1f1bf-api]
+aws_iam_role.api: Refreshing state... [id=stuntman-orders-a1d1f1bf-api]
+aws_iam_role.worker: Refreshing state... [id=stuntman-orders-a1d1f1bf-worker]
+aws_vpc.main: Refreshing state... [id=vpc-00f0c9848156d2005]
+aws_sqs_queue.orders: Refreshing state... [id=https://sqs.ap-south-1.amazonaws.com/<account>/stuntman-orders-a1d1f1bf]
+aws_dynamodb_table.orders: Refreshing state... [id=stuntman-orders-a1d1f1bf]
+aws_s3_bucket.receipts: Refreshing state... [id=stuntman-orders-a1d1f1bf-receipts]
+aws_security_group.app: Refreshing state... [id=sg-02b28b16b4ea2588e]
+aws_subnet.main: Refreshing state... [id=subnet-0a78eeb8005b12594]
+aws_network_interface.app: Refreshing state... [id=eni-0c44afc9c0af289a7]
+aws_iam_role_policy.api: Refreshing state... [id=stuntman-orders-a1d1f1bf-api:app]
+aws_iam_role_policy.worker: Refreshing state... [id=stuntman-orders-a1d1f1bf-worker:app]
+aws_lambda_function.api: Refreshing state... [id=stuntman-orders-a1d1f1bf-api]
+aws_lambda_function.worker: Refreshing state... [id=stuntman-orders-a1d1f1bf-worker]
+aws_lambda_function_url.api: Refreshing state... [id=stuntman-orders-a1d1f1bf-api]
+aws_lambda_event_source_mapping.worker: Refreshing state... [id=8a279a1d-7785-4155-903f-94c7f3a842dd]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_network_interface.app will be updated in-place
+  ~ resource "aws_network_interface" "app" {
+        id                        = "eni-0c44afc9c0af289a7"
+      ~ security_groups           = [
+          - "sg-02b28b16b4ea2588e",
+        ] -> (known after apply)
+        tags                      = {
+            "Name" = "stuntman-orders-a1d1f1bf"
+        }
+        # (24 unchanged attributes hidden)
+    }
+
+  # aws_security_group.app must be replaced
+-/+ resource "aws_security_group" "app" {
+      ~ arn                    = "arn:aws:ec2:ap-south-1:<account>:security-group/sg-02b28b16b4ea2588e" -> (known after apply)
+      ~ description            = "Orders" -> "Orders service" # forces replacement
+      ~ egress                 = [] -> (known after apply)
+      ~ id                     = "sg-02b28b16b4ea2588e" -> (known after apply)
+      ~ ingress                = [] -> (known after apply)
+        name                   = "stuntman-orders-a1d1f1bf"
+      + name_prefix            = (known after apply)
+      ~ owner_id               = "<account>" -> (known after apply)
+        tags                   = {
+            "Name" = "stuntman-orders-a1d1f1bf"
+        }
+        # (4 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+Plan: 1 to add, 1 to change, 1 to destroy.
+Terraform 1.16.1
+aws_security_group.app: Plan to replace
+aws_network_interface.app: Plan to update
+aws_security_group.app: Destroying... [id=sg-02b28b16b4ea2588e]
+aws_security_group.app: Still destroying... [10s elapsed]
+aws_security_group.app: Still destroying... [20s elapsed]
+aws_security_group.app: Still destroying... [30s elapsed]
+aws_security_group.app: Still destroying... [40s elapsed]
+aws_security_group.app: Still destroying... [50s elapsed]
+aws_security_group.app: Still destroying... [1m0s elapsed]
+aws_security_group.app: Still destroying... [1m10s elapsed]
+aws_security_group.app: Still destroying... [1m20s elapsed]
+aws_security_group.app: Destruction errored after 1m20s
+Error: deleting Security Group (sg-02b28b16b4ea2588e): operation error EC2: DeleteSecurityGroup, https response error StatusCode: 400, RequestID: 41ac7f5c-26ed-4d4b-a4f0-d4b7ac8783a1, api error DependencyViolation: resource sg-02b28b16b4ea2588e has a dependent object

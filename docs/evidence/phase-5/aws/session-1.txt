@@ -1,0 +1,30 @@
+=== 20-new-variable 18:40:55
+20-new-variable: Passed | 
+nothing left
+=== 14-reserved-concurrency 18:49:51
+14-reserved-concurrency: Failed | the apply stopped: Error: setting Lambda Function (stuntman-orders-2978d864-api) concurrency: operation error Lambda: PutFunctionConcurrency, https response error StatusCode: 400, InvalidParameterValueException: Specified ReservedConcurrentExecutions for function decreases account's UnreservedConcurrentExecution below its minimum value of [10].
+nothing left
+=== 17-unknown-principal 18:58:19
+17-unknown-principal: Failed | the apply stopped: Error: putting S3 Bucket (stuntman-orders-6e1a082c-receipts) Policy: operation error S3: PutBucketPolicy, https response error StatusCode: 400, api error MalformedPolicy: Invalid principal in policy
+nothing left
+=== 18-log-retention 19:10:15
+18-log-retention: Passed | 
+nothing left
+=== 19-long-polling 19:18:19
+19-long-polling: Passed | 
+nothing left
+=== 8-moved-table 19:27:53
+8-moved-table: Needs attention | going back didn't work | going back lost data in aws_dynamodb_table.orders
+nothing left
+=== 12-security-group 19:37:03
+12-security-group: Failed | the apply stopped: Error: deleting Security Group (sg-02b28b16b4ea2588e): operation error EC2: DeleteSecurityGroup, https response error StatusCode: 400, api error DependencyViolation: resource sg-02b28b16b4ea2588e has a dependent object
+nothing left
+=== 10-worker-permission 19:47:24
+10-worker-permission: Failed | the app is broken after the change
+nothing left
+=== 7-queue-name 20:06:25
+7-queue-name: Needs attention | 163 requests failed during the change
+nothing left
+=== 9-rename-without-moved 20:29:17
+9-rename-without-moved: Failed | the apply stopped: Error: creating AWS DynamoDB Table (stuntman-orders-162ff67a): operation error DynamoDB: CreateTable, https response error StatusCode: 400, ResourceInUseException: Table already exists: stuntman-orders-162ff67a | data was lost: 40 of 40 test records in aws_dynamodb_table.orders | the app is broken after the change
+nothing left
