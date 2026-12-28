@@ -14,6 +14,7 @@ from stuntman.cli import LARGEST, app
 from stuntman.comment import comment, plain
 from stuntman.emulator import ROOT, image
 from stuntman.errors import CouldNotRehearse
+from stuntman.gate import explain, gate
 from stuntman.page import page
 from stuntman.report import ApplyStep, Change, Check, NewRequest, Report, Requests
 from stuntman.terraform import Version, apply_steps, changes, readable, safety_files
@@ -248,3 +249,103 @@ def test_a_report_that_contradicts_itself_is_not_shown(tmp_path):
 
 def test_image_is_pinned():
     assert re.fullmatch(r"floci/floci:[\d.]+@sha256:[0-9a-f]{64}", image())
+
+
+# --- the gate ---
+
+COMMIT = "a" * 40
+
+
+def real_plan(*wanted, **more):
+    found = []
+    for address, kind, actions, after in wanted:
+        before = {"memory_size": 1, "timeout": 1} if "create" not in actions else None
+        found.append({"address": address, "type": kind, "mode": "managed",
+                      "change": {"actions": actions, "before": before, "after": after}})  # fmt: skip
+    return {"complete": True, "resource_changes": found} | more
+
+
+MEMORY = ("f", "aws_lambda_function", ["update"], {"memory_size": 2, "timeout": 1})
+
+
+def rehearsed(plan, verdict="Passed", **more):
+    done = [cover(c, COVERAGE, set()) for c in changes(plan)]
+    return Report(**{"verdict": verdict, "reasons": ["why"], "head": COMMIT, "changes": done} | more)
+
+
+def test_gate_lets_only_the_rehearsed_plan_through():
+    plan = real_plan(MEMORY)
+    assert gate(rehearsed(plan), plan, COMMIT).allowed
+    assert not gate(rehearsed(plan), plan, COMMIT).needs_reason
+    both = real_plan(MEMORY, ("t", "aws_sqs_queue", ["create"], {}))
+    more = real_plan(("f", "aws_lambda_function", ["update"], {"memory_size": 2, "timeout": 2}))
+    for rehearsal, real, message in (
+        (plan, both, "not rehearsed, but in the real plan: create t"),
+        (both, plan, "rehearsed, but not in the real plan: create t"),
+        (plan, more, "not rehearsed, but in the real plan: update f (memory_size, timeout)"),
+        (plan, None, "there is no real plan"),
+        (plan, plan | {"complete": False}, "not complete"),
+        (plan, plan | {"errored": True}, "not complete"),
+        (plan, plan | {"action_invocations": [{}]}, "Terraform actions"),
+    ):
+        decision = gate(rehearsed(rehearsal), real, COMMIT)
+        assert not decision.allowed and any(message in b for b in decision.blocked), message
+
+
+def test_gate_needs_a_good_rehearsal_of_this_commit():
+    plan = real_plan(MEMORY)
+    assert "no rehearsal" in gate(None, plan, COMMIT).blocked[0]
+    assert "no rehearsal" in gate(rehearsed(plan, head="b" * 40), plan, COMMIT).blocked[0]
+    assert "no rehearsal" in gate(Report(), plan, COMMIT).blocked[0]
+    for bad in ("Failed", "Could not rehearse"):
+        assert not gate(rehearsed(plan, bad), plan, COMMIT).allowed
+    unsure = gate(rehearsed(plan, "Needs attention"), plan, COMMIT)
+    assert unsure.allowed and unsure.needs_reason and unsure.open_questions == ["why"]
+
+
+def test_gate_accepts_noise_in_the_rehearsal_only():
+    plan = real_plan(MEMORY)
+    report = rehearsed(real_plan(MEMORY, ("n", "aws_sqs_queue", ["update"], {"memory_size": 9})))
+    assert not gate(report, plan, COMMIT).allowed
+    report.changes[1].noise = True
+    assert gate(report, plan, COMMIT).allowed
+
+
+@pytest.mark.parametrize(
+    ("answer", "message"),
+    [(404, None), (403, "taken"), (200, "taken"), (301, "taken"), (503, "answer 503"), (OSError(), "OSError")],
+)
+def test_gate_asks_if_a_bucket_name_is_free(monkeypatch, answer, message):
+    def status(name):
+        assert name == "mine"
+        if isinstance(answer, OSError):
+            raise answer
+        return answer
+
+    monkeypatch.setattr("stuntman.gate.bucket_status", status)
+    plan = real_plan(("b", "aws_s3_bucket", ["create"], {"bucket": "mine"}))
+    blocked = gate(rehearsed(plan), plan, COMMIT).blocked
+    assert (message in blocked[0]) if message else not blocked
+    unknown = real_plan(("b", "aws_s3_bucket", ["create"], {}))
+    assert "not known" in gate(rehearsed(unknown), unknown, COMMIT).blocked[0]
+
+
+def test_gate_page_shows_every_action():
+    plan = real_plan(*((f"q{n}", "aws_sqs_queue", ["create"], {}) for n in range(50)))
+    assert explain(gate(rehearsed(plan), plan, COMMIT)).count("- create q") == 50
+
+
+def test_gate_command_blocks_when_files_are_missing(tmp_path):
+    def run():
+        files = ["--report", tmp_path / "report.json", "--plan", tmp_path / "plan.json", "--out", tmp_path / "out"]
+        return CliRunner().invoke(app, ["gate", "--commit", COMMIT, *map(str, files)]).exit_code
+
+    assert run() == 4
+    good = Report(head=COMMIT, after_change=check(), after_going_back=check(), verdict="Passed")
+    (tmp_path / "report.json").write_text(good.model_dump_json())
+    assert run() == 4
+    secret = real_plan() | {"variables": {"token": {"value": "secret"}}}
+    (tmp_path / "plan.json").write_text(json.dumps(secret))
+    assert run() == 0
+    assert json.loads((tmp_path / "out/decision.json").read_text())["allowed"] is True
+    assert "secret" not in (tmp_path / "out/gate.md").read_text() + (tmp_path / "out/decision.json").read_text()

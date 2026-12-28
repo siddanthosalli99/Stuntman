@@ -18,13 +18,16 @@ def load_coverage() -> dict[str, Any]:
     return found
 
 
+def action_name(actions: list[str]) -> str:
+    return "replace" if set(actions) == {"create", "delete"} else "/".join(actions)
+
+
 def cover(found: dict[str, Any], coverage: dict[str, Any], noise: set[str]) -> Change:
     """How far the emulator can be trusted for one change. Unknown means not covered, and that is serious."""
-    actions = found["actions"]
-    action = "replace" if len(actions) == 2 else actions[0]
+    action = action_name(found["actions"])
     known = coverage.get(found["type"], {}).get(action)
-    change = Change(address=found["address"], type=found["type"], action=action, coverage="Not covered", why=NEVER,
-                    serious=True, noise=found["fingerprint"] in noise)  # fmt: skip
+    change = Change(address=found["address"], type=found["type"], action=action, attributes=found["attributes"],
+                    coverage="Not covered", why=NEVER, serious=True, noise=found["fingerprint"] in noise)  # fmt: skip
     if known is None:
         return change
     untested = [a for a in found["attributes"] if action == "update" and a not in known.get("compared", [])]

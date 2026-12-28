@@ -11,6 +11,7 @@ from pathlib import Path
 from types import FrameType
 from typing import IO, Any
 
+from .config import FILE
 from .emulator import ACCOUNT, Emulator, image
 from .errors import CouldNotRehearse
 from .page import page
@@ -33,8 +34,10 @@ class Interrupted(Exception):
 
 
 class Rehearsal:
-    def __init__(self, repo: Path, base: str, head: str, out: Path, say: Callable[[str], None]) -> None:
-        self.repo, self.refs, self.out, self.say = repo, (base, head), out, say
+    def __init__(
+        self, repo: Path, base: str, head: str, out: Path, say: Callable[[str], None], settings: str = FILE
+    ) -> None:
+        self.repo, self.refs, self.out, self.say, self.settings = repo, (base, head), out, say, settings
         self.report = Report(emulator=image())
         self.emulator: Emulator | None = None
         self.live: subprocess.Popen[bytes] | None = None
@@ -137,7 +140,7 @@ class Rehearsal:
         coverage = load_coverage()
         base, head = (commit(self.repo, ref) for ref in self.refs)
         self.report.base, self.report.head = base, head
-        self.config = read_config(self.repo, head)
+        self.config = read_config(self.repo, head, self.settings)
         old, new = Version(self.repo, base, self.config), Version(self.repo, head, self.config)
         if not new.code:
             raise CouldNotRehearse(f"there is no Terraform code in {self.config.terraform} at {self.refs[1]}")
