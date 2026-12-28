@@ -1,7 +1,7 @@
 # Progress
 
 ## Now
-**Phase 6, the launch: everything is done except the Marketplace** (29 December 2026). The `v0.1.0` release is a draft on GitHub, and I publish it myself. The video has a script and is not recorded.
+**Phase 6, the launch: everything is done except the Marketplace** (29 December 2026). The `v0.1.0` release is a draft on GitHub, and I publish it myself. The video is recorded (2 min 36 s, captions, no voice). I upload it myself, then the README gets the link.
 
 **On AWS now:** only the setup in `infra/aws` (sign-in, roles, state bucket) and AWS's own free backup of the deleted table, which expires on 1 February 2027. The live orders stack (14 resources) was removed on 28 December 2026 with `infra/aws/destroy-live.sh` ([removal](docs/evidence/phase-4/removal/destroy.txt), [what is left](docs/evidence/phase-4/removal/left.txt)). The next deploy is rehearsed as a first deploy.
 
