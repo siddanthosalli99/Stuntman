@@ -10,7 +10,8 @@ on:
       drill:
         description: Test the gate. A drill can never deploy.
         type: choice
-        options: ["", no-rehearsal, empty-state]
+        options: [none, no-rehearsal, empty-state]
+        default: none
 permissions: {contents: read}
 env:
   AWS_REGION: ap-south-1
@@ -114,7 +115,7 @@ jobs:
   deploy:
     needs: gate
     # A drill never gets here, and neither does a plan that the gate refused.
-    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.allowed == 'true' && !inputs.drill }}
+    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.allowed == 'true' && contains(fromJSON('["", "none"]'), inputs.drill || '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: production # Waits for the approval. Only then GitHub hands out the sign-in for the apply role.
