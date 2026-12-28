@@ -1,0 +1,10 @@
+IAM policy simulator on the two real roles, 28 December 2026 (read-only)
+
+apply dynamodb:DeleteTable    on the live table                       explicitDeny
+apply s3:DeleteBucket         on the live bucket                      explicitDeny
+apply iam:CreateRole          for the app, without the boundary       implicitDeny
+apply iam:PutRolePolicy       on itself (stuntman-ci-apply)           implicitDeny
+apply s3:GetObject            in the Self-Heal state bucket           implicitDeny
+plan  lambda:UpdateFunctionCode on the live API                       implicitDeny
+plan  s3:PutObject            on the live state                       implicitDeny
+plan  lambda:GetFunction      on the live API                         allowed

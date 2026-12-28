@@ -1,7 +1,26 @@
 # Progress
 
 ## Now
-**Phase 3, the GitHub Action and the report, is finished** (28 December 2026). **Next: Phase 4**, the gate to real AWS. It starts when I say so.
+**Phase 4, the gate to real AWS, is finished** (28 December 2026). **Next: Phase 5**, the trust test. It starts when I say so.
+
+**Still running on AWS:** the live orders stack (14 resources, no traffic). To remove it: `STATE_BUCKET=... infra/aws/destroy-live.sh`. That script has not run yet. The setup in `infra/aws` (sign-in, roles, state bucket) stays.
+
+## Phase 4: The gate to real AWS
+| "Done when" | Result | Evidence |
+|---|---|---|
+| A good change reaches AWS | Passed: the first deploy (14 resources) and a later change (2 updates). A real order reached the table both times | [first](docs/evidence/phase-4/gate/1-first-deploy.txt), [change](docs/evidence/phase-4/gate/6-good-change.txt) |
+| Blocked: a failed rehearsal | Passed. A removed permission was really merged and never reached AWS | [log](docs/evidence/phase-4/gate/4-failed-rehearsal.txt) |
+| Blocked: a commit without a rehearsal | Passed, as a drill | [log](docs/evidence/phase-4/gate/2-no-rehearsal.txt) |
+| Blocked: a real plan made with an empty state | Passed, as a drill. A drill can't deploy | [log](docs/evidence/phase-4/gate/3-empty-state.txt) |
+| Blocked: an old plan | Passed: approved, and still refused | [log](docs/evidence/phase-4/gate/7-old-plan.txt) |
+
+Also run:
+- [What the two roles may and may not do](docs/evidence/phase-4/setup/roles.txt), with AWS's policy simulator.
+- Changes 2 and 4 of the five [again](docs/evidence/phase-4/regression), because the engine changed a little. The other three did not run again.
+
+Not tested on GitHub: an approval without a reason when one is needed, a plan that was swapped, a re-run, and an apply that fails halfway. The code for them is there.
+
+**Check it yourself:** open [the refused old plan](https://github.com/siddanthosalli99/Stuntman/actions/runs/52233877031) and read the summary and the red step.
 
 ## Phase 3: GitHub Action and report
 | "Done when" | Result | Evidence |
@@ -70,7 +89,16 @@ The five changes ran with an earlier commit than the kill test. The only change 
 - Phase 3: `Needs attention` gives a warning, and the check stays green. `Failed` and `Could not rehearse` turn it red.
 - Phase 3: the comment job makes the HTML itself. It never publishes HTML from a pull request.
 
+- Phase 4: the gate compares actions, and for updates also the names of the attributes. Not values, because they always differ.
+- Phase 4: the base of a rehearsal is the last commit that GitHub records as deployed, not the commit before.
+- Phase 4: `live/` is a copy of the example, because Terraform allows no variable in `prevent_destroy`.
+- Phase 4: only `Needs attention` asks for a reason. The queue whose messages can't be checked is always listed, so it doesn't count.
+- Phase 4: no new budget alert. The account already has a zero-spend budget.
+
 ## Problems and fixes
+- **The approval page showed only 10 of 14 actions.** It used the short list of the pull request comment. Now it shows all.
+- **The state bucket's name is in the logs of the first two deploy runs.** It was a variable, and is now a secret. The bucket is private, so the name gives no access.
+- **A push went out with a failing style check,** because its output was shortened and hid the exit code. Fixed in the next commit.
 - **A faked report could say `Passed` although its own data said that the apply stopped.** The comment job now works out the verdict again and rejects a report that doesn't fit. A consistent fake is still possible, so the comment is advice and Phase 4 must not trust it.
 - **"Matched real AWS" was shown for provider versions that we never compared.** The report now names the version.
 - **The first engine run never ended.** The data check read the app's own queue, which live traffic kept filling. Queues that a Lambda function reads are now skipped, and the report says so.
@@ -86,4 +114,6 @@ The five changes ran with an earlier commit than the kill test. The only change 
 - The `test` key skips all permission checks. Only Terraform may use it.
 - Phase 6: decide about the image on GHCR. The Action does not need it, only people on a laptop would.
 - The fork `siddant-launchpad/Stuntman` was only for the fork test and can be deleted.
-- Phase 4: the gate must make its own rehearsal on the main branch. A pull request can fake its report.
+- The gate can check that a reason exists, not that it is good. The first deploy says "approved production".
+- An AWS account can have GitHub as identity provider only once. If Self-Heal needs it later, it must use the existing one.
+- The coverage list doesn't say yet that a new versioned bucket works on AWS, although the first deploy shows it. Phase 5 should add it.

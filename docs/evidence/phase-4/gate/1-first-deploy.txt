@@ -1,0 +1,86 @@
+https://github.com/siddanthosalli99/Stuntman/actions/runs/52231870244
+rehearse: success
+gate: success
+deploy: success
+
+--- gate
+### ✓ Gate: waiting for approval
+
+The real plan does exactly what was rehearsed.
+
+Rehearsal: **Needs attention** · commit c7c9174
+
+**Your approval needs a written reason**, because of this:
+
+- not covered: aws\_s3\_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns this name
+- not covered: aws\_s3\_bucket\_versioning.receipts: Stuntman has no test for this yet
+
+**The real plan**
+
+- create aws\_cloudwatch\_log\_group.api
+- create aws\_cloudwatch\_log\_group.worker
+- create aws\_dynamodb\_table.orders
+- create aws\_iam\_role.api
+- create aws\_iam\_role.worker
+- create aws\_iam\_role\_policy.api
+- create aws\_iam\_role\_policy.worker
+- create aws\_lambda\_event\_source\_mapping.worker
+- create aws\_lambda\_function.api
+- create aws\_lambda\_function.worker
+- create aws\_lambda\_function\_url.api
+- create aws\_s3\_bucket.receipts
+- create aws\_s3\_bucket\_versioning.receipts
+- create aws\_sqs\_queue.orders
+
+Audit record:
+{
+  "allowed": true,
+  "needs_reason": true,
+  "blocked": [],
+  "open_questions": [
+    "not covered: aws_s3_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns this name",
+    "not covered: aws_s3_bucket_versioning.receipts: Stuntman has no test for this yet"
+  ],
+  "verdict": "Needs attention",
+  "commit": "c7c9174fc07d4997a76808b617af859a9ad0ae9f",
+  "base": "548ccbcc11d2006f331cce05a180378ce10f0286",
+  "actions": [
+    "create aws_cloudwatch_log_group.api",
+    "create aws_cloudwatch_log_group.worker",
+    "create aws_dynamodb_table.orders",
+    "create aws_iam_role.api",
+    "create aws_iam_role.worker",
+    "create aws_iam_role_policy.api",
+    "create aws_iam_role_policy.worker",
+    "create aws_lambda_event_source_mapping.worker",
+    "create aws_lambda_function.api",
+    "create aws_lambda_function.worker",
+    "create aws_lambda_function_url.api",
+    "create aws_s3_bucket.receipts",
+    "create aws_s3_bucket_versioning.receipts",
+    "create aws_sqs_queue.orders"
+  ],
+  "step": "gate",
+  "at": "2026-12-28T05:31:21Z",
+  "started_by": "siddanthosalli99",
+  "drill": "",
+  "plan_sha256": "389b66648f85d00f5d921b1edabf2dcbd7326451b1d822aebaf63d7587c207cd",
+  "run": "https://github.com/siddanthosalli99/Stuntman/actions/runs/52231870244"
+}
+
+--- deploy
+Apply complete! Resources: 14 added, 0 changed, 0 destroyed.
+try 1: answer 202, saved: None
+try 2: answer 202, saved: check-52231870244-1
+Audit record:
+{
+  "step": "deploy",
+  "at": "2026-12-28T05:36:47Z",
+  "result": "applied, and the app works",
+  "commit": "c7c9174fc07d4997a76808b617af859a9ad0ae9f",
+  "plan_sha256": "389b66648f85d00f5d921b1edabf2dcbd7326451b1d822aebaf63d7587c207cd",
+  "approved_by": "siddanthosalli99",
+  "reason": "approved production",
+  "reason_needed": true,
+  "run": "https://github.com/siddanthosalli99/Stuntman/actions/runs/52231870244"
+}

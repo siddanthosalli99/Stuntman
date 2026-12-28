@@ -31,6 +31,38 @@ The first job runs code from the pull request, so it gets nothing worth stealing
 
 What is compared: the target branch (`HEAD^1`) and the pull request merged into it (`HEAD`), because that is what a merge would deploy.
 
+## From main to real AWS
+
+```
+merge --> rehearse again, on main        no access to AWS
+      --> make the real plan             role that can only read
+      --> gate: same actions? ---no----> blocked, with every reason
+      --> approval by a person           with a written reason if the rehearsal wasn't sure
+      --> apply exactly that plan        role that exists only for the approved environment
+      --> send one order through the app
+      --> audit record                   also for everything that was blocked
+```
+
+[`deploy.yml`](../.github/workflows/deploy.yml) deploys the [`live`](../live) stack. The gate blocks when:
+
+| Reason | How it is noticed |
+|---|---|
+| No rehearsal for this commit | The report is missing, damaged or names another commit |
+| The rehearsal says `Failed` or `Could not rehearse` | The verdict |
+| The real plan does something else than the rehearsed one | Action and address are compared, and for an update also which attributes change. More **or** less is a difference |
+| The real plan is missing or not complete | Terraform's own plan output |
+| A new S3 bucket name is taken | S3 is asked on real AWS, because the emulator can't know |
+| The state changed after the plan | Terraform refuses the old plan |
+| The approval has no reason, but needs one | GitHub's review history. The gate sees that there is a reason, not if it is a good one |
+
+- **The gate doesn't use the pull request's report.** A pull request can change its own workflow and fake one.
+- **The base is what runs on AWS, not the commit before.** If a merge was blocked, it never got there. GitHub's record of deployments says which commit was the last to succeed.
+- **The plan is not a GitHub artifact.** In a public repo anyone can download those, and a plan can hold secrets. It waits in the private bucket for a day. Its checksum goes through GitHub, so another plan can't take its place.
+- **Two locks on data.** `prevent_destroy` stops the plan, and the apply role may not delete the table or the bucket even if someone removes that line.
+- **The app's roles have a permissions boundary.** CI must create roles for the app. Without a limit it could create one that can do anything.
+
+If an apply fails halfway, the next real plan differs from the rehearsal, and the gate stays closed until a person has repaired it.
+
 ## The parts
 
 | File | Job |
@@ -43,6 +75,8 @@ What is compared: the target branch (`HEAD^1`) and the pull request merged into 
 | [`report.py`](../src/stuntman/report.py) | The JSON format (`"format": 1`) and the terminal summary |
 | [`page.py`](../src/stuntman/page.py) and [`comment.py`](../src/stuntman/comment.py) | The HTML report and the pull request comment |
 | [`action.yml`](../action.yml) and [`comment/action.yml`](../comment/action.yml) | The two halves of the GitHub Action |
+| [`gate.py`](../src/stuntman/gate.py) | Compares the real plan with the rehearsal |
+| [`infra/aws`](../infra/aws) | The two roles, the state bucket, and how to set them up |
 | [`config.py`](../src/stuntman/config.py) | `stuntman.yaml` |
 
 ## Decisions
@@ -65,4 +99,6 @@ What is compared: the target branch (`HEAD^1`) and the pull request merged into 
 - Other versions of the AWS provider work, but the coverage list was made with 6.75.0.
 - Queues that a Lambda function reads, and queues with a dead-letter queue, are not checked for lost messages.
 - The app is reached through one URL. Without `traffic` in `stuntman.yaml` the best possible verdict is `Needs attention`.
+- The gate compares actions and attribute names, not values. Values differ between the emulator and AWS, for example account IDs.
+- The permissions boundary is not rehearsed. If it is too strict, only the check after the deploy notices.
 - Seconds in the report are emulator seconds, not AWS seconds.

@@ -130,3 +130,37 @@
 **Trade-offs**
 - Two workflow files instead of one. That is the price of working safely for forks.
 - Installing from the checkout takes longer than a ready image, but the code, the image versions and the coverage list can't drift apart.
+
+## Phase 4: the gate to real AWS
+
+**What we built.** After a merge, GitHub rehearses the change again, makes the real plan, and compares the two. A person approves, and exactly that plan is applied. Everything else is blocked with a reason.
+
+**Main ideas**
+- **State** is Terraform's list of what it made. If the list is empty or old, Terraform wants to create everything again. The code looks fine, so a review can't see it. Comparing the actions does.
+- **A saved plan is a promise.** `terraform apply` without a plan file makes a new plan, and that can differ from what the person approved. With the file it does exactly that, or refuses if the state has changed.
+- **OIDC instead of keys.** GitHub signs a token that says "this is a job of this repo, on this branch, in this environment". AWS checks the signature and gives credentials for an hour. There is no key to steal.
+- **Two roles, because planning and applying need different rights.** The plan role can't change anything. The apply role only trusts the subject `environment:production`, and GitHub gives that to a job only after the approval.
+- **Permissions boundary.** A role that may create roles could create an administrator. The boundary is an upper limit, and our apply role can only create roles that have it.
+- **Locking and staleness are different things.** The lock stops two applies at the same time. The check for an old plan stops an apply that comes later but was planned earlier.
+
+**Likely questions**
+
+1. *Why rehearse again on main, if the pull request was rehearsed?*
+   Someone who can open a pull request can change its workflow and upload a fake "Passed". And main may have moved on. The gate only believes the rehearsal of its own run.
+
+2. *What does the gate compare?*
+   Action, address and, for updates, the names of the changed attributes. If the rehearsal updated one function and the real plan creates fourteen things, it stops. It doesn't compare values, because account IDs and URLs always differ.
+
+3. *How did you test an empty state without danger?*
+   The workflow has a drill. It makes a real plan with a state file that doesn't exist, and the deploy job can't start in a drill. The plan role couldn't write anything anyway.
+
+4. *What was the trap in the AWS sign-in?*
+   Since July 2026 GitHub puts numeric IDs into the subject for new repos: `repo:owner@ID/repo@ID:...`. Most examples still show the old form, and that would never match.
+
+5. *What can still go wrong?*
+   The approver can write a poor reason. The first deploy here says "approved production", and the gate accepted it, because it can only check that there is one. Also, a repo administrator can change the workflow itself.
+
+**Trade-offs**
+- The rehearsal runs twice, in the pull request and on main. That costs about 3 minutes and closes the biggest hole.
+- After an apply that failed halfway, a person has to repair things. An automatic way out would also be a way around the gate.
+- The `live` folder is a copy of the example with protections added. Terraform can't switch `prevent_destroy` on from outside.

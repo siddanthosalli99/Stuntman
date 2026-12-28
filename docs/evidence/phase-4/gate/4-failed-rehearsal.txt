@@ -1,0 +1,38 @@
+https://github.com/siddanthosalli99/Stuntman/actions/runs/52233864289
+rehearse: failure
+gate: failure
+deploy: skipped
+
+--- gate
+### ✕ Gate: blocked, nothing was deployed
+
+- the rehearsal says Failed: the app is broken after the change
+
+Rehearsal: **Failed** · commit 4af6e6e
+
+**The real plan**
+
+- update aws\_iam\_role\_policy.api \(policy\)
+
+Audit record:
+{
+  "allowed": false,
+  "nothing_to_do": false,
+  "needs_reason": false,
+  "blocked": [
+    "the rehearsal says Failed: the app is broken after the change"
+  ],
+  "open_questions": [],
+  "verdict": "Failed",
+  "commit": "4af6e6ed09bb99f33214b0e03dfe9cc52b1fc67d",
+  "base": "c7c9174fc07d4997a76808b617af859a9ad0ae9f",
+  "actions": [
+    "update aws_iam_role_policy.api (policy)"
+  ],
+  "step": "gate",
+  "at": "2026-12-28T05:47:56Z",
+  "started_by": "siddanthosalli99",
+  "drill": "",
+  "plan_sha256": "ead006227fb15272590a4ad629bab7b8bfd1b1fb2f4f1c7c700fa653634b72a0",
+  "run": "https://github.com/siddanthosalli99/Stuntman/actions/runs/52233864289"
+}

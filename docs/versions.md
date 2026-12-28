@@ -21,4 +21,6 @@ GitHub runner `ubuntu-24.04`, image 20261129: Docker 28.0.4, Compose 2.38.2. The
 | actions/checkout | 7.0.1 | the workflows, by commit |
 | actions/setup-python | 7.1.0 | `action.yml` files and `checks.yml`, by commit |
 | actions/upload-artifact | 7.0.2 | `action.yml` files, by commit |
-| actions/download-artifact | 8.0.2 | `comment/action.yml`, by commit |
+| actions/download-artifact | 8.0.2 | `comment/action.yml` and `deploy.yml`, by commit |
+| aws-actions/configure-aws-credentials | 6.3.3 | `deploy.yml`, by commit |
+| hashicorp/setup-terraform | 4.0.1 | `deploy.yml`, by commit. It installs Terraform 1.16.1 |

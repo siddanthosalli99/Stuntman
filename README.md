@@ -42,6 +42,10 @@ Tell it about your code in a `stuntman.yaml` in the top folder, like [this one](
 
 **The comment is advice, not a lock.** Someone who can open a pull request can also change the workflow in it and fake a report. Look at changes in `.github/` yourself.
 
+## Only deploy what was rehearsed
+
+After a merge, the gate compares the real Terraform plan with the rehearsal and blocks the deploy if they differ. [How it works](docs/architecture.md#from-main-to-real-aws), [the workflow](.github/workflows/deploy.yml) and [the AWS setup](infra/aws). This repo uses it for its own [`live`](live) stack. It is not a ready-made Action yet: copy the workflow and adapt it.
+
 ## Try it on a laptop
 
 Needs Linux on x86, Docker 28 or later, `make`, `jq` and Python 3.14.

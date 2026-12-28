@@ -1,0 +1,51 @@
+https://github.com/siddanthosalli99/Stuntman/actions/runs/52233877031
+rehearse: success
+gate: success
+deploy: failure
+
+--- gate
+### ✓ Gate: waiting for approval
+
+The real plan does exactly what was rehearsed.
+
+Rehearsal: **Passed** · commit 516b10a
+
+**The real plan**
+
+- update aws\_lambda\_function.api \(memory\_size\)
+
+Audit record:
+{
+  "allowed": true,
+  "nothing_to_do": false,
+  "needs_reason": false,
+  "blocked": [],
+  "open_questions": [],
+  "verdict": "Passed",
+  "commit": "516b10a772f76bbd248ad6b5f489f346722850fe",
+  "base": "c7c9174fc07d4997a76808b617af859a9ad0ae9f",
+  "actions": [
+    "update aws_lambda_function.api (memory_size)"
+  ],
+  "step": "gate",
+  "at": "2026-12-28T05:48:33Z",
+  "started_by": "siddanthosalli99",
+  "drill": "",
+  "plan_sha256": "86c26d5b8e3541206a98aab1b2995224f885b038340656b438725c0354c78795",
+  "run": "https://github.com/siddanthosalli99/Stuntman/actions/runs/52233877031"
+}
+
+--- deploy
+##[error]blocked: the state changed after this plan was made. Start a new run
+Audit record:
+{
+  "step": "deploy",
+  "at": "2026-12-28T06:23:37Z",
+  "result": "blocked: the state changed after this plan was made. Start a new run",
+  "commit": "516b10a772f76bbd248ad6b5f489f346722850fe",
+  "plan_sha256": "86c26d5b8e3541206a98aab1b2995224f885b038340656b438725c0354c78795",
+  "approved_by": "siddanthosalli99",
+  "reason": "",
+  "reason_needed": false,
+  "run": "https://github.com/siddanthosalli99/Stuntman/actions/runs/52233877031"
+}

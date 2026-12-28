@@ -1,0 +1,63 @@
+https://github.com/siddanthosalli99/Stuntman/actions/runs/52231926825
+gate: failure
+rehearse: skipped
+deploy: skipped
+
+--- gate
+### ✕ Gate: blocked, nothing was deployed
+
+- there is no rehearsal for commit c7c9174
+
+Rehearsal: **No rehearsal** · commit c7c9174
+
+**The real plan**
+
+- create aws\_cloudwatch\_log\_group.api
+- create aws\_cloudwatch\_log\_group.worker
+- create aws\_dynamodb\_table.orders
+- create aws\_iam\_role.api
+- create aws\_iam\_role.worker
+- create aws\_iam\_role\_policy.api
+- create aws\_iam\_role\_policy.worker
+- create aws\_lambda\_event\_source\_mapping.worker
+- create aws\_lambda\_function.api
+- create aws\_lambda\_function.worker
+- create aws\_lambda\_function\_url.api
+- create aws\_s3\_bucket.receipts
+- create aws\_s3\_bucket\_versioning.receipts
+- create aws\_sqs\_queue.orders
+
+Audit record:
+{
+  "allowed": false,
+  "needs_reason": false,
+  "blocked": [
+    "there is no rehearsal for commit c7c9174"
+  ],
+  "open_questions": [],
+  "verdict": "No rehearsal",
+  "commit": "c7c9174fc07d4997a76808b617af859a9ad0ae9f",
+  "base": "",
+  "actions": [
+    "create aws_cloudwatch_log_group.api",
+    "create aws_cloudwatch_log_group.worker",
+    "create aws_dynamodb_table.orders",
+    "create aws_iam_role.api",
+    "create aws_iam_role.worker",
+    "create aws_iam_role_policy.api",
+    "create aws_iam_role_policy.worker",
+    "create aws_lambda_event_source_mapping.worker",
+    "create aws_lambda_function.api",
+    "create aws_lambda_function.worker",
+    "create aws_lambda_function_url.api",
+    "create aws_s3_bucket.receipts",
+    "create aws_s3_bucket_versioning.receipts",
+    "create aws_sqs_queue.orders"
+  ],
+  "step": "gate",
+  "at": "2026-12-28T05:30:03Z",
+  "started_by": "siddanthosalli99",
+  "drill": "no-rehearsal",
+  "plan_sha256": "7394807ab46890a6c346472f3d68754751cb27bc17f6994742146abfe1a8505d",
+  "run": "https://github.com/siddanthosalli99/Stuntman/actions/runs/52231926825"
+}

@@ -1,0 +1,84 @@
+https://github.com/siddanthosalli99/Stuntman/actions/runs/52233061826
+rehearse: success
+gate: failure
+deploy: skipped
+
+--- gate
+### ✕ Gate: blocked, nothing was deployed
+
+- not rehearsed, but in the real plan: create aws\_cloudwatch\_log\_group.api
+- not rehearsed, but in the real plan: create aws\_cloudwatch\_log\_group.worker
+- not rehearsed, but in the real plan: create aws\_dynamodb\_table.orders
+- not rehearsed, but in the real plan: create aws\_iam\_role.api
+- not rehearsed, but in the real plan: create aws\_iam\_role.worker
+- not rehearsed, but in the real plan: create aws\_iam\_role\_policy.api
+- not rehearsed, but in the real plan: create aws\_iam\_role\_policy.worker
+- not rehearsed, but in the real plan: create aws\_lambda\_event\_source\_mapping.worker
+- not rehearsed, but in the real plan: create aws\_lambda\_function.api
+- not rehearsed, but in the real plan: create aws\_lambda\_function.worker
+- not rehearsed, but in the real plan: create aws\_lambda\_function\_url.api
+- not rehearsed, but in the real plan: create aws\_s3\_bucket.receipts
+- not rehearsed, but in the real plan: create aws\_s3\_bucket\_versioning.receipts
+- not rehearsed, but in the real plan: create aws\_sqs\_queue.orders
+- aws\_s3\_bucket.receipts: the bucket name stuntman-orders-live-receipts is already taken
+
+Rehearsal: **Passed** · commit 63791c7
+
+**The real plan**
+
+- create aws\_cloudwatch\_log\_group.api
+- create aws\_cloudwatch\_log\_group.worker
+- create aws\_dynamodb\_table.orders
+- create aws\_iam\_role.api
+- create aws\_iam\_role.worker
+- create aws\_iam\_role\_policy.api
+- create aws\_iam\_role\_policy.worker
+- create aws\_lambda\_event\_source\_mapping.worker
+- create aws\_lambda\_function.api
+- create aws\_lambda\_function.worker
+- create aws\_lambda\_function\_url.api
+- create aws\_s3\_bucket.receipts
+- create aws\_s3\_bucket\_versioning.receipts
+- create aws\_sqs\_queue.orders
+
+Audit record:
+    "not rehearsed, but in the real plan: create aws_iam_role.api",
+    "not rehearsed, but in the real plan: create aws_iam_role.worker",
+    "not rehearsed, but in the real plan: create aws_iam_role_policy.api",
+    "not rehearsed, but in the real plan: create aws_iam_role_policy.worker",
+    "not rehearsed, but in the real plan: create aws_lambda_event_source_mapping.worker",
+    "not rehearsed, but in the real plan: create aws_lambda_function.api",
+    "not rehearsed, but in the real plan: create aws_lambda_function.worker",
+    "not rehearsed, but in the real plan: create aws_lambda_function_url.api",
+    "not rehearsed, but in the real plan: create aws_s3_bucket.receipts",
+    "not rehearsed, but in the real plan: create aws_s3_bucket_versioning.receipts",
+    "not rehearsed, but in the real plan: create aws_sqs_queue.orders",
+    "aws_s3_bucket.receipts: the bucket name stuntman-orders-live-receipts is already taken"
+  ],
+  "open_questions": [],
+  "verdict": "Passed",
+  "commit": "63791c71b96559ce9ef9449c05213338db482cf5",
+  "base": "c7c9174fc07d4997a76808b617af859a9ad0ae9f",
+  "actions": [
+    "create aws_cloudwatch_log_group.api",
+    "create aws_cloudwatch_log_group.worker",
+    "create aws_dynamodb_table.orders",
+    "create aws_iam_role.api",
+    "create aws_iam_role.worker",
+    "create aws_iam_role_policy.api",
+    "create aws_iam_role_policy.worker",
+    "create aws_lambda_event_source_mapping.worker",
+    "create aws_lambda_function.api",
+    "create aws_lambda_function.worker",
+    "create aws_lambda_function_url.api",
+    "create aws_s3_bucket.receipts",
+    "create aws_s3_bucket_versioning.receipts",
+    "create aws_sqs_queue.orders"
+  ],
+  "step": "gate",
+  "at": "2026-12-28T05:41:52Z",
+  "started_by": "siddanthosalli99",
+  "drill": "empty-state",
+  "plan_sha256": "36c261e17f5aec7ec2ef58665c6318fc89a96cc9a63672961d1a13e5442a80a6",
+  "run": "https://github.com/siddanthosalli99/Stuntman/actions/runs/52233061826"
+}
