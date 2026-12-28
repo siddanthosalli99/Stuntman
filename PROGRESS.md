@@ -1,13 +1,13 @@
 # Progress
 
 ## Now
-**Phase 3**, the GitHub Action and the report, is built. **One test is open:** a pull request from a fork. The design was approved on 28 December 2026.
+**Phase 3, the GitHub Action and the report, is finished** (28 December 2026). **Next: Phase 4**, the gate to real AWS. It starts when I say so.
 
 ## Phase 3: GitHub Action and report
 | "Done when" | Result | Evidence |
 |---|---|---|
 | Five real pull requests, one per change, each get the right comment | Passed, 5 of 5, 3 to 3.5 minutes each on GitHub | [pull requests](https://github.com/siddanthosalli99/Stuntman/pulls), [copies](docs/evidence/phase-3/github/comments.md) |
-| A pull request from a fork works without any secret | **Not tested yet** | |
+| A pull request from a fork works without any secret | Passed: read-only token, `Secret source: None`, right comment | [fork](docs/evidence/phase-3/github/fork.md) |
 
 Also run:
 - The [isolation test](docs/evidence/phase-3/github/isolation.txt) passes on GitHub's runner with Docker 28.0.4. It runs on every push.
@@ -84,4 +84,6 @@ The five changes ran with an earlier commit than the kill test. The only change 
 
 ## To remember
 - The `test` key skips all permission checks. Only Terraform may use it.
+- Phase 6: decide about the image on GHCR. The Action does not need it, only people on a laptop would.
+- The fork `siddant-launchpad/Stuntman` was only for the fork test and can be deleted.
 - Phase 4: the gate must make its own rehearsal on the main branch. A pull request can fake its report.
