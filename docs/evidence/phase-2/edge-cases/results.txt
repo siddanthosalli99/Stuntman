@@ -8,3 +8,4 @@ main--nonexistent: exit 5 after 0 s: Could not rehearse | nonexistent is not a c
 main--moved: exit 3 after 139 s: Needs attention | going back lost data in aws_dynamodb_table.orders
 noisy--noisy-change: exit 0 after 146 s: Passed | 
 stores--stores-lost: exit 4 after 196 s: Failed | data was lost: 20 of 20 test records in aws_sqs_queue.plain | data was lost: 20 of 20 test records in module.store.aws_dynamodb_table.numbers | not covered: the app itself was not checked, because stuntman.yaml has no traffic | not covered: aws_sqs_queue.plain: Stuntman has no test for this yet
+main--hangs: exit 5 after 130 s: Could not rehearse | stopped after 60 seconds without an end
