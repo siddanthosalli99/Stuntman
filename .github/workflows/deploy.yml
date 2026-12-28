@@ -18,7 +18,7 @@ env:
   AWS_PAGER: ""
   TF_IN_AUTOMATION: "1"
   TF_INPUT: "0"
-  BUCKET: ${{ vars.STATE_BUCKET }}
+  BUCKET: ${{ secrets.STATE_BUCKET }} # Private anyway, but a secret is hidden in the logs.
   RUN: ${{ github.run_id }}-${{ github.run_attempt }}
   LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
@@ -60,6 +60,7 @@ jobs:
     permissions: {contents: read, id-token: write}
     outputs:
       allowed: ${{ steps.gate.outputs.allowed }}
+      nothing_to_do: ${{ steps.gate.outputs.nothing_to_do }}
       needs_reason: ${{ steps.gate.outputs.needs_reason }}
       plan_sha256: ${{ steps.gate.outputs.plan_sha256 }}
     steps:
@@ -100,7 +101,7 @@ jobs:
           .venv/bin/stuntman gate --report "$RUNNER_TEMP/report/report.json" --plan "$RUNNER_TEMP/real.json" \
             --commit "$GITHUB_SHA" --out "$RUNNER_TEMP/gate" || true # The last step stops the run.
           cat "$RUNNER_TEMP/gate/gate.md" >>"$GITHUB_STEP_SUMMARY"
-          jq -r '"allowed=\(.allowed)\nneeds_reason=\(.needs_reason)"' "$RUNNER_TEMP/gate/decision.json" >>"$GITHUB_OUTPUT"
+          jq -r '"allowed=\(.allowed)\nneeds_reason=\(.needs_reason)\nnothing_to_do=\(.nothing_to_do)"' "$RUNNER_TEMP/gate/decision.json" >>"$GITHUB_OUTPUT"
           sum=none
           if [ -f "$RUNNER_TEMP/plan/real.tfplan" ]; then sum=$(sha256sum "$RUNNER_TEMP/plan/real.tfplan" | cut -d' ' -f1); fi
           echo "plan_sha256=$sum" >>"$GITHUB_OUTPUT"
@@ -114,12 +115,12 @@ jobs:
 
   deploy:
     needs: gate
+    # Two at once are safe: Terraform locks the state, and the slower plan is then out of date and refused.
     # A drill never gets here, and neither does a plan that the gate refused.
-    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.allowed == 'true' && contains(fromJSON('["", "none"]'), inputs.drill || '') }}
+    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.allowed == 'true' && needs.gate.outputs.nothing_to_do == 'false' && contains(fromJSON('["", "none"]'), inputs.drill || '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: production # Waits for the approval. Only then GitHub hands out the sign-in for the apply role.
-    concurrency: {group: production}
     permissions: {contents: read, id-token: write, actions: read}
     env:
       RESULT: stopped before the apply

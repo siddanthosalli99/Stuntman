@@ -16,6 +16,7 @@ Action = tuple[str, str, tuple[str, ...]]  # What, where, and for an update whic
 
 class Decision(BaseModel):
     allowed: bool
+    nothing_to_do: bool  # AWS already is as the code says.
     needs_reason: bool  # The person who approves must write why.
     blocked: list[str]
     open_questions: list[str]
@@ -91,7 +92,7 @@ def gate(report: Report | None, plan: dict[str, Any] | None, commit: str) -> Dec
         blocked += bucket_problems(plan)
     unsure = report is not None and report.verdict == "Needs attention"
     return Decision(
-        allowed=not blocked, needs_reason=unsure, blocked=blocked,
+        allowed=not blocked, nothing_to_do=plan is not None and plan.get("applyable") is False, needs_reason=unsure, blocked=blocked,
         open_questions=report.reasons if report and unsure else [],
         verdict=report.verdict if report else "No rehearsal", commit=commit, base=report.base if report else "",
         actions=[show(a) for a in sorted(real)],
@@ -106,6 +107,8 @@ def bullets(items: list[str]) -> list[str]:
 def explain(decision: Decision) -> str:
     """For the page of the workflow run, where the approval button is."""
     title = "✓ Gate: waiting for approval" if decision.allowed else "✕ Gate: blocked, nothing was deployed"
+    if decision.allowed and decision.nothing_to_do:
+        title = "✓ Gate: nothing to deploy"
     lines = [f"### {title}", "", *bullets(decision.blocked)]
     if decision.allowed:
         lines.append("The real plan does exactly what was rehearsed.")
