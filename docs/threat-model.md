@@ -43,7 +43,7 @@ GitHub Actions signs in to AWS with short-lived roles (OIDC). There is no key to
 **Still open**
 - The plan role can read the state, and a state can hold secrets.
 - The apply role can break the app or overwrite its code. It has to, to do its job.
-- **Whoever controls the owner's GitHub account controls everything here.** The main branch has no protection rule, and the owner approves their own deploys.
+- **Whoever controls the owner's GitHub account controls everything here.** A ruleset blocks force pushes to the main branch and its deletion, but the owner can remove that rule, can push without a review, and approves their own deploys.
 
 ## 4. Things we use
 
