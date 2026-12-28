@@ -1,5 +1,5 @@
-# How Stuntman rehearses this stack. In a real repo this file is in the top folder.
-terraform: infra
+# How Stuntman rehearses the example in this repo. scenarios/make_repo.sh copies it too.
+terraform: examples/orders
 variables:
   suffix: rehearsal
   token: rehearsal-token # Only the emulator sees it, so it isn't a secret.

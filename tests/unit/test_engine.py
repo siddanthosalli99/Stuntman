@@ -7,8 +7,11 @@ import subprocess
 import tarfile
 
 import pytest
+from typer.testing import CliRunner
 
 from stuntman import config
+from stuntman.cli import LARGEST, app
+from stuntman.comment import comment, plain
 from stuntman.emulator import ROOT, image
 from stuntman.errors import CouldNotRehearse
 from stuntman.page import page
@@ -201,6 +204,34 @@ def test_page_escapes_everything_and_loads_nothing():
     ))  # fmt: skip
     assert "<script" not in html and "http" not in html.replace("http-equiv", "")
     assert "Could not rehearse" in page(Report())
+
+
+def test_comment_shows_untrusted_text_as_text():
+    text = plain("@someone #1 https://x.example www.x.example <b> `a` [x](y) | a_b\n# title")
+    for danger in ("@someone", "#1", "://", "www.", "<b>", " `", " [", " |", "\n"):
+        assert danger not in text
+    report = Report(reasons=["x" * 5000] * 500, not_checked=["y" * 5000] * 500, seeded={"z" * 5000: 1})
+    report.after_change = check()
+    text = comment(report)
+    assert len(text) < 30000 and "and 490 more" in text
+
+
+def test_comment_gives_the_verdict_first_and_the_gaps_later():
+    report = Report(verdict="Failed", reasons=["it broke"], after_change=check(), after_going_back=check(),
+                    seeded={"t": 2}, changes=[changed(serious=True)], not_checked=["the queue"])  # fmt: skip
+    lines = comment(report).splitlines()
+    assert lines[0] == "### ✕ Stuntman: Failed" and lines[2] == "- it broke"
+    assert "| Test records in t | ✓ All 2 kept | ✓ All 2 kept |" in lines
+    assert "- a: x" in lines and "- the queue" in lines
+
+
+@pytest.mark.parametrize("content", [None, "", "[]", '{"verdict": "Safe"}', '{"format": 2}', " " * (LARGEST + 1)])
+def test_a_damaged_report_is_never_passed(tmp_path, content):
+    if content is not None:
+        (tmp_path / "report.json").write_text(content)
+    assert CliRunner().invoke(app, ["render", str(tmp_path)]).exit_code == 0
+    assert "Could not rehearse" in (tmp_path / "comment.md").read_text()
+    assert "Could not rehearse" in (tmp_path / "report.html").read_text()
 
 
 def test_image_is_pinned():

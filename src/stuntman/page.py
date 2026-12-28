@@ -2,7 +2,7 @@
 
 from html import escape
 
-from .report import ApplyStep, Check, Report, Requests
+from .report import ApplyStep, Report, rows
 
 LOOK = {  # Class, symbol and one plain sentence for each verdict.
     "Passed": ("pass", "✓", "Nothing we checked broke. That is not proof that the change is safe on AWS."),
@@ -97,34 +97,22 @@ def section(title: str, note: str, body: str) -> str:
     return f'<section><h2>{title}</h2><p class="note">{note}</p>{body}</section>' if body else ""
 
 
-def mark(ok: bool, text: str) -> str:
+def mark(ok: bool | None, text: str) -> str:
+    if ok is None:
+        return escape(text)
     return f'<span class="{"y" if ok else "n"}">{"✓" if ok else "✕"} {escape(text)}</span>'
 
 
 def checks(report: Report) -> str:
-    both = [c for c in (report.after_change, report.after_going_back) if c]
-    if not both:
+    found = rows(report)
+    if not found:
         return ""
-
-    def requests(r: Requests | None) -> str:
-        return mark(not r.failed, f"{r.failed} of {r.sent} failed") if r else "Not checked"
-
-    def new(check: Check) -> str:
-        r = check.new_request
-        return mark(r.ok, "Worked" if r.ok else f"Failed (answer: {r.status})") if r else "Not checked"
-
-    rows = [
-        ("Terraform apply", [mark(not c.apply_errors, "Stopped" if c.apply_errors else "Finished") for c in both]),
-        ("Requests during the apply and just after", [requests(c.requests_during) for c in both]),
-        ("Requests in the last seconds", [requests(c.requests_at_the_end) for c in both]),
-        ("One new request, up to its data", [new(c) for c in both]),
-    ]
-    for address, seeded in report.seeded.items():
-        lost = [c.lost.get(address, 0) for c in both]
-        cells = [mark(not n, f"{n} of {seeded} lost" if n else f"All {seeded} kept") for n in lost]
-        rows.append((f"Test records in <code>{escape(address)}</code>", cells))
-    body = "".join(f'<tr><th scope="row">{name}</th><td>{"</td><td>".join(cells)}</td></tr>' for name, cells in rows)
-    titles = "".join(f'<th scope="col">{t}</th>' for t in ("After the change", "After going back")[: len(both)])
+    body = ""
+    for name, address, cells in found:
+        title = f"{name} <code>{escape(address)}</code>" if address else name
+        body += f'<tr><th scope="row">{title}</th>{"".join(f"<td>{mark(*cell)}</td>" for cell in cells)}</tr>'
+    names = ("After the change", "After going back")[: len(found[0][2])]
+    titles = "".join(f'<th scope="col">{t}</th>' for t in names)
     table = f'<table><thead><tr><th scope="col">Check</th>{titles}</tr></thead><tbody>{body}</tbody></table>'
     return section("What we checked", "Test records were written before the change and compared afterwards.", table)
 
@@ -143,14 +131,14 @@ def timeline(report: Report) -> str:
     def percent(moment: float) -> float:
         return round((min(max(moment, first), last) - first) / total * 100, 2)
 
-    rows = ""
+    lines = ""
     for title, start, end in phases:
         sent = [(t, ok) for t, ok in report.traffic if start <= t < end]
         failed = sum(not ok for _, ok in sent)
         count = f"{failed} of {len(sent)} requests failed" if sent else ""
         right = "".join(f"M{percent(t)} 5V19" for t, ok in sent if ok)
         wrong = "".join(f"M{percent(t)} 17V31" for t, ok in sent if not ok)
-        rows += (
+        lines += (
             f'<div class="phase"><h3>{title}<small>{count}</small></h3><div class="track">'
             f'<div style="left:{percent(start)}%;width:{percent(end) - percent(start):.2f}%"></div>'
             f'<svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true">'
@@ -170,16 +158,16 @@ def timeline(report: Report) -> str:
                 f'width:{percent(s.end) - percent(s.start):.2f}%"></i>'
                 for s in steps
             )
-            rows += f'<div class="did"><code>{escape(address)}</code><span>{escape(did)}</span></div>'
-            rows += f'<div class="bar">{bars}</div>'
-        rows += "</div>"
+            lines += f'<div class="did"><code>{escape(address)}</code><span>{escape(did)}</span></div>'
+            lines += f'<div class="bar">{bars}</div>'
+        lines += "</div>"
     key = (
         '<div class="key"><span><i></i>Request answered</span><span><i class="down"></i>Request failed</span>'
         '<span><i class="step"></i>Terraform step</span></div>'
     )
     axis = f'<div class="axis"><span>0 s</span><span>{total / 2:.0f} s</span><span>{total:.0f} s</span></div>'
     note = "Every row uses the same clock. These are seconds in the emulator, AWS can be much slower."
-    return section("What happened, second by second", note, key + rows + axis)
+    return section("What happened, second by second", note, key + lines + axis)
 
 
 def resources(report: Report) -> str:

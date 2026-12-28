@@ -17,9 +17,10 @@ ROOT = Path(__file__).resolve().parents[2]
 ACCOUNT = "000000000000"
 
 
-def image() -> str:
+def image(name: str = "floci/floci") -> str:
     """For example floci/floci:2.7.0@sha256:..."""
-    return next(line.split()[1] for line in (ROOT / "compose.yaml").read_text().splitlines() if "image: floci/" in line)
+    lines = (ROOT / "compose.yaml").read_text().splitlines()
+    return next(line.split()[1] for line in lines if f"image: {name}:" in line)
 
 
 def docker(*args: str) -> list[str]:
@@ -80,7 +81,7 @@ class Emulator:
 
     def start(self) -> None:
         if not (ROOT / ".cache/providers").is_dir():
-            raise CouldNotRehearse("the AWS provider is not downloaded yet. Run `make prepare` first")
+            raise CouldNotRehearse("the AWS provider is not downloaded yet. Run `stuntman prepare` first")
         done = self.run("up", "-d", "--wait", "--pull", "never")
         if done.returncode:
             raise CouldNotRehearse(f"the emulator did not start: {done.stderr.decode()[-500:]}")
