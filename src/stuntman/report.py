@@ -12,6 +12,7 @@ class Change(BaseModel):
     address: str
     type: str
     action: str
+    attributes: list[str] = []
     coverage: Coverage
     why: str
     serious: bool = False  # The gap could stop the apply, break the app or lose data.

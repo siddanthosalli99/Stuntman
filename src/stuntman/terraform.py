@@ -48,9 +48,12 @@ def commit(repo: Path, ref: str) -> str:
         raise CouldNotRehearse(f"{ref} is not a commit, branch or tag in {repo}") from error
 
 
-def read_config(repo: Path, sha: str) -> Config:
-    listed = git(repo, "ls-tree", "--name-only", sha, "--", FILE)
-    return parse(git(repo, "show", f"{sha}:{FILE}").decode() if listed else "")
+def read_config(repo: Path, sha: str, name: str) -> Config:
+    """The settings of that commit. Only the default file may be missing."""
+    listed = git(repo, "ls-tree", "--name-only", sha, "--", name)
+    if not listed and name != FILE:
+        raise CouldNotRehearse(f"{name} does not exist in {sha[:7]}")
+    return parse(git(repo, "show", f"{sha}:{name}").decode() if listed else "")
 
 
 class Version:

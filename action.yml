@@ -10,6 +10,9 @@ inputs:
   head:
     description: The version to try. The default is the pull request merged into its target branch.
     default: HEAD
+  config:
+    description: The settings file.
+    default: stuntman.yaml
 
 runs:
   using: composite
@@ -27,13 +30,14 @@ runs:
       env:
         BASE: ${{ inputs.base }}
         HEAD: ${{ inputs.head }}
+        CONFIG: ${{ inputs.config }}
         OUT: ${{ runner.temp }}/stuntman
       run: |
         stuntman="$GITHUB_ACTION_PATH/.venv/bin/stuntman"
         # If this fails, the rehearsal below says that it could not rehearse, and why.
-        "$stuntman" prepare --base "$BASE" --head "$HEAD" || true
+        "$stuntman" prepare --base "$BASE" --head "$HEAD" --config "$CONFIG" || true
         code=0
-        "$stuntman" rehearse --base "$BASE" --head "$HEAD" --out "$OUT" || code=$?
+        "$stuntman" rehearse --base "$BASE" --head "$HEAD" --config "$CONFIG" --out "$OUT" || code=$?
         "$stuntman" render "$OUT"
         cat "$OUT/comment.md" >>"$GITHUB_STEP_SUMMARY"
         # "Needs attention" asks a person to look. It does not block by itself.
