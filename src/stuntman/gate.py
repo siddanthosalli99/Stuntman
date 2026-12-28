@@ -92,7 +92,8 @@ def gate(report: Report | None, plan: dict[str, Any] | None, commit: str) -> Dec
         blocked += bucket_problems(plan)
     unsure = report is not None and report.verdict == "Needs attention"
     return Decision(
-        allowed=not blocked, nothing_to_do=plan is not None and plan.get("applyable") is False, needs_reason=unsure, blocked=blocked,
+        allowed=not blocked, nothing_to_do=plan is not None and plan.get("applyable") is False,
+        needs_reason=unsure, blocked=blocked,
         open_questions=report.reasons if report and unsure else [],
         verdict=report.verdict if report else "No rehearsal", commit=commit, base=report.base if report else "",
         actions=[show(a) for a in sorted(real)],
