@@ -88,7 +88,7 @@ traffic:
 
 Leave out what you don't have. Without `traffic`, the app itself is not checked and the best verdict is `Needs attention`. [All settings](src/stuntman/config.py).
 
-**4.** Put these files on your main branch first. The next pull request gets its comment after 3 to 4 minutes, and later pushes update it. The check turns red for `Failed` and `Could not rehearse`. `Needs attention` is only a warning.
+**4.** Put these files on your main branch first. The next pull request gets its comment after 3 to 4 minutes, and later pushes update it ([tested in a new repo](https://github.com/siddanthosalli99/stuntman-readme-test/pulls)). The check turns red for `Failed` and `Could not rehearse`. `Needs attention` is only a warning.
 
 **The comment is advice, not a lock.** Someone who can open a pull request can also change the workflow in it and fake a report. Look at changes in `.github/` yourself.
 

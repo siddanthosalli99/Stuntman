@@ -1,9 +1,24 @@
 # Progress
 
 ## Now
-**Phase 5, the trust test, is finished** (28 December 2026). **Next: Phase 6**, the launch. It starts when I say so.
+**Phase 6, the launch: everything is done except the Marketplace** (29 December 2026). Publishing there needs my approval and a release. The video has a script and is not recorded.
 
 **On AWS now:** only the setup in `infra/aws` (sign-in, roles, state bucket) and AWS's own free backup of the deleted table, which expires on 1 February 2027. The live orders stack (14 resources) was removed on 28 December 2026 with `infra/aws/destroy-live.sh` ([removal](docs/evidence/phase-4/removal/destroy.txt), [what is left](docs/evidence/phase-4/removal/left.txt)). The next deploy is rehearsed as a first deploy.
+
+## Phase 6: Launch
+| "Done when" | Result | Evidence |
+|---|---|---|
+| A fresh repo made only from the README gets a correct report | Passed: 2 of 2 pull requests, as expected beforehand | [comments](docs/evidence/phase-6/readme/comments.md), [repo](https://github.com/siddanthosalli99/stuntman-readme-test) |
+
+Also done:
+- The README's laptop steps [work on a clean GitHub runner](docs/evidence/phase-6/readme/laptop-steps.txt). Only the exit code check was added.
+- [Sample report](https://siddanthosalli99.github.io/Stuntman/) on GitHub Pages, from a recorded run and labelled as such. `make sample` makes it again.
+- [Threat model](docs/threat-model.md), [video script](docs/video-script.md), and a [last search](docs/prior-art.md) for similar tools.
+- The five example pull requests stay open in this repo, so there is no separate example repo.
+
+Not tested: a repo made by another person. This one is new, but it has the same author, and its app uses the same few AWS services.
+
+**Check it yourself:** open [the test repo](https://github.com/siddanthosalli99/stuntman-readme-test/pulls) and read the two comments.
 
 ## Phase 5: How far can it be trusted?
 | "Done when" | Result | Evidence |
@@ -111,6 +126,9 @@ The five changes ran with an earlier commit than the kill test. The only change 
 - Phase 5: the engine stays as it was when it was frozen. The false alarm of change 11 was fixed after the score, and the published score doesn't include that.
 - Phase 5: the old scripts `rehearse.py` and `probe.py` are gone. The emulator and AWS now use the same engine.
 
+- Phase 6: no image on GHCR. The Action doesn't need one, and the laptop steps work from a checkout.
+- Phase 6: the README pins the Action to a full commit, because a tag can be moved. Update it when the engine changes.
+
 ## Problems and fixes
 - **A false alarm** for a queue policy that refuses plain HTTP: the emulator has nothing else, so the app broke only there. The report now says that it can't tell ([four rehearsals](docs/evidence/phase-5/fix-11)).
 - **A false "Passed"** for reserved executions: a setting that nobody had compared counted as a small gap. Fixed in `1a5ed22`.
@@ -131,7 +149,6 @@ The five changes ran with an earlier commit than the kill test. The only change 
 
 ## To remember
 - The `test` key skips all permission checks. Only Terraform may use it.
-- Phase 6: decide about the image on GHCR. The Action does not need it, only people on a laptop would.
 - The fork `siddant-launchpad/Stuntman` was only for the fork test and can be deleted.
 - The gate can check that a reason exists, not that it is good. The first deploy says "approved production".
 - An AWS account can have GitHub as identity provider only once. If Self-Heal needs it later, it must use the existing one.

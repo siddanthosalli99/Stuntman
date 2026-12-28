@@ -1,0 +1,113 @@
+2026-12-28T18:34:14.5375375Z Current runner version: '2.338.2'
+2026-12-28T18:34:14.5414024Z ##[group]Runner Image Provisioner
+2026-12-28T18:34:14.5415410Z Hosted Compute Agent
+2026-12-28T18:34:14.5416349Z Version: 20261111.635
+2026-12-28T18:34:14.5417621Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-28T18:34:14.5418846Z Build Date: 2026-11-11T01:49:01Z
+2026-12-28T18:34:14.5420040Z Worker ID: {b05ac24a-09d1-48fa-a6fe-7df2d4d5585a}
+2026-12-28T18:34:14.5421289Z Region: eastus
+2026-12-28T18:34:14.5422369Z Cloud: Azure
+2026-12-28T18:34:14.5423424Z ##[endgroup]
+2026-12-28T18:34:14.5426070Z ##[group]Operating System
+2026-12-28T18:34:14.5427218Z Ubuntu
+2026-12-28T18:34:14.5428128Z 24.04.5
+2026-12-28T18:34:14.5428926Z LTS
+2026-12-28T18:34:14.5429920Z ##[endgroup]
+2026-12-28T18:34:14.5430871Z ##[group]Runner Image
+2026-12-28T18:34:14.5432147Z Image: ubuntu-24.04
+2026-12-28T18:34:14.5433099Z Version: 20261129.29.1
+2026-12-28T18:34:14.5434919Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-28T18:34:14.5438041Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-28T18:34:14.5439848Z ##[endgroup]
+2026-12-28T18:34:14.5441649Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T18:34:14.5444990Z Contents: read
+2026-12-28T18:34:14.5445922Z Metadata: read
+2026-12-28T18:34:14.5446915Z ##[endgroup]
+2026-12-28T18:34:14.5449980Z Secret source: Actions
+2026-12-28T18:34:14.5451702Z Cache mode: write
+2026-12-28T18:34:14.5453440Z Prepare workflow directory
+2026-12-28T18:34:14.5929495Z Prepare all required actions
+2026-12-28T18:34:14.6031493Z Getting action download info
+2026-12-28T18:34:14.8824739Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-28T18:34:15.2030387Z Complete job name: laptop
+﻿2026-12-28T18:34:15.3001711Z ##[group]Run actions/setup-python@v7
+2026-12-28T18:34:15.3003038Z with:
+2026-12-28T18:34:15.3003512Z   python-version: 3.14
+2026-12-28T18:34:15.3004010Z   check-latest: false
+2026-12-28T18:34:15.3007866Z   token: ***
+2026-12-28T18:34:15.3008511Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-28T18:34:15.3009272Z   update-environment: true
+2026-12-28T18:34:15.3009787Z   allow-prereleases: false
+2026-12-28T18:34:15.3010287Z   freethreaded: false
+2026-12-28T18:34:15.3010980Z ##[endgroup]
+2026-12-28T18:34:15.8171431Z ##[group]Installed versions
+2026-12-28T18:34:15.8230620Z Successfully set up CPython (3.14.10)
+2026-12-28T18:34:15.8232998Z ##[endgroup]
+﻿2026-12-28T18:34:15.8591233Z ##[group]Run docker version --format '{{.Server.Version}}'
+2026-12-28T18:34:15.8593325Z ^[[36;1mdocker version --format '{{.Server.Version}}'^[[0m
+2026-12-28T18:34:15.8595007Z ^[[36;1mgit clone https://github.com/siddanthosalli99/Stuntman^[[0m
+2026-12-28T18:34:15.8596246Z ^[[36;1mcd Stuntman^[[0m
+2026-12-28T18:34:15.8597175Z ^[[36;1mmake install    # Python packages, in .venv^[[0m
+2026-12-28T18:34:15.8598992Z ^[[36;1mmake prepare    # emulator images and the AWS provider (the first run downloads about 1.6 GB)^[[0m
+2026-12-28T18:34:15.8600836Z ^[[36;1mscenarios/make_repo.sh /tmp/orders    # a small example repo, with one branch per change^[[0m
+2026-12-28T18:34:15.8604376Z ^[[36;1m.venv/bin/stuntman rehearse --repo /tmp/orders --base main --head 2-table-key || test $? = 4    # 4 means FAILED, which is right here^[[0m
+2026-12-28T18:34:15.8689102Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T18:34:15.8690197Z env:
+2026-12-28T18:34:15.8690936Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-28T18:34:15.8692350Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-28T18:34:15.8693441Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-28T18:34:15.8694378Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-28T18:34:15.8695751Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-28T18:34:15.8696776Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-28T18:34:15.8697998Z ##[endgroup]
+2026-12-28T18:34:15.9731660Z 28.0.4
+2026-12-28T18:34:15.9832657Z Cloning into 'Stuntman'...
+2026-12-28T18:34:16.3799606Z python3 -m venv .venv
+2026-12-28T18:34:19.8240488Z .venv/bin/pip install -q uv==0.14.0
+2026-12-28T18:34:21.0490205Z 
+2026-12-28T18:34:21.0491059Z [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+2026-12-28T18:34:21.0492589Z [notice] To update, run: /home/runner/work/stuntman-readme-test/stuntman-readme-test/Stuntman/.venv/bin/python3 -m pip install --upgrade pip
+2026-12-28T18:34:21.1191467Z .venv/bin/uv sync -q --locked --inexact
+2026-12-28T18:34:27.4449928Z docker.io/floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687
+2026-12-28T18:34:29.0397472Z docker.io/hashicorp/terraform:1.16.1@sha256:f4d9594d2c8010c03f0149352682166410c58c21d46344cf256fd5a4b721a011
+2026-12-28T18:34:30.3663600Z public.ecr.aws/lambda/python:3.14@sha256:ac9733382b5be786342d4b61733b9ffac44c1d8868158137052ac542b20437f7
+2026-12-28T18:34:30.3666747Z public.ecr.aws/lambda/python:3.14@sha256:ac9733382b5be786342d4b61733b9ffac44c1d8868158137052ac542b20437f7
+2026-12-28T18:34:30.3708085Z .venv/bin/stuntman prepare
+2026-12-28T18:34:40.5544977Z 0 start a clean emulator
+2026-12-28T18:34:43.8017073Z 1 build the base version
+2026-12-28T18:35:36.4218786Z 2 seed data
+2026-12-28T18:35:42.9509105Z 3 start traffic
+2026-12-28T18:35:53.9693092Z 4 apply the change
+2026-12-28T18:36:13.1993158Z 5 check
+2026-12-28T18:36:41.9995316Z 6 go back
+2026-12-28T18:36:58.1644398Z 7 check again
+2026-12-28T18:37:27.4411278Z 8 report
+2026-12-28T18:37:29.0059715Z FAILED
+2026-12-28T18:37:29.0060423Z   - data was lost: 40 of 40 test records in aws_dynamodb_table.orders
+2026-12-28T18:37:29.0060938Z 
+2026-12-28T18:37:29.0061102Z Changed resources:
+2026-12-28T18:37:29.0061511Z   replace  aws_dynamodb_table.orders
+2026-12-28T18:37:29.0062782Z            Partly tested: the emulator's table is ready at once, so an interruption can be hidden
+2026-12-28T18:37:29.0063676Z   update   aws_iam_role_policy.worker
+2026-12-28T18:37:29.0064578Z            Partly tested: permission changes work at once in the emulator, on real AWS they took minutes
+2026-12-28T18:37:29.0065338Z 
+2026-12-28T18:37:29.0065564Z After the change:
+2026-12-28T18:37:29.0066131Z   apply: finished
+2026-12-28T18:37:29.0066536Z   requests during: 0 of 47 failed
+2026-12-28T18:37:29.0067018Z   requests at the end: 0 of 16 failed
+2026-12-28T18:37:29.0067624Z   data in aws_dynamodb_table.orders: 40 of 40 test records lost
+2026-12-28T18:37:29.0069511Z   data in aws_s3_bucket.receipts: 0 of 40 test records lost
+2026-12-28T18:37:29.0070643Z 
+2026-12-28T18:37:29.0070809Z After going back:
+2026-12-28T18:37:29.0071247Z   apply: finished
+2026-12-28T18:37:29.0071507Z   requests during: 0 of 41 failed
+2026-12-28T18:37:29.0071800Z   requests at the end: 0 of 16 failed
+2026-12-28T18:37:29.0072527Z   data in aws_dynamodb_table.orders: 40 of 40 test records lost
+2026-12-28T18:37:29.0072946Z   data in aws_s3_bucket.receipts: 0 of 40 test records lost
+2026-12-28T18:37:29.0073208Z 
+2026-12-28T18:37:29.0073300Z Not covered:
+2026-12-28T18:37:29.0073621Z   - data in aws_sqs_queue.orders: a Lambda function takes the messages out
+2026-12-28T18:37:29.0073957Z 
+2026-12-28T18:37:29.0074070Z Report: stuntman-report/report.json
+﻿2026-12-28T18:37:29.0682787Z Post job cleanup.
+﻿2026-12-28T18:37:29.1990685Z Cleaning up orphan processes
