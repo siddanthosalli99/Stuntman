@@ -1,0 +1,202 @@
+# main -> rehearse it here -> real plan (read-only role) -> gate -> approval -> apply that exact plan -> check the app.
+# Nothing is taken from the pull request's rehearsal: a pull request can fake its report.
+name: Deploy
+on:
+  push:
+    branches: [main]
+    paths: [live/**]
+  workflow_dispatch:
+    inputs:
+      drill:
+        description: Test the gate. A drill can never deploy.
+        type: choice
+        options: ["", no-rehearsal, empty-state]
+permissions: {contents: read}
+env:
+  AWS_REGION: ap-south-1
+  AWS_PAGER: ""
+  TF_IN_AUTOMATION: "1"
+  TF_INPUT: "0"
+  BUCKET: ${{ vars.STATE_BUCKET }}
+  RUN: ${{ github.run_id }}-${{ github.run_attempt }}
+  LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  rehearse:
+    if: inputs.drill != 'no-rehearsal'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: {contents: read, deployments: read} # No access to AWS.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Find out what runs on AWS now
+        id: now
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          # Not simply the commit before: that one can be blocked, and then it never reached AWS.
+          # shortcut: looks at the last 100 deployments, add pages if that many in a row ever fail.
+          base=""
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=production&per_page=100" --jq '.[].id'); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state')
+            if [ "$state" = success ]; then
+              base=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id" --jq .sha)
+              break
+            fi
+          done
+          # Nothing yet: compare with the first commit of the repo, which has no live/ folder.
+          echo "base=${base:-$(git rev-list --max-parents=0 HEAD)}" | tee -a "$GITHUB_OUTPUT"
+      - uses: ./
+        with:
+          base: ${{ steps.now.outputs.base }}
+          config: live/stuntman.yaml
+
+  gate:
+    needs: rehearse
+    if: ${{ !cancelled() }} # Also after a failed rehearsal, to say why it is blocked.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: {contents: read, id-token: write}
+    outputs:
+      allowed: ${{ steps.gate.outputs.allowed }}
+      needs_reason: ${{ steps.gate.outputs.needs_reason }}
+      plan_sha256: ${{ steps.gate.outputs.plan_sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.14"}
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with: {terraform_version: 1.16.1, terraform_wrapper: false}
+      - run: make install
+      - name: Get the rehearsal of this run
+        continue-on-error: true # Without one, the gate blocks.
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: {name: stuntman-report, path: "${{ runner.temp }}/report"}
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/stuntman-ci-plan
+          aws-region: ap-south-1
+          mask-aws-account-id: true
+      - name: Make the real plan
+        env:
+          TF_VAR_token: ${{ secrets.ORDERS_TOKEN }}
+          TF_VAR_permissions_boundary: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:policy/stuntman-orders-boundary
+          KEY: ${{ inputs.drill == 'empty-state' && 'drill/empty.tfstate' || 'live/terraform.tfstate' }}
+        run: |
+          mkdir "$RUNNER_TEMP/plan"
+          .venv/bin/stuntman package --config live/stuntman.yaml
+          cd live
+          # The log and the plan can hold secrets, so they go to the private bucket and never to this public page.
+          # No lock: this role can't write the state, and Terraform refuses a plan if the state changed after it.
+          { terraform init -no-color -lockfile=readonly -backend-config="bucket=$BUCKET" -backend-config="key=$KEY" &&
+            terraform plan -no-color -lock=false -out="$RUNNER_TEMP/plan/real.tfplan" &&
+            terraform show -json "$RUNNER_TEMP/plan/real.tfplan" >"$RUNNER_TEMP/real.json"
+          } >"$RUNNER_TEMP/plan/plan.log" 2>&1 || { rm -f "$RUNNER_TEMP/real.json"; grep -h 'Error:' "$RUNNER_TEMP/plan/plan.log" || true; }
+      - name: Compare it with the rehearsal
+        id: gate
+        run: |
+          .venv/bin/stuntman gate --report "$RUNNER_TEMP/report/report.json" --plan "$RUNNER_TEMP/real.json" \
+            --commit "$GITHUB_SHA" --out "$RUNNER_TEMP/gate" || true # The last step stops the run.
+          cat "$RUNNER_TEMP/gate/gate.md" >>"$GITHUB_STEP_SUMMARY"
+          jq -r '"allowed=\(.allowed)\nneeds_reason=\(.needs_reason)"' "$RUNNER_TEMP/gate/decision.json" >>"$GITHUB_OUTPUT"
+          sum=none
+          if [ -f "$RUNNER_TEMP/plan/real.tfplan" ]; then sum=$(sha256sum "$RUNNER_TEMP/plan/real.tfplan" | cut -d' ' -f1); fi
+          echo "plan_sha256=$sum" >>"$GITHUB_OUTPUT"
+          jq --arg sum "$sum" --arg run "$LINK" --arg actor "$GITHUB_ACTOR" --arg drill "${{ inputs.drill }}" \
+            '. + {step: "gate", at: (now | todate), started_by: $actor, drill: $drill, plan_sha256: $sum, run: $run}' \
+            "$RUNNER_TEMP/gate/decision.json" | tee "$RUNNER_TEMP/audit.json"
+          aws s3 cp --only-show-errors "$RUNNER_TEMP/audit.json" "s3://$BUCKET/audit/$RUN-gate.json"
+          aws s3 cp --only-show-errors --recursive "$RUNNER_TEMP/plan" "s3://$BUCKET/plans/$RUN/"
+      - name: Stop here if the gate is closed
+        run: '[ "${{ steps.gate.outputs.allowed }}" = true ]'
+
+  deploy:
+    needs: gate
+    # A drill never gets here, and neither does a plan that the gate refused.
+    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.allowed == 'true' && !inputs.drill }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: production # Waits for the approval. Only then GitHub hands out the sign-in for the apply role.
+    concurrency: {group: production}
+    permissions: {contents: read, id-token: write, actions: read}
+    env:
+      RESULT: stopped before the apply
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: {python-version: "3.14"}
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with: {terraform_version: 1.16.1, terraform_wrapper: false}
+      - run: make install
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/stuntman-ci-apply
+          aws-region: ap-south-1
+          mask-aws-account-id: true
+      - name: Check the approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEEDS_REASON: ${{ needs.gate.outputs.needs_reason }}
+        run: |
+          stop() { echo "::error::$1"; echo "RESULT=blocked: $1" >>"$GITHUB_ENV"; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" --jq '
+            map(select(.state == "approved" and any(.environments[]; .name == "production")))
+            | {count: length, by: (.[0].user.login // ""), reason: (.[0].comment // "" | gsub("^\\s+|\\s+$"; ""))}
+            ' >"$RUNNER_TEMP/approval.json"
+          # A second attempt could reuse the reason of the first one, and its plan is old.
+          [ "$GITHUB_RUN_ATTEMPT" = 1 ] || stop "a deploy can't be re-run. Start a new run"
+          [ "$(jq .count "$RUNNER_TEMP/approval.json")" = 1 ] || stop "nobody approved this run"
+          if [ "$NEEDS_REASON" != false ] && [ -z "$(jq -r .reason "$RUNNER_TEMP/approval.json")" ]; then
+            stop "the rehearsal needs attention, and the approval has no written reason"
+          fi
+      - name: Apply the approved plan
+        env: {SUM: "${{ needs.gate.outputs.plan_sha256 }}"}
+        run: |
+          stop() { echo "::error::$1"; echo "RESULT=$1" >>"$GITHUB_ENV"; exit 1; }
+          plan="$RUNNER_TEMP/real.tfplan" log="$RUNNER_TEMP/apply.log"
+          .venv/bin/stuntman package --config live/stuntman.yaml
+          aws s3 cp --only-show-errors "s3://$BUCKET/plans/$RUN/real.tfplan" "$plan" || stop "blocked: the plan is gone. Plans are kept for a day"
+          echo "$SUM  $plan" | sha256sum -c --quiet - || stop "blocked: this is not the approved plan"
+          cd live
+          terraform init -no-color -lockfile=readonly -backend-config="bucket=$BUCKET" >"$log" 2>&1 || stop "blocked: terraform init failed"
+          code=0
+          terraform apply -no-color "$plan" >>"$log" 2>&1 || code=$?
+          aws s3 cp --only-show-errors "$log" "s3://$BUCKET/plans/$RUN/apply.log" || true
+          if grep -q 'Saved plan is stale' "$log"; then stop "blocked: the state changed after this plan was made. Start a new run"; fi
+          if [ "$code" != 0 ]; then stop "the apply failed: $(grep -h 'Error:' "$log" | head -n 3 | tr -s ' │\n' ' ')"; fi
+          grep -h 'Apply complete' "$log"
+          echo "RESULT=applied, but the app was not checked" >>"$GITHUB_ENV"
+      - name: Check the app
+        env: {TOKEN: "${{ secrets.ORDERS_TOKEN }}"}
+        run: |
+          url=$(terraform -chdir=live output -raw url) table=$(terraform -chdir=live output -raw table) id="check-$RUN"
+          echo "RESULT=applied, but the app does not work" >>"$GITHUB_ENV"
+          # New permissions can take minutes on AWS. The same order again does no harm.
+          for try in $(seq 30); do
+            status=$(curl -s -o /dev/null -w '%{http_code}' -m 15 -H "x-token: $TOKEN" -H 'Content-Type: application/json' \
+              -d "{\"id\": \"$id\", \"created\": \"$(date -I)\", \"item\": \"check after a deploy\"}" "$url") || true
+            saved=$(aws dynamodb get-item --table-name "$table" --consistent-read --key "{\"id\": {\"S\": \"$id\"}}" --query Item.id.S --output text) || true
+            echo "try $try: answer $status, saved: $saved"
+            if [ "$status" = 202 ] && [ "$saved" = "$id" ]; then
+              echo "RESULT=applied, and the app works" >>"$GITHUB_ENV"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The change is on AWS, but an order does not reach the table"
+          exit 1
+      - name: Write the audit record
+        if: always()
+        env:
+          VERDICT_REASON: ${{ needs.gate.outputs.needs_reason }}
+          SUM: ${{ needs.gate.outputs.plan_sha256 }}
+        run: |
+          [ -f "$RUNNER_TEMP/approval.json" ] || echo '{}' >"$RUNNER_TEMP/approval.json"
+          jq --arg result "$RESULT" --arg commit "$GITHUB_SHA" --arg sum "$SUM" --arg run "$LINK" --arg needed "$VERDICT_REASON" \
+            '{step: "deploy", at: (now | todate), result: $result, commit: $commit, plan_sha256: $sum,
+              approved_by: .by, reason: .reason, reason_needed: ($needed != "false"), run: $run}' \
+            "$RUNNER_TEMP/approval.json" | tee "$RUNNER_TEMP/audit.json"
+          { echo "### Deploy: $RESULT"; echo; } >>"$GITHUB_STEP_SUMMARY"
+          aws s3 cp --only-show-errors "$RUNNER_TEMP/audit.json" "s3://$BUCKET/audit/$RUN-deploy.json"
