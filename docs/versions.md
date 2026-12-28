@@ -8,7 +8,8 @@ Recorded on 28 December 2026. Change them on purpose, and note why.
 | Terraform | 1.16.1 (same as Self-Heal) | `compose.yaml`, by digest |
 | Lambda runtime image | `public.ecr.aws/lambda/python:3.14` | `compose.yaml`, by digest |
 | Images for `make emulator` only | `postgres:16-alpine`, `alpine:latest` | Not pinned. Floci chooses them, and no rehearsal uses them |
-| Terraform AWS provider | 6.75.0 (same as Self-Heal) | The example, `tests/smoke/provider.tf` and `scenarios/aws/provider.tf`, with checksums in `.terraform.lock.hcl`. The example's lock file pins it too |
+| Terraform AWS provider | 6.75.0 (same as Self-Heal) | The example and `tests/smoke/provider.tf`, with checksums in `.terraform.lock.hcl`. The example's lock file pins it too |
+| Trivy (comparison only) | 0.77.0. Version 0.69.4 was malicious (March 2026), so it runs without internet and is pinned | `scenarios/trivy.sh`, by digest |
 | Python packages | pydantic 2.14.4, python-hcl2 8.3.0, PyYAML 6.0.5, typer 0.30.1. For development: ruff 0.17.8, mypy 2.5.0, pytest 9.2.0 | `pyproject.toml`, everything with checksums in `uv.lock` |
 | uv (installs from the lock file) | 0.14.0 | `Makefile` |
 

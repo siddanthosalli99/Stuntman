@@ -1,0 +1,92 @@
+[
+  {
+    "id": "AWS-0017",
+    "severity": "LOW",
+    "title": "CloudWatch log groups should be encrypted using CMK",
+    "resource": "aws_cloudwatch_log_group.api"
+  },
+  {
+    "id": "AWS-0017",
+    "severity": "LOW",
+    "title": "CloudWatch log groups should be encrypted using CMK",
+    "resource": "aws_cloudwatch_log_group.worker"
+  },
+  {
+    "id": "AWS-0024",
+    "severity": "MEDIUM",
+    "title": "Point in time recovery should be enabled to protect DynamoDB table",
+    "resource": "aws_dynamodb_table.main"
+  },
+  {
+    "id": "AWS-0025",
+    "severity": "LOW",
+    "title": "DynamoDB tables should use at rest encryption with a Customer Managed Key",
+    "resource": "aws_dynamodb_table.main"
+  },
+  {
+    "id": "AWS-0066",
+    "severity": "LOW",
+    "title": "Lambda functions should have X-Ray tracing enabled",
+    "resource": "aws_lambda_function.api"
+  },
+  {
+    "id": "AWS-0066",
+    "severity": "LOW",
+    "title": "Lambda functions should have X-Ray tracing enabled",
+    "resource": "aws_lambda_function.worker"
+  },
+  {
+    "id": "AWS-0086",
+    "severity": "HIGH",
+    "title": "S3 Access block should block public ACL",
+    "resource": "aws_s3_bucket.receipts"
+  },
+  {
+    "id": "AWS-0087",
+    "severity": "HIGH",
+    "title": "S3 Access block should block public policy",
+    "resource": "aws_s3_bucket.receipts"
+  },
+  {
+    "id": "AWS-0089",
+    "severity": "LOW",
+    "title": "S3 Bucket Logging",
+    "resource": "aws_s3_bucket.receipts"
+  },
+  {
+    "id": "AWS-0090",
+    "severity": "MEDIUM",
+    "title": "S3 Data should be versioned",
+    "resource": "aws_s3_bucket.receipts"
+  },
+  {
+    "id": "AWS-0091",
+    "severity": "HIGH",
+    "title": "S3 Access Block should Ignore Public ACL",
+    "resource": "aws_s3_bucket.receipts"
+  },
+  {
+    "id": "AWS-0093",
+    "severity": "HIGH",
+    "title": "S3 Access block should restrict public bucket to limit access",
+    "resource": "aws_s3_bucket.receipts"
+  },
+  {
+    "id": "AWS-0094",
+    "severity": "LOW",
+    "title": "S3 buckets should each define an aws_s3_bucket_public_access_block",
+    "resource": "aws_s3_bucket.receipts"
+  },
+  {
+    "id": "AWS-0096",
+    "severity": "HIGH",
+    "title": "Unencrypted SQS queue.",
+    "resource": "aws_sqs_queue.orders"
+  },
+  {
+    "id": "AWS-0132",
+    "severity": "HIGH",
+    "title": "S3 encryption should use Customer Managed Keys",
+    "resource": "aws_s3_bucket.receipts"
+  }
+]

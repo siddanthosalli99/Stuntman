@@ -1,0 +1,687 @@
+{
+  "format": 1,
+  "verdict": "Failed",
+  "reasons": [
+    "the apply stopped: Error: deleting S3 Bucket (stuntman-orders-rehearsal-receipts): operation error S3: DeleteBucket, https response error StatusCode: 409, api error BucketNotEmpty: The bucket you tried to delete is not empty",
+    "not covered: aws_s3_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns the new name"
+  ],
+  "base": "cabf81082d91d84d6933527eba6b0a5b7898f235",
+  "head": "20f4cf10432ecc83690703b1f9476cc6e6d8113d",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": false,
+  "changes": [
+    {
+      "address": "aws_iam_role_policy.api",
+      "type": "aws_iam_role_policy",
+      "action": "update",
+      "attributes": [
+        "policy"
+      ],
+      "coverage": "Partly tested",
+      "why": "permission changes work at once in the emulator, on real AWS they took minutes",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_lambda_function.api",
+      "type": "aws_lambda_function",
+      "action": "update",
+      "attributes": [
+        "environment"
+      ],
+      "coverage": "Partly tested",
+      "why": "never compared with real AWS: environment",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_s3_bucket.receipts",
+      "type": "aws_s3_bucket",
+      "action": "replace",
+      "attributes": [
+        "bucket",
+        "tags"
+      ],
+      "coverage": "Not covered",
+      "why": "S3 names are unique across all of AWS. The emulator can't know if another account owns the new name",
+      "serious": true,
+      "noise": false
+    }
+  ],
+  "noise": [],
+  "seeded": {
+    "aws_dynamodb_table.orders": 40,
+    "aws_s3_bucket.receipts": 40
+  },
+  "not_checked": [
+    "data in aws_sqs_queue.orders: a Lambda function takes the messages out"
+  ],
+  "after_change": {
+    "apply_errors": [
+      "Error: deleting S3 Bucket (stuntman-orders-rehearsal-receipts): operation error S3: DeleteBucket, https response error StatusCode: 409, api error BucketNotEmpty: The bucket you tried to delete is not empty"
+    ],
+    "requests_during": {
+      "sent": 28,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {}
+  },
+  "after_going_back": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 27,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {}
+  },
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.6,
+    "1 build the base version": 48.7,
+    "2 seed data": 6.6,
+    "3 start traffic": 11.0,
+    "4 apply the change": 7.0,
+    "5 check": 27.0,
+    "6 go back": 6.4,
+    "7 check again": 27.9,
+    "8 report": 1.6
+  },
+  "apply_steps": [
+    {
+      "address": "aws_s3_bucket.receipts",
+      "action": "delete",
+      "start": 74.8,
+      "end": 74.8,
+      "ok": false
+    }
+  ],
+  "traffic": [
+    [
+      57.1,
+      true
+    ],
+    [
+      57.6,
+      true
+    ],
+    [
+      58.1,
+      true
+    ],
+    [
+      58.6,
+      true
+    ],
+    [
+      59.1,
+      true
+    ],
+    [
+      59.6,
+      true
+    ],
+    [
+      60.1,
+      true
+    ],
+    [
+      60.6,
+      true
+    ],
+    [
+      61.1,
+      true
+    ],
+    [
+      61.6,
+      true
+    ],
+    [
+      62.1,
+      true
+    ],
+    [
+      62.6,
+      true
+    ],
+    [
+      63.1,
+      true
+    ],
+    [
+      63.6,
+      true
+    ],
+    [
+      64.1,
+      true
+    ],
+    [
+      64.6,
+      true
+    ],
+    [
+      65.1,
+      true
+    ],
+    [
+      65.6,
+      true
+    ],
+    [
+      66.1,
+      true
+    ],
+    [
+      66.6,
+      true
+    ],
+    [
+      67.1,
+      true
+    ],
+    [
+      67.6,
+      true
+    ],
+    [
+      68.1,
+      true
+    ],
+    [
+      68.6,
+      true
+    ],
+    [
+      69.1,
+      true
+    ],
+    [
+      69.6,
+      true
+    ],
+    [
+      70.1,
+      true
+    ],
+    [
+      70.6,
+      true
+    ],
+    [
+      71.1,
+      true
+    ],
+    [
+      71.6,
+      true
+    ],
+    [
+      72.1,
+      true
+    ],
+    [
+      72.6,
+      true
+    ],
+    [
+      73.1,
+      true
+    ],
+    [
+      73.6,
+      true
+    ],
+    [
+      74.1,
+      true
+    ],
+    [
+      74.6,
+      true
+    ],
+    [
+      75.1,
+      true
+    ],
+    [
+      75.6,
+      true
+    ],
+    [
+      76.1,
+      true
+    ],
+    [
+      76.6,
+      true
+    ],
+    [
+      77.1,
+      true
+    ],
+    [
+      77.6,
+      true
+    ],
+    [
+      78.1,
+      true
+    ],
+    [
+      78.6,
+      true
+    ],
+    [
+      79.1,
+      true
+    ],
+    [
+      79.6,
+      true
+    ],
+    [
+      80.1,
+      true
+    ],
+    [
+      80.6,
+      true
+    ],
+    [
+      81.1,
+      true
+    ],
+    [
+      81.6,
+      true
+    ],
+    [
+      82.1,
+      true
+    ],
+    [
+      82.6,
+      true
+    ],
+    [
+      83.1,
+      true
+    ],
+    [
+      83.6,
+      true
+    ],
+    [
+      84.1,
+      true
+    ],
+    [
+      84.6,
+      true
+    ],
+    [
+      85.1,
+      true
+    ],
+    [
+      85.6,
+      true
+    ],
+    [
+      86.1,
+      true
+    ],
+    [
+      86.6,
+      true
+    ],
+    [
+      87.1,
+      true
+    ],
+    [
+      87.6,
+      true
+    ],
+    [
+      88.1,
+      true
+    ],
+    [
+      88.6,
+      true
+    ],
+    [
+      89.1,
+      true
+    ],
+    [
+      89.6,
+      true
+    ],
+    [
+      90.1,
+      true
+    ],
+    [
+      90.6,
+      true
+    ],
+    [
+      91.1,
+      true
+    ],
+    [
+      91.6,
+      true
+    ],
+    [
+      92.1,
+      true
+    ],
+    [
+      92.6,
+      true
+    ],
+    [
+      93.1,
+      true
+    ],
+    [
+      93.6,
+      true
+    ],
+    [
+      94.1,
+      true
+    ],
+    [
+      94.6,
+      true
+    ],
+    [
+      95.1,
+      true
+    ],
+    [
+      95.6,
+      true
+    ],
+    [
+      96.1,
+      true
+    ],
+    [
+      96.6,
+      true
+    ],
+    [
+      97.1,
+      true
+    ],
+    [
+      97.6,
+      true
+    ],
+    [
+      98.1,
+      true
+    ],
+    [
+      98.6,
+      true
+    ],
+    [
+      99.1,
+      true
+    ],
+    [
+      99.6,
+      true
+    ],
+    [
+      100.1,
+      true
+    ],
+    [
+      100.6,
+      true
+    ],
+    [
+      101.1,
+      true
+    ],
+    [
+      101.6,
+      true
+    ],
+    [
+      102.1,
+      true
+    ],
+    [
+      102.6,
+      true
+    ],
+    [
+      103.1,
+      true
+    ],
+    [
+      103.6,
+      true
+    ],
+    [
+      104.1,
+      true
+    ],
+    [
+      104.6,
+      true
+    ],
+    [
+      105.1,
+      true
+    ],
+    [
+      105.6,
+      true
+    ],
+    [
+      106.1,
+      true
+    ],
+    [
+      106.6,
+      true
+    ],
+    [
+      107.1,
+      true
+    ],
+    [
+      107.6,
+      true
+    ],
+    [
+      108.1,
+      true
+    ],
+    [
+      108.6,
+      true
+    ],
+    [
+      109.1,
+      true
+    ],
+    [
+      109.6,
+      true
+    ],
+    [
+      110.1,
+      true
+    ],
+    [
+      110.6,
+      true
+    ],
+    [
+      111.1,
+      true
+    ],
+    [
+      111.6,
+      true
+    ],
+    [
+      112.1,
+      true
+    ],
+    [
+      112.6,
+      true
+    ],
+    [
+      113.1,
+      true
+    ],
+    [
+      113.6,
+      true
+    ],
+    [
+      114.2,
+      true
+    ],
+    [
+      114.7,
+      true
+    ],
+    [
+      115.2,
+      true
+    ],
+    [
+      115.7,
+      true
+    ],
+    [
+      116.2,
+      true
+    ],
+    [
+      116.7,
+      true
+    ],
+    [
+      117.2,
+      true
+    ],
+    [
+      117.7,
+      true
+    ],
+    [
+      118.2,
+      true
+    ],
+    [
+      118.7,
+      true
+    ],
+    [
+      119.2,
+      true
+    ],
+    [
+      119.7,
+      true
+    ],
+    [
+      120.2,
+      true
+    ],
+    [
+      120.7,
+      true
+    ],
+    [
+      121.2,
+      true
+    ],
+    [
+      121.7,
+      true
+    ],
+    [
+      122.2,
+      true
+    ],
+    [
+      122.7,
+      true
+    ],
+    [
+      123.2,
+      true
+    ],
+    [
+      123.7,
+      true
+    ],
+    [
+      124.2,
+      true
+    ],
+    [
+      124.7,
+      true
+    ],
+    [
+      125.2,
+      true
+    ],
+    [
+      125.7,
+      true
+    ],
+    [
+      126.2,
+      true
+    ],
+    [
+      126.7,
+      true
+    ],
+    [
+      127.2,
+      true
+    ],
+    [
+      127.7,
+      true
+    ],
+    [
+      128.2,
+      true
+    ]
+  ]
+}

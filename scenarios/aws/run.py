@@ -74,6 +74,9 @@ class RealAws(Emulator):
         destroyed = not (self.work / "state/terraform.tfstate").exists()
         if not destroyed:
             self.run("restart", "-t", "1", "probe")
+            # After a timeout Terraform still runs in there. Let it save its state, or the destroy can't start.
+            wait = "for _ in $(seq 120); do pgrep -x terraform >/dev/null || break; sleep 1; done"
+            self.exec("terraform", "sh", "-c", f"pkill -INT -x terraform; {wait}")
         for _ in range(3):
             if destroyed:
                 break

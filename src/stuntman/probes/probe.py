@@ -42,7 +42,9 @@ def send(job, request_id):
         return text.replace("{id}", request_id)
 
     # Only the emulator can look up its own app addresses, so call it directly and name the app in Host.
-    url = os.environ["AWS_ENDPOINT_URL"] + address.path.rstrip("/") + fill(traffic["path"])
+    # Without an emulator (scenarios/aws/run.py) the address works as it is.
+    endpoint = os.environ.get("AWS_ENDPOINT_URL") or f"{address.scheme}://{address.netloc}"
+    url = endpoint + address.path.rstrip("/") + fill(traffic["path"])
     request = urllib.request.Request(
         url, method=traffic["method"], data=fill(traffic["body"]).encode() or None,
         headers={"Host": address.netloc} | {k: fill(v) for k, v in traffic["headers"].items()},

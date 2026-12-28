@@ -32,7 +32,6 @@ services:
       AWS_SECRET_ACCESS_KEY: test
       AWS_ENDPOINT_URL: http://floci:4566
     volumes:
-      - ./scenarios/probe.py:/probe.py:ro
       - ./src/stuntman/probes:/probes:ro
     networks: [stuntman]
 

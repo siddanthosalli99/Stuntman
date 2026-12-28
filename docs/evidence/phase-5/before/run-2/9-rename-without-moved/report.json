@@ -1,0 +1,101 @@
+{
+  "format": 1,
+  "verdict": "Could not rehearse",
+  "reasons": [
+    "stopped after 600 seconds without an end"
+  ],
+  "base": "cabf81082d91d84d6933527eba6b0a5b7898f235",
+  "head": "f128581907987abce4e0caea6233f91b3ac1c427",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": false,
+  "changes": [
+    {
+      "address": "aws_dynamodb_table.main",
+      "type": "aws_dynamodb_table",
+      "action": "create",
+      "attributes": [
+        "billing_mode",
+        "hash_key",
+        "import_table",
+        "local_secondary_index",
+        "name",
+        "on_demand_throughput",
+        "region",
+        "replica"
+      ],
+      "coverage": "Partly tested",
+      "why": "the emulator's table is ready at once, a real one takes longer",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_dynamodb_table.orders",
+      "type": "aws_dynamodb_table",
+      "action": "delete",
+      "attributes": [
+        "arn",
+        "attribute",
+        "billing_mode",
+        "deletion_protection_enabled",
+        "global_secondary_index",
+        "global_table_witness",
+        "hash_key",
+        "id",
+        "import_table",
+        "local_secondary_index",
+        "name",
+        "on_demand_throughput",
+        "point_in_time_recovery",
+        "read_capacity",
+        "region",
+        "replica",
+        "server_side_encryption",
+        "stream_arn",
+        "stream_enabled",
+        "stream_label",
+        "stream_view_type",
+        "table_class",
+        "tags",
+        "tags_all",
+        "ttl",
+        "warm_throughput",
+        "write_capacity"
+      ],
+      "coverage": "Not covered",
+      "why": "Stuntman has no test for this yet",
+      "serious": true,
+      "noise": false
+    },
+    {
+      "address": "aws_iam_role_policy.worker",
+      "type": "aws_iam_role_policy",
+      "action": "update",
+      "attributes": [
+        "policy"
+      ],
+      "coverage": "Partly tested",
+      "why": "permission changes work at once in the emulator, on real AWS they took minutes",
+      "serious": false,
+      "noise": false
+    }
+  ],
+  "noise": [],
+  "seeded": {
+    "aws_dynamodb_table.orders": 40,
+    "aws_s3_bucket.receipts": 40
+  },
+  "not_checked": [
+    "data in aws_sqs_queue.orders: a Lambda function takes the messages out"
+  ],
+  "after_change": null,
+  "after_going_back": null,
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.2,
+    "1 build the base version": 46.0,
+    "2 seed data": 5.7,
+    "3 start traffic": 11.0,
+    "4 apply the change": 606.2
+  },
+  "apply_steps": [],
+  "traffic": []
+}
