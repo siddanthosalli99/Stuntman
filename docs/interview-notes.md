@@ -196,3 +196,31 @@
 **Trade-offs**
 - A stricter rule gives fewer wrong "Passed" and more "Needs attention". If there are too many, people stop reading them. The way out is to compare more settings with real AWS, not to loosen the rule.
 - One AWS run per change saves time and credits, but a rare effect can be missed. Change 9 hung in one of six emulator runs, so rare effects do exist.
+
+## Phase 6: launch
+
+**What we built.** A README that a stranger can follow, a sample report page, a threat model and a video script. Then we did what the README says in a new repo with another app, to see if it is true.
+
+**Main ideas**
+- **A README is a claim, so test it.** "Works on my machine" hides everything that is already installed there. A new repo and a fresh GitHub runner have nothing.
+- **A threat model asks three questions:** what is worth protecting, who could attack it and how, and what is still open. The last one is the useful part. A list with only solved problems is advertising.
+- **Pin by commit, not by tag.** A tag can be moved to other code later, a commit can't. That is why the README shows a long commit ID.
+- **Say how a sample was made.** The report page is from a recorded run and says so at the top.
+
+**Likely questions**
+
+1. *What is the most dangerous part of your tool?*
+   The emulator needs the Docker socket, and that means control of the whole machine. On GitHub it is a throwaway runner without secrets. On a laptop it is your laptop, so the README says: only rehearse code you trust.
+
+2. *Can someone fake a "Passed"?*
+   In the comment, yes, if they fake all results so that they fit together. So the comment is advice. The deploy gate never reads it and rehearses again on main.
+
+3. *How is this different from keepstack?*
+   It also applies a pull request on top of the base version, so that idea isn't mine. Its README doesn't show traffic during the change, a check that data survived, enforced permissions, going back, a comparison with real AWS or a deploy gate. I only read its README, so I say "doesn't show" and not "can't".
+
+4. *Who could still get around your gate?*
+   Whoever controls my GitHub account. I approve my own deploys. In a team, a second person should approve and the main branch should be protected.
+
+**Trade-offs**
+- The README shows the 3 of 5 next to the 18 of 20. That looks weaker, but the first person who opens the results would find it anyway.
+- The gate stays a workflow to copy, not an Action. A ready-made one would need the AWS setup of every user.
