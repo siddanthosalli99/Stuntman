@@ -2,6 +2,8 @@
 
 https://github.com/siddanthosalli99/stuntman-readme-test, 29 December 2026 (Indian time). A different small app, with the workflows and stuntman.yaml copied out of the README by a script. The expected verdicts were in the pull requests before the runs.
 
+The repo was made private later the same day, so its links below no longer open for visitors. The comments are copied here in full.
+
 ---
 
 ## Give the API more memory

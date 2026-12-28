@@ -8,7 +8,7 @@
 ## Phase 6: Launch
 | "Done when" | Result | Evidence |
 |---|---|---|
-| A fresh repo made only from the README gets a correct report | Passed: 2 of 2 pull requests, as expected beforehand | [comments](docs/evidence/phase-6/readme/comments.md), [repo](https://github.com/siddanthosalli99/stuntman-readme-test) |
+| A fresh repo made only from the README gets a correct report | Passed: 2 of 2 pull requests, as expected beforehand | [comments](docs/evidence/phase-6/readme/comments.md) |
 
 Also done:
 - The README's laptop steps [work on a clean GitHub runner](docs/evidence/phase-6/readme/laptop-steps.txt). Only the exit code check was added.
@@ -18,7 +18,7 @@ Also done:
 
 Not tested: a repo made by another person. This one is new, but it has the same author, and its app uses the same few AWS services.
 
-**Check it yourself:** open [the test repo](https://github.com/siddanthosalli99/stuntman-readme-test/pulls) and read the two comments.
+**Check it yourself:** read the [two saved comments](docs/evidence/phase-6/readme/comments.md). The test repo itself is private since 29 December 2026.
 
 ## Phase 5: How far can it be trusted?
 | "Done when" | Result | Evidence |
