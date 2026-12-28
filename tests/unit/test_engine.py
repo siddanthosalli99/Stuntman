@@ -87,7 +87,9 @@ def test_coverage_never_claims_more_than_was_tested():
     memory = cover(found("aws_lambda_function", ["update"], "memory_size"), COVERAGE, set())
     assert (memory.coverage, memory.serious) == ("Tested", False)
     other = cover(found("aws_lambda_function", ["update"], "memory_size", "runtime"), COVERAGE, set())
-    assert other.coverage == "Partly tested" and "runtime" in other.why
+    assert (other.coverage, other.serious) == ("Not covered", True) and "runtime" in other.why
+    limit = cover(found("aws_lambda_function", ["update"], "reserved_concurrent_executions"), COVERAGE, set())
+    assert (limit.coverage, limit.serious) == ("Not covered", True) and "limit" in limit.why
     bucket = cover(found("aws_s3_bucket", ["delete", "create"]), COVERAGE, set())
     assert (bucket.action, bucket.coverage, bucket.serious) == ("replace", "Not covered", True)
     for unknown in (found("aws_db_instance", ["create"]), found("aws_lambda_function", ["delete"])):
@@ -99,12 +101,25 @@ def test_coverage_list_is_backed_by_evidence():
     assert "floci/floci:2.7.0@" in image()  # A new version needs its own list.
     for kind, actions in COVERAGE.items():
         for action, entry in actions.items():
-            folder = ROOT / "docs/evidence" / entry["evidence"]
-            assert folder.is_dir(), f"{kind} {action}"
-            if action != "update" or "result.json" not in {f.name for f in folder.iterdir()}:
+            named = entry["evidence"] if isinstance(entry["evidence"], list) else [entry["evidence"]]
+            folders = [ROOT / "docs/evidence" / name for name in named]
+            assert all(f.is_dir() for f in folders), f"{kind} {action}"
+            if action != "update":
                 continue
-            planned = json.loads((folder / "result.json").read_text())["plan"]
-            assert {"type": kind, "actions": ["update"]} in [{k: p[k] for k in ("type", "actions")} for p in planned]
+            seen = set()
+            for folder in folders:
+                old, new = folder / "result.json", folder / "report.json"
+                if old.exists():  # Phase 1 saved the names of the resources, not of the attributes.
+                    planned = json.loads(old.read_text())["plan"]
+                    assert {"type": kind, "actions": ["update"]} in [
+                        {k: p[k] for k in ("type", "actions")} for p in planned
+                    ]
+                    seen |= {"memory_size", "policy"}
+                else:
+                    seen |= {
+                        a for c in json.loads(new.read_text())["changes"] if c["type"] == kind for a in c["attributes"]
+                    }
+            assert {*entry.get("compared", []), *entry.get("differs", {})} <= seen, f"{kind} {action}"
 
 
 def test_plan_reading():

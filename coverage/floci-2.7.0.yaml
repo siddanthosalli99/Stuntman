@@ -1,7 +1,9 @@
 # What a rehearsal on Floci 2.7.0 can and can't say, by resource type and action.
 #
 # - Only what we ran on the emulator AND on real AWS is listed. Everything else is "Not covered".
-# - compared: attributes whose update we compared with real AWS.
+# - compared: attributes whose update matched real AWS, with the values that we tried. An update of any other
+#   attribute is "Not covered", and serious.
+# - differs: attributes whose update went another way on real AWS. Serious too.
 # - gap: what the emulator can't show.
 # - serious: the gap could stop the apply, break the app or lose data, so the verdict can't be "Passed".
 # - evidence: raw output in docs/evidence/. A unit test checks that it exists.
@@ -16,6 +18,17 @@ aws_s3_bucket:
     serious: true
     evidence: phase-1/aws/4-rename-bucket
 
+aws_s3_bucket_versioning:
+  create:
+    gap: only switching it on for a new bucket was compared with real AWS
+    evidence: phase-4/gate
+
+aws_s3_bucket_policy:
+  create:
+    gap: the emulator accepts a policy for a role that doesn't exist, real AWS refuses it
+    serious: true
+    evidence: phase-5/aws/17-unknown-principal
+
 aws_dynamodb_table:
   create:
     gap: the emulator's table is ready at once, a real one takes longer
@@ -23,19 +36,30 @@ aws_dynamodb_table:
   replace:
     gap: the emulator's table is ready at once, so an interruption can be hidden
     evidence: phase-1/aws/2-table-key
+  delete:
+    gap: the emulator's table is gone at once, a real one takes longer
+    evidence: phase-5/aws/9-rename-without-moved
 
 aws_sqs_queue:
   create:
     gap: only a standard queue with default settings was compared with real AWS
     evidence: phase-1/aws/1-more-memory
+  update:
+    compared: [receive_wait_time_seconds]
+    evidence: phase-5/aws/19-long-polling
+  replace:
+    gap: only a new name was compared with real AWS, and an interruption lasts longer or shorter there
+    evidence: phase-5/aws/7-queue-name
 
 aws_lambda_function:
   create:
     gap: account limits, for example on concurrent executions, are not checked
     evidence: phase-1/aws/1-more-memory
   update:
-    compared: [memory_size]
-    evidence: phase-1/aws/1-more-memory
+    compared: [environment, memory_size]
+    differs:
+      reserved_concurrent_executions: the emulator doesn't know the account's limit, real AWS refuses to go over it
+    evidence: [phase-1/aws/1-more-memory, phase-5/aws/14-reserved-concurrency, phase-5/aws/20-new-variable]
 
 aws_lambda_function_url:
   create:
@@ -46,6 +70,9 @@ aws_lambda_event_source_mapping:
   create:
     gap: only an SQS queue with default settings was compared with real AWS
     evidence: phase-1/aws/1-more-memory
+  replace:
+    gap: only a move to a new SQS queue was compared with real AWS
+    evidence: phase-5/aws/7-queue-name
 
 aws_iam_role:
   create:
@@ -64,3 +91,12 @@ aws_iam_role_policy:
 aws_cloudwatch_log_group:
   create:
     evidence: phase-1/aws/1-more-memory
+  update:
+    compared: [retention_in_days]
+    evidence: phase-5/aws/18-log-retention
+
+aws_security_group:
+  replace:
+    gap: the emulator doesn't block any traffic, so a rule that locks the app out can't be seen
+    serious: true
+    evidence: phase-5/aws/12-security-group

@@ -30,13 +30,16 @@ def cover(found: dict[str, Any], coverage: dict[str, Any], noise: set[str]) -> C
                     coverage="Not covered", why=NEVER, serious=True, noise=found["fingerprint"] in noise)  # fmt: skip
     if known is None:
         return change
-    untested = [a for a in found["attributes"] if action == "update" and a not in known.get("compared", [])]
+    update = found["attributes"] if action == "update" else []
+    differs = [why for attribute, why in known.get("differs", {}).items() if attribute in update]
+    untested = [a for a in update if a not in known.get("compared", []) and a not in known.get("differs", {})]
     reasons = [known["gap"]] if "gap" in known else []
+    reasons += differs
     if untested:
         reasons.append(f"never compared with real AWS: {', '.join(untested)}")
-    change.coverage = "Not covered" if known.get("serious") else "Partly tested" if reasons else "Tested"
+    change.serious = bool(known.get("serious") or differs or untested)
+    change.coverage = "Not covered" if change.serious else "Partly tested" if reasons else "Tested"
     change.why = ". ".join(reasons) or "matched real AWS in our tests"
-    change.serious = known.get("serious", False)
     return change
 
 
