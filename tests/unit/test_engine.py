@@ -330,6 +330,12 @@ def test_gate_asks_if_a_bucket_name_is_free(monkeypatch, answer, message):
     assert "not known" in gate(rehearsed(unknown), unknown, COMMIT).blocked[0]
 
 
+def test_gate_says_when_there_is_nothing_to_deploy():
+    for plan, title in ((real_plan(applyable=False), "nothing to deploy"), (real_plan(), "waiting for approval")):
+        decision = gate(rehearsed(plan), plan, COMMIT)
+        assert decision.allowed and title in explain(decision)
+
+
 def test_gate_page_shows_every_action():
     plan = real_plan(*((f"q{n}", "aws_sqs_queue", ["create"], {}) for n in range(50)))
     assert explain(gate(rehearsed(plan), plan, COMMIT)).count("- create q") == 50

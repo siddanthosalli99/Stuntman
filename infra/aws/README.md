@@ -24,8 +24,8 @@ terraform init && terraform apply                      # the state is a local fi
 printf 'terraform {\n  backend "s3" {}\n}\n' >backend.tf    # git-ignored
 terraform init -migrate-state -backend-config=bucket=$TF_VAR_state_bucket \
   -backend-config=key=bootstrap/terraform.tfstate -backend-config=region=ap-south-1 -backend-config=use_lockfile=true
-gh variable set STATE_BUCKET --body "$TF_VAR_state_bucket"
-gh secret set AWS_ACCOUNT_ID --body "$TF_VAR_account_id"     # a secret, so that GitHub hides it in logs
+gh secret set STATE_BUCKET --body "$TF_VAR_state_bucket"      # needed again for destroy-live.sh: keep it
+gh secret set AWS_ACCOUNT_ID --body "$TF_VAR_account_id"     # secrets, so that GitHub hides them in logs
 openssl rand -hex 32 | gh secret set ORDERS_TOKEN            # nobody ever sees it
 ```
 

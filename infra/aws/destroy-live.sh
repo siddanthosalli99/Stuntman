@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Removes the live orders stack from REAL AWS, with all its data. CI can't do this on purpose.
+# Needs STATE_BUCKET, the name of the state bucket.
 # Usage: destroy-live.sh              show what would be destroyed
 #        destroy-live.sh --approved   destroy it
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-bucket=$(gh variable get STATE_BUCKET)
+bucket=${STATE_BUCKET:?Set it to the name of the state bucket}
 export AWS_REGION=ap-south-1 AWS_PAGER= TF_VAR_token=unused
 eval "$(aws configure export-credentials --format env)"
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
