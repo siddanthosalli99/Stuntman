@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "verdict": "Could not rehearse",
+  "reasons": [
+    "there is no Terraform code in infra at empty"
+  ],
+  "base": "12b5e2f06716b76d283a87a2b0258dafac5a36f1",
+  "head": "7433cf6f4bae53ce5975b8b552f7674f43ba6b8a",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": false,
+  "changes": [],
+  "noise": [],
+  "seeded": {},
+  "not_checked": [],
+  "after_change": null,
+  "after_going_back": null,
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 0.0
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "verdict": "Needs attention",
+  "reasons": [
+    "not covered: the app itself was not checked, because stuntman.yaml has no traffic"
+  ],
+  "base": "12b5e2f06716b76d283a87a2b0258dafac5a36f1",
+  "head": "bc448a3e09b4367c2d5ec9e31dc1f43e09405859",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": false,
+  "changes": [
+    {
+      "address": "aws_lambda_function.api",
+      "type": "aws_lambda_function",
+      "action": "update",
+      "coverage": "Tested",
+      "why": "matched real AWS in our tests",
+      "serious": false,
+      "noise": false
+    }
+  ],
+  "noise": [],
+  "seeded": {
+    "aws_dynamodb_table.orders": 20,
+    "aws_s3_bucket.receipts": 20
+  },
+  "not_checked": [
+    "data in aws_sqs_queue.orders: a Lambda function takes the messages out"
+  ],
+  "after_change": {
+    "apply_errors": [],
+    "requests_during": null,
+    "requests_at_the_end": null,
+    "new_request": null,
+    "lost": {}
+  },
+  "after_going_back": {
+    "apply_errors": [],
+    "requests_during": null,
+    "requests_at_the_end": null,
+    "new_request": null,
+    "lost": {}
+  },
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.2,
+    "1 build the base version": 46.2,
+    "2 seed data": 2.7,
+    "3 start traffic": 0.0,
+    "4 apply the change": 11.3,
+    "5 check": 2.2,
+    "6 go back": 11.1,
+    "7 check again": 2.2,
+    "8 report": 1.7
+  }
+}

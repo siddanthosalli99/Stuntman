@@ -1,0 +1,4 @@
+COULD NOT REHEARSE
+  - there is no Terraform code in infra at empty
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/edge2/main--empty/report.json

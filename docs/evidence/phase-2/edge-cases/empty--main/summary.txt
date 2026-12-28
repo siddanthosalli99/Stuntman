@@ -1,0 +1,38 @@
+NEEDS ATTENTION
+  - not covered: aws_s3_bucket.receipts: S3 names are unique across all of AWS. The emulator can't know if another account owns this name
+
+Changed resources:
+  create   aws_cloudwatch_log_group.api
+           Tested: matched real AWS in our tests
+  create   aws_cloudwatch_log_group.worker
+           Tested: matched real AWS in our tests
+  create   aws_dynamodb_table.orders
+           Partly tested: the emulator's table is ready at once, a real one takes longer
+  create   aws_iam_role.api
+           Partly tested: new roles work at once in the emulator, on real AWS that can take a while
+  create   aws_iam_role.worker
+           Partly tested: new roles work at once in the emulator, on real AWS that can take a while
+  create   aws_iam_role_policy.api
+           Partly tested: permissions work at once in the emulator, on real AWS that can take minutes
+  create   aws_iam_role_policy.worker
+           Partly tested: permissions work at once in the emulator, on real AWS that can take minutes
+  create   aws_lambda_event_source_mapping.worker
+           Partly tested: only an SQS queue with default settings was compared with real AWS
+  create   aws_lambda_function.api
+           Partly tested: account limits, for example on concurrent executions, are not checked
+  create   aws_lambda_function.worker
+           Partly tested: account limits, for example on concurrent executions, are not checked
+  create   aws_lambda_function_url.api
+           Partly tested: AWS base64-encodes some request bodies, the emulator doesn't
+  create   aws_s3_bucket.receipts
+           Not covered: S3 names are unique across all of AWS. The emulator can't know if another account owns this name
+  create   aws_sqs_queue.orders
+           Partly tested: only a standard queue with default settings was compared with real AWS
+
+After the change:
+  apply: finished
+
+Not covered:
+  - data and going back: there is no older version
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/edge2/empty--main/report.json

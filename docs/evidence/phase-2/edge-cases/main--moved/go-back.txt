@@ -1,0 +1,139 @@
+Initializing the backend...
+
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v6.75.0
+
+Terraform has been successfully initialized!
+aws_cloudwatch_log_group.api: Refreshing state... [id=/aws/lambda/stuntman-orders-rehearsal-api]
+aws_cloudwatch_log_group.worker: Refreshing state... [id=/aws/lambda/stuntman-orders-rehearsal-worker]
+aws_iam_role.api: Refreshing state... [id=stuntman-orders-rehearsal-api]
+aws_sqs_queue.orders: Refreshing state... [id=http://floci:4566/000000000000/stuntman-orders-rehearsal]
+aws_iam_role.worker: Refreshing state... [id=stuntman-orders-rehearsal-worker]
+aws_dynamodb_table.renamed: Refreshing state... [id=stuntman-orders-rehearsal]
+aws_s3_bucket.receipts: Refreshing state... [id=stuntman-orders-rehearsal-receipts]
+aws_iam_role_policy.worker: Refreshing state... [id=stuntman-orders-rehearsal-worker:app]
+aws_lambda_function.worker: Refreshing state... [id=stuntman-orders-rehearsal-worker]
+aws_iam_role_policy.api: Refreshing state... [id=stuntman-orders-rehearsal-api:app]
+aws_lambda_event_source_mapping.worker: Refreshing state... [id=36d39836-fb1a-402e-8125-a5a99c35a774]
+aws_lambda_function.api: Refreshing state... [id=stuntman-orders-rehearsal-api]
+aws_lambda_function_url.api: Refreshing state... [id=stuntman-orders-rehearsal-api]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_dynamodb_table.orders will be created
+  + resource "aws_dynamodb_table" "orders" {
+      + arn              = (known after apply)
+      + billing_mode     = "PAY_PER_REQUEST"
+      + hash_key         = "id"
+      + id               = (known after apply)
+      + name             = "stuntman-orders-rehearsal"
+      + read_capacity    = (known after apply)
+      + region           = "ap-south-1"
+      + stream_arn       = (known after apply)
+      + stream_label     = (known after apply)
+      + stream_view_type = (known after apply)
+      + tags_all         = (known after apply)
+      + write_capacity   = (known after apply)
+
+      + attribute {
+          + name = "id"
+          + type = "S"
+        }
+
+      + global_secondary_index (known after apply)
+
+      + global_table_witness (known after apply)
+
+      + point_in_time_recovery (known after apply)
+
+      + server_side_encryption (known after apply)
+
+      + ttl (known after apply)
+
+      + warm_throughput (known after apply)
+    }
+
+  # aws_dynamodb_table.renamed will be destroyed
+  # (because aws_dynamodb_table.renamed is not in configuration)
+  - resource "aws_dynamodb_table" "renamed" {
+      - arn                         = "arn:aws:dynamodb:ap-south-1:000000000000:table/stuntman-orders-rehearsal" -> null
+      - billing_mode                = "PAY_PER_REQUEST" -> null
+      - deletion_protection_enabled = false -> null
+      - hash_key                    = "id" -> null
+      - id                          = "stuntman-orders-rehearsal" -> null
+      - name                        = "stuntman-orders-rehearsal" -> null
+      - read_capacity               = 0 -> null
+      - region                      = "ap-south-1" -> null
+      - stream_enabled              = false -> null
+      - table_class                 = "STANDARD" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {} -> null
+      - write_capacity              = 0 -> null
+        # (3 unchanged attributes hidden)
+
+      - attribute {
+          - name = "id" -> null
+          - type = "S" -> null
+        }
+
+      - point_in_time_recovery {
+          - enabled                 = false -> null
+          - recovery_period_in_days = 0 -> null
+        }
+
+      - ttl {
+          - enabled        = false -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_iam_role_policy.worker will be updated in-place
+  ~ resource "aws_iam_role_policy" "worker" {
+        id          = "stuntman-orders-rehearsal-worker:app"
+        name        = "app"
+      ~ policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "sqs:ReceiveMessage",
+                          - "sqs:DeleteMessage",
+                          - "sqs:GetQueueAttributes",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sqs:ap-south-1:000000000000:stuntman-orders-rehearsal"
+                    },
+                  - {
+                      - Action   = "dynamodb:PutItem"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:dynamodb:ap-south-1:000000000000:table/stuntman-orders-rehearsal"
+                    },
+                  - {
+                      - Action   = [
+                          - "logs:CreateLogStream",
+                          - "logs:PutLogEvents",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:logs:ap-south-1:000000000000:log-group:/aws/lambda/stuntman-orders-rehearsal-worker:*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> (known after apply)
+        # (2 unchanged attributes hidden)
+    }
+
+Plan: 1 to add, 1 to change, 1 to destroy.
+aws_dynamodb_table.renamed: Destroying... [id=stuntman-orders-rehearsal]
+aws_dynamodb_table.renamed: Destruction complete after 0s
+aws_dynamodb_table.orders: Creating...
+aws_dynamodb_table.orders: Creation complete after 6s [id=stuntman-orders-rehearsal]
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.

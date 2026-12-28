@@ -1,0 +1,4 @@
+COULD NOT REHEARSE
+  - stuntman.yaml has a mistake. trafic: Extra inputs are not permitted
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/edge2/main--typo/report.json

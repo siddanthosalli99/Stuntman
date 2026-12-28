@@ -1,0 +1,4 @@
+COULD NOT REHEARSE
+  - the base version did not build: Error: setting SQS Queue (http://floci:4566/000000000000/missing) attribute (Policy): operation error SQS: SetQueueAttributes, https response error StatusCode: 400, RequestID: a20ae0fc-d8ff-458f-9cd1-b707df6a17fd, AWS.SimpleQueueService.NonExistentQueue: The specified queue does not exist.
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/edge2/broken-base--main/report.json

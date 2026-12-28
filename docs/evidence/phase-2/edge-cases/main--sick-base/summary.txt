@@ -1,0 +1,4 @@
+COULD NOT REHEARSE
+  - the base version is not healthy: a request was answered with 403, not 202
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/edge2/main--sick-base/report.json

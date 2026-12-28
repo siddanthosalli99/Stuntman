@@ -1,0 +1,21 @@
+NEEDS ATTENTION
+  - going back lost data in aws_dynamodb_table.orders
+
+After the change:
+  apply: finished
+  requests during: 0 of 28 failed
+  requests at the end: 0 of 16 failed
+  data in aws_dynamodb_table.orders: 0 of 40 test records lost
+  data in aws_s3_bucket.receipts: 0 of 40 test records lost
+
+After going back:
+  apply: finished
+  requests during: 0 of 39 failed
+  requests at the end: 0 of 16 failed
+  data in aws_dynamodb_table.orders: 40 of 40 test records lost
+  data in aws_s3_bucket.receipts: 0 of 40 test records lost
+
+Not covered:
+  - data in aws_sqs_queue.orders: a Lambda function takes the messages out
+
+Report: /tmp/claude-1000/s/113671344924/scratchpad/edge2/main--moved/report.json

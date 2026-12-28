@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "verdict": "Passed",
+  "reasons": [],
+  "base": "6ac18859fafc670816f5fdb066faec1fc5e677bb",
+  "head": "6a6c371279df08e4391c3e4f440d4d996831e7a9",
+  "emulator": "floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687",
+  "first_deploy": false,
+  "changes": [
+    {
+      "address": "aws_lambda_function.api",
+      "type": "aws_lambda_function",
+      "action": "update",
+      "coverage": "Tested",
+      "why": "matched real AWS in our tests",
+      "serious": false,
+      "noise": false
+    },
+    {
+      "address": "aws_sqs_queue.orders",
+      "type": "aws_sqs_queue",
+      "action": "update",
+      "coverage": "Not covered",
+      "why": "Stuntman has no test for this yet",
+      "serious": true,
+      "noise": true
+    }
+  ],
+  "noise": [
+    "aws_sqs_queue.orders: tags, tags_all"
+  ],
+  "seeded": {
+    "aws_dynamodb_table.orders": 40,
+    "aws_s3_bucket.receipts": 40
+  },
+  "not_checked": [
+    "data in aws_sqs_queue.orders: a Lambda function takes the messages out"
+  ],
+  "after_change": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 40,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {}
+  },
+  "after_going_back": {
+    "apply_errors": [],
+    "requests_during": {
+      "sent": 40,
+      "failed": 0
+    },
+    "requests_at_the_end": {
+      "sent": 16,
+      "failed": 0
+    },
+    "new_request": {
+      "status": 202,
+      "ok": true
+    },
+    "lost": {}
+  },
+  "seconds_in_the_emulator": {
+    "0 start a clean emulator": 1.2,
+    "1 build the base version": 45.6,
+    "2 seed data": 5.5,
+    "3 start traffic": 11.0,
+    "4 apply the change": 12.4,
+    "5 check": 27.0,
+    "6 go back": 12.4,
+    "7 check again": 27.4,
+    "8 report": 2.8
+  }
+}
