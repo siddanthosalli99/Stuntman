@@ -5,6 +5,7 @@ Run one at a time: a new AWS account allows only 10 Lambda executions at once.
 
 Usage: run.py plan <scenario>...              show what each would create (reads, changes nothing)
        run.py --approved <scenario> <folder>  build, change, go back and destroy, on real AWS
+       run.py destroy <name in .cache/aws>    remove a stack that a crash left on AWS
 """
 
 import json
@@ -24,7 +25,8 @@ from stuntman.verdict import action_name
 
 CREDENTIALS = ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN")
 SLOW = ("3-", "7-", "10-", "11-", "13-")  # Permission changes take minutes to spread on AWS.
-SUFFIX = secrets.token_hex(4)
+LEFT = sys.argv[1:2] == ["destroy"]
+SUFFIX = sys.argv[2] if LEFT and len(sys.argv) > 2 else secrets.token_hex(4)
 TOKEN = secrets.token_hex(16)  # The URL is public on AWS.
 
 
@@ -39,7 +41,9 @@ class RealAws(Emulator):
         super().__init__()
         # On disk, so a crash can't lose track of real resources. The folder is git-ignored.
         self.work = ROOT / ".cache/aws" / SUFFIX
-        self.work.mkdir(parents=True, mode=0o700)
+        if (self.work / "state/terraform.tfstate").exists() != LEFT:
+            raise SystemExit(f"{self.work}: expected {'a' if LEFT else 'no'} state there")
+        self.work.mkdir(parents=True, mode=0o700, exist_ok=LEFT)
         self.env |= {"WORK_DIR": str(self.work), "HOST_USER": f"{os.getuid()}:{os.getgid()}"}
 
     def command(self, *args: str) -> list[str]:
@@ -138,9 +142,13 @@ def plan(repo: Path, names: list[str]) -> None:
 
 
 def main() -> None:
-    if len(sys.argv) < 3 or sys.argv[1] not in ("plan", "--approved"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("plan", "--approved", "destroy"):
         sys.exit(__doc__)
     account = aws("sts", "get-caller-identity", "--query", "Account", "--output", "text")
+    if LEFT:
+        target = RealAws()
+        target.start()
+        sys.exit(target.stop())
     use_real_aws(account)
     with tempfile.TemporaryDirectory() as folder:
         repo = Path(folder) / "orders"
