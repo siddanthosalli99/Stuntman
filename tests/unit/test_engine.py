@@ -11,8 +11,9 @@ import pytest
 from stuntman import config
 from stuntman.emulator import ROOT, image
 from stuntman.errors import CouldNotRehearse
-from stuntman.report import Change, Check, NewRequest, Report, Requests
-from stuntman.terraform import Version, changes, safety_files
+from stuntman.page import page
+from stuntman.report import ApplyStep, Change, Check, NewRequest, Report, Requests
+from stuntman.terraform import Version, apply_steps, changes, readable, safety_files
 from stuntman.verdict import cover, decide, load_coverage
 
 COVERAGE = load_coverage()
@@ -169,6 +170,37 @@ def test_version_comes_from_git_and_packages_are_stable(tmp_path):
         version.package("missing.py")
     with pytest.raises(CouldNotRehearse):
         Version(tmp_path, "HEAD", config.parse("terraform: ../other"))
+
+
+def test_apply_steps_get_their_times():
+    def event(kind, second, addr="a"):
+        stamp = f"2026-12-28T10:00:0{second}.500000Z"
+        return {"type": kind, "@timestamp": stamp, "hook": {"resource": {"addr": addr}, "action": "create"}}
+
+    began = 1798452000  # 2026-12-28T10:00:00Z
+    events = [event("apply_start", 1), event("apply_start", 2, "b"), event("apply_complete", 3),
+              {"type": "outputs"}, event("apply_errored", 4, "b")]  # fmt: skip
+    assert [(s.address, s.start, s.end, s.ok) for s in apply_steps(events, began)] == [
+        ("a", 1.5, 3.5, True), ("b", 2.5, 4.5, False)]  # fmt: skip
+
+
+def test_errors_are_readable():
+    text = "deleting S3 Bucket (b): StatusCode: 409, RequestID: 1-a, HostID: 1-a, api error BucketNotEmpty: x\nmore"
+    assert readable(text) == "deleting S3 Bucket (b): StatusCode: 409, api error BucketNotEmpty: x"
+
+
+def test_page_escapes_everything_and_loads_nothing():
+    bad = "<script>alert(1)</script>"
+    step = ApplyStep(address=bad, action=bad, start=1, end=2, ok=False)
+    change = Change(address=bad, type=bad, action=bad, coverage="Tested", why=bad)
+    lost = check(apply_errors=[bad], new_request=NewRequest(status=bad, ok=False))
+    html = page(Report(
+        reasons=[bad], base=bad, head=bad, emulator=bad, changes=[change], noise=[bad], seeded={bad: 1},
+        not_checked=[bad], after_change=lost, after_going_back=lost, apply_steps=[step], traffic=[(1, False)],
+        seconds_in_the_emulator={"3 start traffic": 5, bad: 1},
+    ))  # fmt: skip
+    assert "<script" not in html and "http" not in html.replace("http-equiv", "")
+    assert "Could not rehearse" in page(Report())
 
 
 def test_image_is_pinned():

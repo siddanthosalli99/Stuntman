@@ -1,7 +1,13 @@
 # Progress
 
 ## Now
-**Phase 2, the rehearsal engine, is finished** (28 December 2026). **Next: Phase 3**, the GitHub Action and the report. The report's design is shown first.
+**Phase 2, the rehearsal engine, is finished** (28 December 2026). **Phase 3**, the GitHub Action and the report, has started.
+
+## Phase 3: GitHub Action and report
+- Draft: `report.html` next to `report.json`, made by `src/stuntman/page.py`. The design waits for approval.
+- The engine now records when each request was sent and when each Terraform step ran. All five verdicts stayed the same in one run each.
+- Next: pack the tool as an image, other AWS provider versions, the Action, the comment job, five real pull requests and one from a fork.
+- GitHub's `ubuntu-24.04` runner has Docker 28.0.4. A real run there must still prove the closed network.
 
 ## Phase 2: The rehearsal engine
 | "Done when" | Result | Evidence |

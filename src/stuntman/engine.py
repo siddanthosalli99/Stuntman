@@ -14,6 +14,7 @@ from typing import IO, Any
 from . import config as settings
 from .emulator import ACCOUNT, Emulator, image
 from .errors import CouldNotRehearse
+from .page import page
 from .report import Check, NewRequest, Report, Requests
 from .terraform import Terraform, Version, changes, commit, git, moves
 from .verdict import cover, decide, load_coverage
@@ -44,6 +45,8 @@ class Rehearsal:
         self.url = ""
         self.before: dict[str, dict[str, str]] = {}
         self.current: tuple[str, float] | None = None
+        self.began = time.time()
+        self.judged = 0.0  # The last request that a check looked at was sent before this.
         self.cleaning = False
         self.interrupted = False
 
@@ -102,6 +105,7 @@ class Rehearsal:
         part = self.out / "report.json.part"
         part.write_text(self.report.model_dump_json(indent=2) + "\n")
         os.replace(part, self.out / "report.json")
+        (self.out / "report.html").write_text(page(self.report))
 
     def clean_up(self) -> int:
         if self.live:
@@ -154,7 +158,7 @@ class Rehearsal:
         self.step("1 build the base version")
         self.terraform.load(old)
         self.terraform.plan("base")
-        if problems := self.terraform.apply("base"):
+        if problems := self.terraform.apply("base")[0]:
             raise CouldNotRehearse(f"the base version did not build: {'; '.join(problems)}")
         noise = changes(self.terraform.plan("noise"))
         self.report.noise = [f"{c['address']}: {', '.join(c['attributes'])}" for c in noise]
@@ -169,7 +173,7 @@ class Rehearsal:
         plan = self.terraform.plan("change")
         self.report.changes = [cover(c, coverage, {n["fingerprint"] for n in noise}) for c in changes(plan)]
         started = time.time()
-        problems = self.terraform.apply("change")
+        problems = self.apply("change")
         self.step("5 check")
         self.report.after_change = self.check(started, problems, moves(plan))
 
@@ -177,16 +181,18 @@ class Rehearsal:
         self.terraform.load(old)
         self.terraform.plan("go-back")
         started = time.time()
-        problems = self.terraform.apply("go-back")
+        problems = self.apply("go-back")
         self.step("7 check again")
         self.report.after_going_back = self.check(started, problems, {})
+        if self.live:
+            self.report.traffic = [(round(at - self.began, 1), ok) for at, ok in self.answers() if at < self.judged]
 
     def first_deploy(self, new: Version, coverage: dict[str, Any]) -> None:
         """Nothing to compare with and nothing to go back to: does it build, and does it work?"""
         self.step("4 apply the first version")
         self.terraform.load(new)
         self.report.changes = [cover(c, coverage, set()) for c in changes(self.terraform.plan("change"))]
-        problems = self.terraform.apply("change")
+        problems = self.apply("change")
         self.report.not_checked.append("data and going back: there is no older version")
         self.step("5 check")
         check = Check(apply_errors=problems)
@@ -194,6 +200,11 @@ class Rehearsal:
             self.look_at(self.terraform.state(), {})
             check.new_request = NewRequest(**self.probe("new_request"))
         self.report.after_change = check
+
+    def apply(self, name: str) -> list[str]:
+        problems, steps = self.terraform.apply(name, self.began)
+        self.report.apply_steps += steps
+        return problems
 
     # --- data and traffic ---
 
@@ -281,8 +292,8 @@ class Rehearsal:
         if warm.sent < 8 or warm.failed:
             raise CouldNotRehearse(f"the base version is not healthy: {warm.failed} of {warm.sent} requests failed")
 
-    def requests(self, since: float, until: float) -> Requests:
-        """Requests by the time they were sent. No answer yet counts as failed."""
+    def answers(self) -> list[tuple[float, bool]]:
+        """When each request was sent, and if it got the right answer. No answer yet counts as failed."""
         assert self.config.traffic
         sent, status = {}, {}
         for line in (self.out / "traffic.jsonl").read_text().splitlines(keepends=True):
@@ -292,15 +303,18 @@ class Rehearsal:
                     sent[entry["n"]] = entry["sent"]
                 else:
                     status[entry["n"]] = entry["status"]
-        chosen = [n for n, at in sent.items() if since <= at < until]
-        return Requests(sent=len(chosen), failed=sum(status.get(n) != self.config.traffic.expect for n in chosen))
+        return [(at, status.get(n) == self.config.traffic.expect) for n, at in sent.items()]
+
+    def requests(self, since: float, until: float) -> Requests:
+        chosen = [ok for at, ok in self.answers() if since <= at < until]
+        return Requests(sent=len(chosen), failed=chosen.count(False))
 
     def check(self, started: float, problems: list[str], moved: dict[str, str]) -> Check:
         """Let the traffic run on, then look at requests, data and one new request."""
         check = Check(apply_errors=problems)
         if self.live:
             time.sleep(SETTLE)
-            end = time.time()
+            end = self.judged = time.time()
             time.sleep(ANSWER)
             check.requests_during = self.requests(started, end - FINAL)
             check.requests_at_the_end = self.requests(end - FINAL, end)
