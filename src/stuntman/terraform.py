@@ -3,10 +3,12 @@
 import hashlib
 import io
 import json
+import re
 import shlex
 import subprocess
 import tarfile
 import zipfile
+from datetime import datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -15,6 +17,7 @@ import hcl2
 from .config import Config
 from .emulator import ACCOUNT, Emulator
 from .errors import CouldNotRehearse
+from .report import ApplyStep
 
 VARIABLES = "stuntman.tfvars.json"
 SETTINGS = {
@@ -168,10 +171,15 @@ class Terraform:
             raise CouldNotRehearse(f"terraform plan failed: {'; '.join(errors(planned))}")
         return self.show(f"/work/{name}.tfplan")
 
-    def apply(self, name: str) -> list[str]:
-        """Apply exactly the saved plan. Returns the errors, so an empty list is a success."""
-        done = self.terraform(name, f"apply -no-color -input=false /work/{name}.tfplan")
-        return errors(done) if done.returncode else []
+    def apply(self, name: str, began: float = 0) -> tuple[list[str], list[ApplyStep]]:
+        """Apply exactly the saved plan. Returns the errors, so an empty list is a success, and the timed steps."""
+        done = self.sh(f"cd {self.folder} && terraform apply -json -input=false /work/{name}.tfplan")
+        events = [json.loads(line) for line in done.stdout.splitlines() if line.startswith(b"{")]
+        with (self.out / f"{name}.txt").open("ab") as log:
+            log.write("".join(f"{e['@message']}\n" for e in events).encode() + done.stderr)
+        found = [e["diagnostic"]["summary"] for e in events if e.get("diagnostic", {}).get("severity") == "error"]
+        problems = [f"Error: {readable(text)}" for text in found] or errors(done)
+        return problems if done.returncode else [], apply_steps(events, began)
 
     def show(self, plan: str = "") -> dict[str, Any]:
         done = self.sh(f"cd {self.folder} && terraform show -json {plan}")
@@ -188,6 +196,29 @@ class Terraform:
 def errors(done: subprocess.CompletedProcess[bytes]) -> list[str]:
     lines = [line.strip(" │╷╵") for line in done.stderr.decode(errors="replace").splitlines()]
     return [line for line in lines if line.startswith("Error:")] or [f"exit code {done.returncode}"]
+
+
+def readable(error: str) -> str:
+    """The first line, without AWS's request IDs. The full text stays in the log."""
+    return re.sub(r"(RequestID|HostID): [^,]*, ", "", error.splitlines()[0])
+
+
+def apply_steps(events: list[dict[str, Any]], began: float) -> list[ApplyStep]:
+    """When each resource was created, updated or deleted, from the output of `apply -json`."""
+    open_since: dict[tuple[str, str], float] = {}
+    found = []
+    for event in events:
+        if event["type"] not in ("apply_start", "apply_complete", "apply_errored"):
+            continue
+        at = round(datetime.fromisoformat(event["@timestamp"]).timestamp() - began, 1)
+        address, action = event["hook"]["resource"]["addr"], event["hook"]["action"]
+        if event["type"] == "apply_start":
+            open_since[address, action] = at
+        else:
+            start = open_since.pop((address, action), at)
+            ok = event["type"] == "apply_complete"
+            found.append(ApplyStep(address=address, action=action, start=start, end=at, ok=ok))
+    return found
 
 
 def resources(module: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:

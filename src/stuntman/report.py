@@ -28,6 +28,16 @@ class NewRequest(BaseModel):
     ok: bool
 
 
+class ApplyStep(BaseModel):
+    """One thing Terraform did. Times are seconds since the rehearsal began."""
+
+    address: str
+    action: str
+    start: float
+    end: float
+    ok: bool
+
+
 class Check(BaseModel):
     apply_errors: list[str]
     requests_during: Requests | None = None
@@ -51,6 +61,8 @@ class Report(BaseModel):
     after_change: Check | None = None
     after_going_back: Check | None = None
     seconds_in_the_emulator: dict[str, float] = {}
+    apply_steps: list[ApplyStep] = []
+    traffic: list[tuple[float, bool]] = []  # When each request was sent, and if the answer was right.
 
 
 def summary(report: Report) -> str:
