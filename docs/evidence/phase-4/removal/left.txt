@@ -1,0 +1,161 @@
+2026-12-28T06:43:21Z
+## DynamoDB tables
+[]
+## Lambda functions
+[]
+## Event source mappings
+[]
+## SQS queues
+## Log groups with 'stuntman'
+[]
+## IAM roles and policies with 'stuntman'
+[
+    "stuntman-ci-apply",
+    "stuntman-ci-plan"
+]
+[
+    "stuntman-orders-boundary"
+]
+## S3 buckets with 'stuntman'
+[
+    "<state-bucket>"
+]
+## DynamoDB backups
+[
+    [
+        "stuntman-orders-live",
+        "SYSTEM",
+        "AVAILABLE",
+        "2027-02-01T12:12:24.307000+05:30"
+    ]
+]
+## Tagged project=stuntman
+[
+    "arn:aws:s3:::<state-bucket>",
+    "arn:aws:lambda:ap-south-1:<account>:event-source-mapping:9d26f70e-54c3-4358-b774-c4eaa8e06b25"
+]
+## State bucket: current objects
+[
+    [
+        "audit/52231870244-1-deploy.json",
+        417
+    ],
+    [
+        "audit/52231870244-1-gate.json",
+        1315
+    ],
+    [
+        "audit/52231926825-1-gate.json",
+        1104
+    ],
+    [
+        "audit/52233061826-1-gate.json",
+        2294
+    ],
+    [
+        "audit/52233864289-1-gate.json",
+        653
+    ],
+    [
+        "audit/52233870751-1-gate.json",
+        531
+    ],
+    [
+        "audit/52233877031-1-deploy.json",
+        441
+    ],
+    [
+        "audit/52233877031-1-gate.json",
+        586
+    ],
+    [
+        "audit/52233906640-1-deploy.json",
+        399
+    ],
+    [
+        "audit/52233906640-1-gate.json",
+        641
+    ],
+    [
+        "bootstrap/terraform.tfstate",
+        25013
+    ],
+    [
+        "live/terraform.tfstate",
+        181
+    ],
+    [
+        "plans/52231870244-1/apply.log",
+        2802
+    ],
+    [
+        "plans/52231870244-1/plan.log",
+        15294
+    ],
+    [
+        "plans/52231870244-1/real.tfplan",
+        7642
+    ],
+    [
+        "plans/52231926825-1/plan.log",
+        15294
+    ],
+    [
+        "plans/52231926825-1/real.tfplan",
+        7647
+    ],
+    [
+        "plans/52233061826-1/plan.log",
+        15294
+    ],
+    [
+        "plans/52233061826-1/real.tfplan",
+        7650
+    ],
+    [
+        "plans/52233864289-1/plan.log",
+        3076
+    ],
+    [
+        "plans/52233864289-1/real.tfplan",
+        17623
+    ],
+    [
+        "plans/52233870751-1/plan.log",
+        1788
+    ],
+    [
+        "plans/52233870751-1/real.tfplan",
+        17410
+    ],
+    [
+        "plans/52233877031-1/apply.log",
+        613
+    ],
+    [
+        "plans/52233877031-1/plan.log",
+        2200
+    ],
+    [
+        "plans/52233877031-1/real.tfplan",
+        17997
+    ],
+    [
+        "plans/52233906640-1/apply.log",
+        964
+    ],
+    [
+        "plans/52233906640-1/plan.log",
+        2558
+    ],
+    [
+        "plans/52233906640-1/real.tfplan",
+        17772
+    ]
+]
+## The event source mapping that the tag index still lists, asked directly
+
+aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the GetEventSourceMapping operation: The resource you requested does not exist.
+
+Additional error details:
+Type: User

@@ -3,7 +3,7 @@
 ## Now
 **Phase 4, the gate to real AWS, is finished** (28 December 2026). **Next: Phase 5**, the trust test. It starts when I say so.
 
-**Still running on AWS:** the live orders stack (14 resources, no traffic). To remove it: `STATE_BUCKET=... infra/aws/destroy-live.sh`. That script has not run yet. The setup in `infra/aws` (sign-in, roles, state bucket) stays.
+**On AWS now:** only the setup in `infra/aws` (sign-in, roles, state bucket) and AWS's own free backup of the deleted table, which expires on 1 February 2027. The live orders stack (14 resources) was removed on 28 December 2026 with `infra/aws/destroy-live.sh` ([removal](docs/evidence/phase-4/removal/destroy.txt), [what is left](docs/evidence/phase-4/removal/left.txt)). The next deploy is rehearsed as a first deploy.
 
 ## Phase 4: The gate to real AWS
 | "Done when" | Result | Evidence |

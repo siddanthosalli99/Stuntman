@@ -1,0 +1,20 @@
+2026-12-28T06:41:02Z
+  # aws_cloudwatch_log_group.api will be destroyed
+  # aws_cloudwatch_log_group.worker will be destroyed
+  # aws_dynamodb_table.orders will be destroyed
+  # aws_iam_role.api will be destroyed
+  # aws_iam_role.worker will be destroyed
+  # aws_iam_role_policy.api will be destroyed
+  # aws_iam_role_policy.worker will be destroyed
+  # aws_lambda_event_source_mapping.worker will be destroyed
+  # aws_lambda_function.api will be destroyed
+  # aws_lambda_function.worker will be destroyed
+  # aws_lambda_function_url.api will be destroyed
+  # aws_s3_bucket.receipts will be destroyed
+  # aws_s3_bucket_versioning.receipts will be destroyed
+  # aws_sqs_queue.orders will be destroyed
+Plan: 0 to add, 0 to change, 14 to destroy.
+Apply complete! Resources: 0 added, 0 changed, 14 destroyed.
+The live stack is gone
+exit 0
+2026-12-28T06:43:09Z
